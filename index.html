@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Daura Vendors Online Mall</title>
+
 <style>
 * {
   margin: 0;
@@ -11,60 +13,79 @@
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #f8f9fc;
   color: #222;
 }
+
 header {
   background: #142d24;
   color: white;
   padding: 20px;
 }
+
 .logo {
   font-size: 23px;
   font-weight: bold;
 }
+
 .logo span {
   color: #f5c542;
 }
+
 header p {
   font-size: 12px;
   margin-top: 5px;
 }
+
 nav {
   display: flex;
   justify-content: space-around;
   padding: 15px 5px;
   background: white;
   box-shadow: 0 2px 8px #ddd;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+
 nav a {
   text-decoration: none;
   color: #142d24;
   font-size: 13px;
   font-weight: bold;
 }
+
 .hero {
   background: #e8f0e9;
-  padding: 40px 20px;
+  padding: 45px 20px;
   text-align: center;
 }
+
 .hero h1 {
   color: #142d24;
   font-size: 29px;
   margin-bottom: 12px;
 }
+
 .hero p {
   line-height: 1.6;
   margin-bottom: 20px;
 }
+
 .search {
   width: 100%;
+  max-width: 500px;
   padding: 14px;
   border: 1px solid #ddd;
   border-radius: 8px;
   font-size: 15px;
 }
+
 .button {
   display: inline-block;
   background: #142d24;
@@ -73,27 +94,34 @@ nav a {
   border-radius: 7px;
   text-decoration: none;
   margin-top: 15px;
+  border: none;
+  cursor: pointer;
 }
+
 section {
-  padding: 25px 18px;
+  padding: 30px 18px;
 }
+
 h2 {
   color: #142d24;
   margin-bottom: 18px;
 }
+
 .categories {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
+
 .category {
   background: white;
-  padding: 20px 10px;
+  padding: 22px 10px;
   text-align: center;
   border-radius: 10px;
   box-shadow: 0 2px 8px #eee;
   font-weight: bold;
 }
+
 .shop {
   background: white;
   padding: 20px;
@@ -101,23 +129,70 @@ h2 {
   margin-bottom: 12px;
   box-shadow: 0 2px 8px #eee;
 }
+
 .shop h3 {
   color: #142d24;
   margin-bottom: 8px;
 }
+
 .shop p {
   font-size: 13px;
   color: #666;
 }
-.register {
+
+.register-banner {
   background: #142d24;
   color: white;
   text-align: center;
   padding: 35px 20px;
 }
-.register h2 {
+
+.register-banner h2 {
   color: #f5c542;
 }
+
+#vendor-register {
+  background: white;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #ddd;
+}
+
+#vendor-register h2 {
+  text-align: center;
+}
+
+#vendor-register input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+#vendor-register button {
+  width: 100%;
+  padding: 14px;
+  background: #142d24;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#registerMessage {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
 footer {
   background: #101e18;
   color: white;
@@ -128,28 +203,40 @@ footer {
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="logo">DAURA <span>VENDORS</span></div>
   <p>ONLINE MALL</p>
 </header>
+
 <nav>
   <a href="#">Home</a>
   <a href="#categories">Categories</a>
   <a href="#shops">Shops</a>
-  <a href="#register">Join Us</a>
+  <a href="#vendor-register">Join Us</a>
 </nav>
+
 <div class="hero">
   <h1>Welcome to Daura Vendors Mall</h1>
+
   <p>One Market. Many Vendors. Endless Choices.</p>
 
-<input class="search" type="search" placeholder="Search products and shops...">
+  <input
+    class="search"
+    type="search"
+    placeholder="Search products and shops..."
+  >
 
-<a href="#shops" class="button">Explore Shops</a>
+  <br>
 
+  <a href="#shops" class="button">Explore Shops</a>
 </div>
+
 <section id="categories">
   <h2>Explore Categories</h2>
+
   <div class="categories">
     <div class="category">👗 Fashion</div>
     <div class="category">🍔 Food & Snacks</div>
@@ -159,36 +246,142 @@ footer {
     <div class="category">🏠 Home Items</div>
   </div>
 </section>
+
 <section id="shops">
   <h2>Featured Shops</h2>
+
   <div class="shop">
     <h3>Discover Our Vendors</h3>
     <p>Explore different businesses in Daura all in one place.</p>
   </div>
+
   <div class="shop">
     <h3>Are You a Business Owner?</h3>
     <p>Bring your business online and reach more customers.</p>
   </div>
 </section>
-<div class="register" id="register">
+
+<div class="register-banner">
   <h2>Own a Business?</h2>
   <p>Join Daura Vendors Online Mall today!</p>
-  <a href="#" class="button">Become a Vendor</a>
+
+  <a href="#vendor-register" class="button">
+    Become a Vendor
+  </a>
 </div>
+
+<section id="vendor-register">
+  <h2>Vendor Registration</h2>
+
+  <input
+    id="fullName"
+    type="text"
+    placeholder="Full Name"
+  >
+
+  <input
+    id="vendorEmail"
+    type="email"
+    placeholder="Email Address"
+  >
+
+  <input
+    id="vendorPhone"
+    type="tel"
+    placeholder="Phone Number"
+  >
+
+  <input
+    id="vendorPassword"
+    type="password"
+    placeholder="Create Password (Minimum 6 characters)"
+  >
+
+  <button onclick="registerVendor()">
+    Create Vendor Account
+  </button>
+
+  <p id="registerMessage"></p>
+</section>
+
 <footer>
   <h3>DAURA VENDORS ONLINE MALL</h3>
+
   <p>One Market. Many Vendors. Endless Choices.</p>
+
   <p>© 2026 Daura Vendors Mall. All Rights Reserved.</p>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "https://ftxpnduywabaqtrjoytd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
+const SUPABASE_URL =
+  "https://ftxpnduywabaqtrjoytd.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
+
 const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
-console.log("Daura Vendors Mall Supabase client initialized!");
+
+async function registerVendor() {
+
+  const fullName =
+    document.getElementById("fullName").value.trim();
+
+  const email =
+    document.getElementById("vendorEmail").value.trim();
+
+  const phone =
+    document.getElementById("vendorPhone").value.trim();
+
+  const password =
+    document.getElementById("vendorPassword").value;
+
+  const message =
+    document.getElementById("registerMessage");
+
+  if (!fullName || !email || !phone || !password) {
+    message.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent =
+      "Password must be at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } =
+    await supabaseClient.auth.signUp({
+
+      email: email,
+
+      password: password,
+
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone
+        }
+      }
+
+    });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent =
+    "Registration successful! Please check your email to confirm your account.";
+
+}
 </script>
+
 </body>
 </html>
