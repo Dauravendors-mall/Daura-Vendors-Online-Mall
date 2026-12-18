@@ -1,1 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daura Vendors Online Mall</title>
 
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: #222;
+}
+
+header {
+  background: #142d24;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #f5c542;
+}
+
+header p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  background: white;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+nav a {
+  text-decoration: none;
+  color: #142d24;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  background: #e8f0e9;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  color: #142d24;
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.button {
+  display: inline-block;
+  background: #142d24;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+section {
+  padding: 25px 18px;
+}
+
+h2 {
+  color: #142d24;
+  margin-bottom: 18px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.category {
+  background: white;
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #eee;
+  font-weight: bold;
+}
+
+.shop {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px #eee;
+}
+
+.shop h3 {
+  color: #142d24;
+  margin-bottom: 8px;
+}
+
+.shop p {
+  font-size: 13px;
+  color: #666;
+}
+
+.register {
+  background: #142d24;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.register h2 {
+  color: #f5c542;
+}
+
+footer {
+  background: #101e18;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DAURA <span>VENDORS</span></div>
+  <p>ONLINE MALL</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#shops">Shops</a>
+  <a href="#register">Join Us</a>
+</nav>
+
+<div class="hero">
+  <h1>Welcome to Daura Vendors Mall</h1>
+  <p>One Market. Many Vendors. Endless Choices.</p>
+
+  <input class="search" type="search"
+  placeholder="Search products and shops...">
+
+  <a href="#shops" class="button">Explore Shops</a>
+</div>
+
+<section id="categories">
+  <h2>Explore Categories</h2>
+
+  <div class="categories">
+    <div class="category">👗 Fashion</div>
+    <div class="category">🍔 Food & Snacks</div>
+    <div class="category">💄 Beauty</div>
+    <div class="category">🎁 Gifts</div>
+    <div class="category">👠 Shoes & Bags</div>
+    <div class="category">🏠 Home Items</div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>Featured Shops</h2>
+
+  <div class="shop">
+    <h3>Discover Our Vendors</h3>
+    <p>Explore different businesses in Daura all in one place.</p>
+  </div>
+
+  <div class="shop">
+    <h3>Are You a Business Owner?</h3>
+    <p>Bring your business online and reach more customers.</p>
+  </div>
+</section>
+
+<div class="register" id="register">
+  <h2>Own a Business?</h2>
+  <p>Join Daura Vendors Online Mall today!</p>
+  <a href="#" class="button">Become a Vendor</a>
+</div>
+
+<footer>
+  <h3>DAURA VENDORS ONLINE MALL</h3>
+  <p>One Market. Many Vendors. Endless Choices.</p>
+  <p>© 2026 Daura Vendors Mall. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
