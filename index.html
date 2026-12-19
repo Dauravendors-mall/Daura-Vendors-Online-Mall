@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Daura Vendors Online Mall</title>
 
 <link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
+
+<link rel="icon" type="image/png"
+href="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png">
+
+<link rel="apple-touch-icon"
+href="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png">
+
 <meta name="theme-color" content="#172554">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Daura Vendors Mall">
@@ -15,46 +23,164 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f5f6fa;color:#222}
-header{background:#172554;color:white;padding:22px;text-align:center}
+
+header{
+background:#172554;
+color:white;
+padding:22px;
+text-align:center
+}
+
+.header-logo{
+width:110px;
+height:110px;
+object-fit:contain;
+border-radius:15px;
+margin-bottom:10px;
+background:white;
+padding:5px
+}
+
 header h1{font-size:23px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px #0001}
-button{border:0;padding:11px 15px;border-radius:7px;background:#1d4ed8;color:white;cursor:pointer;margin:3px}
+
+nav{
+display:flex;
+gap:8px;
+justify-content:center;
+flex-wrap:wrap;
+background:white;
+padding:12px;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:0 2px 6px #0001
+}
+
+button{
+border:0;
+padding:11px 15px;
+border-radius:7px;
+background:#1d4ed8;
+color:white;
+cursor:pointer;
+margin:3px
+}
+
 button:hover{opacity:.85}
 nav button{background:#172554}
+
 .container{max-width:1100px;margin:20px auto;padding:12px}
-section{background:white;padding:20px;margin-bottom:20px;border-radius:12px;box-shadow:0 2px 8px #0001}
+
+section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 2px 8px #0001
+}
+
 h2{color:#172554;margin-bottom:15px}
 h3{margin:12px 0}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccc;border-radius:7px}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:7px 0 13px;
+border:1px solid #ccc;
+border-radius:7px
+}
+
 textarea{min-height:80px}
 label{font-weight:bold;font-size:14px}
 .hidden{display:none!important}
-.notice{padding:12px;background:#e0f2fe;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{border:1px solid #ddd;border-radius:10px;padding:12px;background:white;overflow:hidden}
-.card img.product-image{width:100%;height:170px;object-fit:cover;border-radius:8px}
-.shop-logo{width:90px!important;height:90px!important;object-fit:cover;border-radius:50%;border:2px solid #ddd;margin:8px 0}
-.logo-placeholder{width:90px;height:90px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;margin:8px auto;color:#555;font-size:12px}
+
+.notice{
+padding:12px;
+background:#e0f2fe;
+border-radius:7px;
+margin:12px 0;
+overflow-wrap:anywhere
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px
+}
+
+.card{
+border:1px solid #ddd;
+border-radius:10px;
+padding:12px;
+background:white;
+overflow:hidden
+}
+
+.card img.product-image{
+width:100%;
+height:170px;
+object-fit:cover;
+border-radius:8px
+}
+
+.shop-logo{
+width:90px!important;
+height:90px!important;
+object-fit:cover;
+border-radius:50%;
+border:2px solid #ddd;
+margin:8px 0
+}
+
+.logo-placeholder{
+width:90px;
+height:90px;
+border-radius:50%;
+background:#e5e7eb;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:8px auto;
+color:#555;
+font-size:12px
+}
+
 .price{color:#15803d;font-weight:bold;margin:8px 0}
 .small{font-size:13px;color:#666;margin:5px 0}
 .actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
 .danger{background:#dc2626}
 .green{background:#15803d}
 .orange{background:#d97706}
-footer{text-align:center;padding:25px;background:#172554;color:white}
+
+footer{
+text-align:center;
+padding:25px;
+background:#172554;
+color:white
+}
+
 a{text-decoration:none}
 .hero{text-align:center;padding:30px 10px}
 .hero p{line-height:1.7;margin:12px 0}
 hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+
 .shop-card{text-align:left}
 .shop-card .shop-heading{text-align:center}
 .shop-card .shop-logo{display:block;margin:8px auto}
 .shop-card h3{text-align:center;color:#172554}
 .shop-card .visit-shop-btn{width:100%;margin-top:12px}
+
 .back-button{background:#475569;margin-bottom:15px}
 .shop-detail-heading{text-align:center}
 .shop-detail-heading .shop-logo{display:block;margin:10px auto}
-.empty-state{padding:20px;text-align:center;color:#666;background:#f8fafc;border-radius:8px}
+.empty-state{
+padding:20px;
+text-align:center;
+color:#666;
+background:#f8fafc;
+border-radius:8px
+}
+
 @media(max-width:480px){
 header h1{font-size:19px}
 .container{padding:8px}
@@ -71,6 +197,11 @@ section{padding:15px}
 <body>
 
 <header>
+<img
+class="header-logo"
+src="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png"
+alt="Daura Vendors Mall Logo">
+
 <h1>DAURA VENDORS ONLINE MALL</h1>
 <p>Discover • Shop • Support Local Businesses</p>
 </header>
@@ -1068,7 +1199,7 @@ message("productMessage",uploadError.message);
 return;
 }
 
-const {data:publicData}=supabaseClient.storage
+const {data:publicData}=await supabaseClient.storage
 .from("Product-images")
 .getPublicUrl(path);
 
@@ -1737,9 +1868,7 @@ async function logout(){
 await supabaseClient.auth.signOut();
 
 currentUser=null;
-
 currentShop=null;
-
 selectedShop=null;
 
 location.reload();
