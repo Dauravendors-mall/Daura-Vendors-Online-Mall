@@ -692,6 +692,15 @@ return;
 
 }
 
+const productName=document.getElementById("productName").value.trim();
+const productPrice=Number(document.getElementById("productPrice").value);
+const productDescription=document.getElementById("productDescription").value.trim();
+
+if(!productName){
+alert("Please enter product name.");
+return;
+}
+
 const file=document.getElementById("productImage").files[0];
 
 if(!file){
@@ -735,12 +744,16 @@ const {data:urlData}=supabaseClient.storage
 .from("Product-images")
 .getPublicUrl(filePath);
 
+// IMPORTANT: Both name and product_name are included.
+// Your products table requires the name column.
+
 const {error}=await supabaseClient.from("products").insert({
 
 shop_id:currentShop.id,
-product_name:document.getElementById("productName").value.trim(),
-price:Number(document.getElementById("productPrice").value),
-description:document.getElementById("productDescription").value.trim(),
+name:productName,
+product_name:productName,
+price:productPrice,
+description:productDescription,
 image_url:urlData.publicUrl
 
 });
@@ -759,6 +772,13 @@ document.getElementById("productForm").reset();
 await loadMyProducts();
 
 });
+
+
+// PRODUCT DISPLAY NAME
+
+function getProductName(product){
+return product.product_name||product.name||"Unnamed Product";
+}
 
 
 // LOAD MY PRODUCTS
@@ -794,7 +814,7 @@ card.innerHTML=`
 
 <img src="${safeURL(product.image_url)}" alt="Product">
 
-<h3>${escapeHTML(product.product_name)}</h3>
+<h3>${escapeHTML(getProductName(product))}</h3>
 
 <p class="price">₦${Number(product.price).toLocaleString()}</p>
 
@@ -832,7 +852,9 @@ alert(error.message);
 return;
 }
 
-const name=prompt("Product name:",product.product_name);
+const oldName=getProductName(product);
+
+const name=prompt("Product name:",oldName);
 
 if(name===null)return;
 
@@ -844,13 +866,19 @@ const description=prompt("Description:",product.description||"");
 
 if(description===null)return;
 
+if(!name.trim()||isNaN(Number(price))||Number(price)<0){
+alert("Please enter a valid product name and price.");
+return;
+}
+
 const {error:updateError}=await supabaseClient
 .from("products")
 .update({
 
-product_name:name,
+name:name.trim(),
+product_name:name.trim(),
 price:Number(price),
-description:description
+description:description.trim()
 
 })
 .eq("id",id);
@@ -973,14 +1001,14 @@ const card=document.createElement("div");
 card.className="card";
 
 const whatsappMessage=encodeURIComponent(
-"Hello, I am interested in "+p.product_name
+"Hello, I am interested in "+getProductName(p)
 );
 
 card.innerHTML=`
 
 <img src="${safeURL(p.image_url)}" alt="Product">
 
-<h3>${escapeHTML(p.product_name)}</h3>
+<h3>${escapeHTML(getProductName(p))}</h3>
 
 <p class="price">₦${Number(p.price).toLocaleString()}</p>
 
@@ -990,7 +1018,7 @@ card.innerHTML=`
 
 <p class="small">Location: ${escapeHTML(p.location)}</p>
 
-<a href="https://wa.me/?text=${whatsappMessage}" target="_blank">
+<a href="https://wa.me/?text=${whatsappMessage}" target="_blank" rel="noopener">
 
 <button class="green">Order on WhatsApp</button>
 
@@ -1013,7 +1041,7 @@ const query=document.getElementById("searchProducts").value.toLowerCase();
 
 const filtered=allMarketplaceProducts.filter(p=>
 
-(p.product_name||"").toLowerCase().includes(query)||
+getProductName(p).toLowerCase().includes(query)||
 
 (p.shop_name||"").toLowerCase().includes(query)||
 
@@ -1196,7 +1224,7 @@ card.innerHTML=`
 
 <img src="${safeURL(p.image_url)}" alt="Product">
 
-<h3>${escapeHTML(p.product_name)}</h3>
+<h3>${escapeHTML(getProductName(p))}</h3>
 
 <p class="price">₦${Number(p.price).toLocaleString()}</p>
 
