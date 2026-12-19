@@ -1,11 +1,23 @@
 {
-  "name": "Daura Vendors Mall",
+  "name": "Daura Vendors Online Mall",
   "short_name": "DVM Mall",
-  "description": "Shop from trusted vendors in Daura.",
+  "description": "Discover, shop and support trusted vendors in Daura.",
   "start_url": "/Daura-Vendors-Online-Mall/",
   "scope": "/Daura-Vendors-Online-Mall/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#172554",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/Daura-Vendors-Online-Mall/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Daura-Vendors-Online-Mall/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
