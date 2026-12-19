@@ -1,0 +1,11 @@
+{
+  "name": "Daura Vendors Mall",
+  "short_name": "DVM Mall",
+  "description": "Shop from trusted vendors in Daura.",
+  "start_url": "/Daura-Vendors-Online-Mall/",
+  "scope": "/Daura-Vendors-Online-Mall/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#172554",
+  "orientation": "portrait"
+}
