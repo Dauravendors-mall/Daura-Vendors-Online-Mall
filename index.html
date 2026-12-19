@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Daura Vendors Online Mall</title>
 
 <link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
@@ -18,7 +17,7 @@
 body{background:#f5f6fa;color:#222}
 header{background:#172554;color:white;padding:22px;text-align:center}
 header h1{font-size:23px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:10}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px #0001}
 button{border:0;padding:11px 15px;border-radius:7px;background:#1d4ed8;color:white;cursor:pointer;margin:3px}
 button:hover{opacity:.85}
 nav button{background:#172554}
@@ -33,9 +32,9 @@ label{font-weight:bold;font-size:14px}
 .notice{padding:12px;background:#e0f2fe;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .card{border:1px solid #ddd;border-radius:10px;padding:12px;background:white;overflow:hidden}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.card img.product-image{width:100%;height:170px;object-fit:cover;border-radius:8px}
 .shop-logo{width:90px!important;height:90px!important;object-fit:cover;border-radius:50%;border:2px solid #ddd;margin:8px 0}
-.logo-placeholder{width:90px;height:90px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;margin:8px 0;color:#555;font-size:12px}
+.logo-placeholder{width:90px;height:90px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;margin:8px auto;color:#555;font-size:12px}
 .price{color:#15803d;font-weight:bold;margin:8px 0}
 .small{font-size:13px;color:#666;margin:5px 0}
 .actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
@@ -47,6 +46,25 @@ a{text-decoration:none}
 .hero{text-align:center;padding:30px 10px}
 .hero p{line-height:1.7;margin:12px 0}
 hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+.shop-card{text-align:left}
+.shop-card .shop-heading{text-align:center}
+.shop-card .shop-logo{display:block;margin:8px auto}
+.shop-card h3{text-align:center;color:#172554}
+.shop-card .visit-shop-btn{width:100%;margin-top:12px}
+.back-button{background:#475569;margin-bottom:15px}
+.shop-detail-heading{text-align:center}
+.shop-detail-heading .shop-logo{display:block;margin:10px auto}
+.empty-state{padding:20px;text-align:center;color:#666;background:#f8fafc;border-radius:8px}
+@media(max-width:480px){
+header h1{font-size:19px}
+.container{padding:8px}
+section{padding:15px}
+.card-grid{grid-template-columns:1fr 1fr;gap:9px}
+.card{padding:9px}
+.card img.product-image{height:125px}
+.card h3{font-size:15px}
+.card p{font-size:13px}
+}
 </style>
 </head>
 
@@ -59,7 +77,7 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 
 <nav>
 <button onclick="showSection('home')">Home</button>
-<button onclick="showSection('marketplace');loadMarketplace()">Marketplace</button>
+<button onclick="showMarketplace()">Marketplace</button>
 <button onclick="showSection('register')">Sign Up</button>
 <button onclick="showSection('login')">Login</button>
 <button onclick="openCustomerDashboard()">My Account</button>
@@ -69,40 +87,30 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 
 <div class="container">
 
-<!-- HOME -->
-
 <section id="home">
 <div class="hero">
 <h2>Welcome to Daura Vendors Online Mall</h2>
 <p>Discover trusted vendors, explore amazing products and support businesses in Daura and beyond.</p>
-
-<button onclick="showSection('marketplace');loadMarketplace()">Explore Marketplace</button>
+<button onclick="showMarketplace()">Explore Marketplace</button>
 <button onclick="showSection('register')">Create Account / Sign Up</button>
 </div>
 
 <h2>Shop Categories</h2>
-
 <div class="card-grid">
 <div class="card">Fashion</div>
-<div class="card">Food & Snacks</div>
+<div class="card">Food &amp; Snacks</div>
 <div class="card">Beauty</div>
 <div class="card">Gifts</div>
-<div class="card">Shoes & Bags</div>
+<div class="card">Shoes &amp; Bags</div>
 <div class="card">Home Items</div>
 </div>
 </section>
 
-
-<!-- ONE SIGN UP FOR CUSTOMERS AND VENDORS -->
-
 <section id="register" class="hidden">
-
 <h2>Create Your Account</h2>
-
 <p>Join Daura Vendors Online Mall. Create an account to shop or sell products.</p>
 
 <form id="registerForm">
-
 <label>Full Name</label>
 <input id="regName" type="text" placeholder="Enter your full name" required>
 
@@ -126,148 +134,81 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 </select>
 
 <button type="submit">Create Account</button>
-
 </form>
 
 <div id="otpBox" class="hidden">
-
 <hr>
-
 <h3>Email Verification</h3>
 <p>Enter the verification code sent to your email.</p>
-
 <input id="otpCode" placeholder="Enter OTP code">
-
 <button onclick="verifyOTP()">Verify Email</button>
 <button class="orange" onclick="resendOTP()">Resend Code</button>
-
 </div>
 
 <p id="registerMessage" class="notice"></p>
-
 </section>
-
-
-<!-- CUSTOMER DASHBOARD -->
 
 <section id="customerDashboard" class="hidden">
-
 <h2>Customer Dashboard</h2>
-
 <p id="customerWelcome"></p>
-
-<div class="notice">
-Welcome to your shopping account at Daura Vendors Online Mall.
-</div>
-
+<div class="notice">Welcome to your shopping account at Daura Vendors Online Mall.</div>
 <h3>My Account Information</h3>
-
 <div id="customerProfile" class="notice"></div>
-
 <h3>Start Shopping</h3>
-
 <p>Explore products from trusted vendors in Daura.</p>
-
-<button onclick="showSection('marketplace');loadMarketplace()">
-Explore Marketplace
-</button>
-
+<button onclick="showMarketplace()">Explore Marketplace</button>
 <br><br>
-
 <button class="danger" onclick="logout()">Logout</button>
-
 </section>
-
-
-<!-- LOGIN -->
 
 <section id="login" class="hidden">
-
 <h2>Login</h2>
-
 <form id="loginForm">
-
 <label>Email Address</label>
 <input id="loginEmail" type="email" required>
-
 <label>Password</label>
 <input id="loginPassword" type="password" required>
-
 <button type="submit">Login</button>
-
 </form>
-
-<button class="orange" onclick="showSection('forgotPassword')">
-Forgot Password?
-</button>
-
+<button class="orange" onclick="showSection('forgotPassword')">Forgot Password?</button>
 <p id="loginMessage" class="notice"></p>
-
 </section>
-
-
-<!-- FORGOT PASSWORD -->
 
 <section id="forgotPassword" class="hidden">
-
 <h2>Forgot Password</h2>
-
 <p>Enter your registered email address.</p>
-
 <form id="forgotForm">
-
 <label>Email Address</label>
 <input id="forgotEmail" type="email" required>
-
 <button type="submit">Send Recovery Link</button>
-
 </form>
-
 <p id="forgotMessage" class="notice"></p>
-
 </section>
-
-
-<!-- RESET PASSWORD -->
 
 <section id="resetPassword" class="hidden">
-
 <h2>Create New Password</h2>
-
 <form id="resetPasswordForm">
-
 <label>New Password</label>
 <input id="newPassword" type="password" minlength="6" required>
-
 <label>Confirm New Password</label>
 <input id="confirmPassword" type="password" minlength="6" required>
-
 <button type="submit">Update Password</button>
-
 </form>
-
 <p id="resetMessage" class="notice"></p>
-
 </section>
 
-
-<!-- SHOP REGISTRATION -->
-
 <section id="shopRegistration" class="hidden">
-
 <h2>Register Your Shop</h2>
-
 <p>Complete your shop details to start selling on Daura Vendors Online Mall.</p>
 
 <form id="shopForm">
-
 <label>Shop Name</label>
 <input id="shopName" required>
 
 <label>Shop Description</label>
 <textarea id="shopDescription" required></textarea>
 
-<label>Location</label>
+<label>Location / Address</label>
 <input id="shopLocation" required>
 
 <label>Business Phone Number</label>
@@ -277,33 +218,28 @@ Forgot Password?
 <input id="shopLogoFile" type="file" accept="image/jpeg,image/png,image/webp">
 
 <button type="submit">Submit Shop</button>
-
 </form>
 
 <p id="shopMessage" class="notice"></p>
-
 </section>
 
-
-<!-- VENDOR DASHBOARD -->
-
 <section id="vendorDashboard" class="hidden">
-
 <h2>Vendor Dashboard</h2>
-
 <p id="vendorWelcome"></p>
 
 <div id="shopInfo" class="notice"></div>
 
 <div id="shopProfileArea" class="hidden">
-
 <hr>
-
 <h3>My Shop Profile</h3>
-
 <div id="currentShopLogo"></div>
 
 <form id="shopProfileForm">
+<label>Shop Description</label>
+<textarea id="editShopDescription" required></textarea>
+
+<label>Location / Address</label>
+<input id="editShopLocation" required>
 
 <label>Business Phone Number</label>
 <input id="editShopPhone" type="tel" required>
@@ -312,21 +248,17 @@ Forgot Password?
 <input id="editShopLogo" type="file" accept="image/jpeg,image/png,image/webp">
 
 <button type="submit">Update Shop Profile</button>
-
 </form>
 
 <p id="profileMessage" class="notice"></p>
-
 </div>
 
 <hr>
 
 <div id="addProductArea" class="hidden">
-
 <h3>Add New Product</h3>
 
 <form id="productForm">
-
 <label>Product Name</label>
 <input id="productName" required>
 
@@ -340,63 +272,51 @@ Forgot Password?
 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
 
 <button type="submit">Upload Product</button>
-
 </form>
 
+<p id="productMessage" class="notice"></p>
 </div>
 
 <h3>My Products</h3>
-
 <div id="myProducts" class="card-grid"></div>
 
 <br>
-
 <button class="danger" onclick="logout()">Logout</button>
-
 </section>
-
-
-<!-- MARKETPLACE -->
 
 <section id="marketplace" class="hidden">
-
-<h2>Marketplace</h2>
-
-<input id="searchProducts" placeholder="Search products or shops..." oninput="filterMarketplace()">
-
+<h2>Daura Vendors Shops</h2>
+<p>Choose a shop to view its products.</p>
+<input id="searchProducts" placeholder="Search shop name, description or location..." oninput="filterMarketplace()">
 <div id="marketProducts" class="card-grid"></div>
-
 </section>
 
-
-<!-- ADMIN DASHBOARD -->
+<section id="individualShop" class="hidden">
+<button class="back-button" onclick="backToShops()">← Back to Shops</button>
+<div id="individualShopInfo" class="notice"></div>
+<h2>Products in This Shop</h2>
+<div id="individualShopProducts" class="card-grid"></div>
+</section>
 
 <section id="adminDashboard" class="hidden">
-
 <h2>Admin Dashboard</h2>
-
 <p id="adminMessage" class="notice">Checking admin access...</p>
 
 <div id="adminContent" class="hidden">
-
 <h3>Manage Shops</h3>
 <div id="adminShops" class="card-grid"></div>
 
 <h3>Manage Products</h3>
 <div id="adminProducts" class="card-grid"></div>
-
 </div>
-
 </section>
 
 </div>
-
 
 <footer>
 <p>Daura Vendors Online Mall</p>
 <p>Connecting Buyers and Vendors</p>
 </footer>
-
 
 <script>
 
@@ -421,55 +341,50 @@ let currentUser = null;
 let currentShop = null;
 let registrationEmail = "";
 let registrationRole = "";
-let allMarketplaceProducts = [];
+let allMarketplaceShops = [];
+let selectedShop = null;
 
 
-// GENERAL FUNCTIONS
+// GENERAL HELPERS
 
 function showSection(id){
-
 document.querySelectorAll(".container section").forEach(section=>{
 section.classList.add("hidden");
 });
 
-document.getElementById(id).classList.remove("hidden");
+const target=document.getElementById(id);
 
+if(target){
+target.classList.remove("hidden");
+}
+
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function message(id,text){
-document.getElementById(id).textContent=text;
+const el=document.getElementById(id);
+if(el)el.textContent=text;
 }
 
 function escapeHTML(value){
-
-return String(value??"").replace(/[&<>"']/g,function(c){
-return {
+return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#039;"
-}[c];
-});
-
+}[c]));
 }
 
 function safeURL(value){
-
 try{
 const url=new URL(value);
 if(url.protocol==="https:")return url.href;
 }catch(e){}
-
 return "";
-
 }
 
-
-// IMAGE VALIDATION
-
 function validateImage(file){
-
 if(!file)return "Please select an image.";
 
 if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
@@ -481,20 +396,13 @@ return "Image must be 5MB or smaller.";
 }
 
 return "";
-
 }
 
-
-// SHOP LOGO UPLOAD
-
 async function uploadShopLogo(file){
-
 const validation=validateImage(file);
-
 if(validation)throw new Error(validation);
 
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
 const filePath=currentUser.id+"/"+Date.now()+"_"+safeName;
 
 const {error}=await supabaseClient.storage
@@ -511,14 +419,9 @@ const {data}=supabaseClient.storage
 .getPublicUrl(filePath);
 
 return data.publicUrl;
-
 }
 
-
-// WHATSAPP
-
 function whatsappNumber(phone){
-
 let number=String(phone||"").replace(/\D/g,"");
 
 if(number.startsWith("0")){
@@ -526,14 +429,9 @@ number="234"+number.substring(1);
 }
 
 return number;
-
 }
 
-
-// SHOP LOGO DISPLAY
-
 function shopLogoHTML(url){
-
 const image=safeURL(url);
 
 if(!image){
@@ -541,11 +439,19 @@ return '<div class="logo-placeholder">No Logo</div>';
 }
 
 return '<img class="shop-logo" src="'+escapeHTML(image)+'" alt="Shop Logo">';
+}
 
+function getProductName(product){
+return product.product_name||product.name||"Unnamed Product";
+}
+
+function showMarketplace(){
+showSection("marketplace");
+loadMarketplace();
 }
 
 
-// AUTH EVENTS
+// AUTH EVENTS AND SESSION
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
 
@@ -558,11 +464,7 @@ message("resetMessage","Enter your new password.");
 
 });
 
-
-// RESTORE SESSION
-
 async function getSession(){
-
 const {data,error}=await supabaseClient.auth.getSession();
 
 if(error){
@@ -571,13 +473,12 @@ return;
 }
 
 currentUser=data.session?.user||null;
-
 }
 
 getSession();
 
 
-// ONE SIGN UP FORM FOR BOTH ACCOUNT TYPES
+// SIGN UP
 
 document.getElementById("registerForm").addEventListener("submit",async function(e){
 
@@ -606,18 +507,15 @@ registrationRole=role;
 message("registerMessage","Creating your account...");
 
 const {error}=await supabaseClient.auth.signUp({
-
-email:email,
-password:password,
-
+email,
+password,
 options:{
 data:{
 full_name:name,
-phone:phone,
+phone,
 account_type:role
 }
 }
-
 });
 
 if(error){
@@ -625,17 +523,14 @@ message("registerMessage",error.message);
 return;
 }
 
-message(
-"registerMessage",
-"Account registration started. Check your email for the verification code."
-);
+message("registerMessage","Account registration started. Check your email for the verification code.");
 
 document.getElementById("otpBox").classList.remove("hidden");
 
 });
 
 
-// VERIFY EMAIL FOR CUSTOMER OR VENDOR
+// VERIFY EMAIL
 
 async function verifyOTP(){
 
@@ -647,11 +542,9 @@ return;
 }
 
 const {data,error}=await supabaseClient.auth.verifyOtp({
-
 email:registrationEmail,
-token:token,
+token,
 type:"signup"
-
 });
 
 if(error){
@@ -681,9 +574,6 @@ showSection("shopRegistration");
 
 }
 
-
-// RESEND OTP
-
 async function resendOTP(){
 
 if(!registrationEmail){
@@ -692,10 +582,8 @@ return;
 }
 
 const {error}=await supabaseClient.auth.resend({
-
 type:"signup",
 email:registrationEmail
-
 });
 
 if(error){
@@ -708,7 +596,7 @@ alert("Verification code sent again.");
 }
 
 
-// LOGIN
+// LOGIN AND ROUTING
 
 document.getElementById("loginForm").addEventListener("submit",async function(e){
 
@@ -720,10 +608,8 @@ const password=document.getElementById("loginPassword").value;
 message("loginMessage","Logging in...");
 
 const {data,error}=await supabaseClient.auth.signInWithPassword({
-
-email:email,
-password:password
-
+email,
+password
 });
 
 if(error){
@@ -739,14 +625,9 @@ await routeUser();
 
 });
 
-
-// ROUTE USER TO CORRECT DASHBOARD
-
 async function routeUser(){
 
 if(!currentUser)return;
-
-// CHECK ADMIN FIRST
 
 const {data:admin}=await supabaseClient
 .from("admin_users")
@@ -762,23 +643,17 @@ return;
 
 const accountType=currentUser.user_metadata?.account_type;
 
-// CUSTOMER
-
 if(accountType==="customer"){
 await loadCustomerDashboard();
 showSection("customerDashboard");
 return;
 }
 
-// VENDOR
-
 if(accountType==="vendor"){
 await loadVendorDashboard();
 showSection("vendorDashboard");
 return;
 }
-
-// SUPPORT OLDER VENDOR ACCOUNTS
 
 const {data:shop}=await supabaseClient
 .from("shops")
@@ -791,8 +666,6 @@ await loadVendorDashboard();
 showSection("vendorDashboard");
 return;
 }
-
-// DEFAULT
 
 await loadCustomerDashboard();
 showSection("customerDashboard");
@@ -820,7 +693,6 @@ showSection("customerDashboard");
 
 }
 
-
 async function loadCustomerDashboard(){
 
 if(!currentUser)return;
@@ -831,15 +703,15 @@ document.getElementById("customerWelcome").textContent=
 "Welcome, "+name+"!";
 
 document.getElementById("customerProfile").innerHTML=
-
 "<b>Name:</b> "+escapeHTML(name)+
 "<br><b>Email:</b> "+escapeHTML(currentUser.email)+
-"<br><b>Phone:</b> "+escapeHTML(currentUser.user_metadata?.phone||"Not provided");
+"<br><b>Phone:</b> "+
+escapeHTML(currentUser.user_metadata?.phone||"Not provided");
 
 }
 
 
-// FORGOT PASSWORD
+// FORGOT AND RESET PASSWORD
 
 document.getElementById("forgotForm").addEventListener("submit",async function(e){
 
@@ -849,9 +721,10 @@ const email=document.getElementById("forgotEmail").value.trim();
 
 const redirectURL=window.location.origin+window.location.pathname;
 
-const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-redirectTo:redirectURL
-});
+const {error}=await supabaseClient.auth.resetPasswordForEmail(
+email,
+{redirectTo:redirectURL}
+);
 
 if(error){
 message("forgotMessage",error.message);
@@ -861,9 +734,6 @@ return;
 message("forgotMessage","Password recovery link sent. Check your email inbox and spam folder.");
 
 });
-
-
-// UPDATE PASSWORD
 
 document.getElementById("resetPasswordForm").addEventListener("submit",async function(e){
 
@@ -877,9 +747,7 @@ message("resetMessage","Passwords do not match.");
 return;
 }
 
-const {error}=await supabaseClient.auth.updateUser({
-password:password
-});
+const {error}=await supabaseClient.auth.updateUser({password});
 
 if(error){
 message("resetMessage",error.message);
@@ -890,9 +758,7 @@ message("resetMessage","Password updated successfully!");
 
 await supabaseClient.auth.signOut();
 
-setTimeout(()=>{
-showSection("login");
-},2000);
+setTimeout(()=>showSection("login"),2000);
 
 });
 
@@ -942,11 +808,17 @@ return;
 const {error}=await supabaseClient.from("shops").insert({
 
 owner_id:currentUser.id,
+
 shop_name:document.getElementById("shopName").value.trim(),
+
 description:document.getElementById("shopDescription").value.trim(),
+
 location:document.getElementById("shopLocation").value.trim(),
+
 public_phone:document.getElementById("shopPhone").value.trim(),
+
 logo_url:logoURL,
+
 status:"pending"
 
 });
@@ -961,6 +833,7 @@ message("shopMessage","Shop application submitted successfully. Waiting for admi
 document.getElementById("shopForm").reset();
 
 await loadVendorDashboard();
+
 showSection("vendorDashboard");
 
 });
@@ -976,33 +849,31 @@ message("loginMessage","Please login first.");
 return;
 }
 
-if(currentUser.user_metadata?.account_type==="customer"){
-alert("Customer accounts cannot access Vendor Dashboard.");
+if(currentUser.user_metadata?.account_type!=="vendor"){
+alert("This account is not a vendor account.");
 return;
 }
 
-showSection("vendorDashboard");
 await loadVendorDashboard();
+
+showSection("vendorDashboard");
 
 }
 
 
 async function loadVendorDashboard(){
 
-if(!currentUser){
+if(!currentUser)return;
 
-document.getElementById("vendorWelcome").textContent="Please login to access your dashboard.";
-document.getElementById("shopInfo").textContent="Login is required.";
+const shopInfo=document.getElementById("shopInfo");
+const profileArea=document.getElementById("shopProfileArea");
+const productArea=document.getElementById("addProductArea");
+const productsArea=document.getElementById("myProducts");
 
-document.getElementById("addProductArea").classList.add("hidden");
-document.getElementById("shopProfileArea").classList.add("hidden");
+shopInfo.innerHTML="Loading your shop information...";
 
-return;
-
-}
-
-document.getElementById("vendorWelcome").textContent=
-"Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email);
+profileArea.classList.add("hidden");
+productArea.classList.add("hidden");
 
 const {data:shop,error}=await supabaseClient
 .from("shops")
@@ -1011,227 +882,291 @@ const {data:shop,error}=await supabaseClient
 .maybeSingle();
 
 if(error){
-document.getElementById("shopInfo").textContent=error.message;
+shopInfo.textContent=error.message;
 return;
 }
 
-currentShop=shop;
+document.getElementById("vendorWelcome").textContent=
+"Welcome, "+
+(currentUser.user_metadata?.full_name||currentUser.email);
+
+
+// VENDOR HAS NO SHOP
 
 if(!shop){
 
-document.getElementById("shopInfo").textContent="You have not registered a shop yet.";
+currentShop=null;
 
-document.getElementById("addProductArea").classList.add("hidden");
-document.getElementById("shopProfileArea").classList.add("hidden");
-document.getElementById("myProducts").innerHTML="";
+shopInfo.innerHTML=
+'<p>You have not registered a shop yet.</p>'+
+'<button onclick="showSection(\'shopRegistration\')">Register Your Shop</button>';
+
+productsArea.innerHTML="";
 
 return;
 
 }
 
-document.getElementById("shopInfo").innerHTML=
+
+// VENDOR HAS A SHOP
+
+currentShop=shop;
+
+shopInfo.innerHTML=
 
 shopLogoHTML(shop.logo_url)+
-"<br><b>"+escapeHTML(shop.shop_name)+"</b>"+
-"<br>Location: "+escapeHTML(shop.location||"Not provided")+
-"<br>Phone: "+escapeHTML(shop.public_phone||"Not provided")+
-"<br>Status: "+escapeHTML(shop.status);
 
-document.getElementById("shopProfileArea").classList.remove("hidden");
+'<h3>'+escapeHTML(shop.shop_name)+'</h3>'+
 
-document.getElementById("currentShopLogo").innerHTML=
-shopLogoHTML(shop.logo_url);
+'<p>'+escapeHTML(shop.description||"")+'</p>'+
+
+'<p>Location: '+escapeHTML(shop.location||"")+'</p>'+
+
+'<p>Phone: '+escapeHTML(shop.public_phone||"")+'</p>'+
+
+'<p>Status: <b>'+escapeHTML(shop.status)+'</b></p>';
+
+
+// SHOW PROFILE AND PRODUCT SECTIONS
+
+profileArea.classList.remove("hidden");
+productArea.classList.remove("hidden");
+
+
+// FILL PROFILE INPUTS
+
+document.getElementById("editShopDescription").value=
+shop.description||"";
+
+document.getElementById("editShopLocation").value=
+shop.location||"";
 
 document.getElementById("editShopPhone").value=
 shop.public_phone||"";
 
-if(shop.status==="approved"){
-document.getElementById("addProductArea").classList.remove("hidden");
-}else{
-document.getElementById("addProductArea").classList.add("hidden");
-}
+
+// SHOW CURRENT LOGO
+
+document.getElementById("currentShopLogo").innerHTML=
+shopLogoHTML(shop.logo_url);
+
+
+// LOAD PRODUCTS
 
 await loadMyProducts();
 
 }
 
 
-// UPDATE SHOP PROFILE
+// EDIT SHOP PROFILE
 
 document.getElementById("shopProfileForm").addEventListener("submit",async function(e){
 
 e.preventDefault();
 
-if(!currentUser||!currentShop){
-alert("Please login and register your shop first.");
+if(!currentShop||!currentUser){
+message("profileMessage","Shop not found.");
 return;
 }
 
-const phone=document.getElementById("editShopPhone").value.trim();
+message("profileMessage","Updating shop profile...");
+
 const logoFile=document.getElementById("editShopLogo").files[0];
 
 let logoURL=currentShop.logo_url||"";
 
 if(logoFile){
+
 try{
 logoURL=await uploadShopLogo(logoFile);
 }catch(error){
 message("profileMessage",error.message);
 return;
 }
+
 }
 
-const {data,error}=await supabaseClient
-.from("shops")
-.update({
-public_phone:phone,
+const updates={
+
+description:document.getElementById("editShopDescription").value.trim(),
+
+location:document.getElementById("editShopLocation").value.trim(),
+
+public_phone:document.getElementById("editShopPhone").value.trim(),
+
 logo_url:logoURL
-})
-.eq("id",currentShop.id)
-.select("id");
+
+};
+
+const {error}=await supabaseClient
+.from("shops")
+.update(updates)
+.eq("id",currentShop.id);
 
 if(error){
 message("profileMessage",error.message);
 return;
 }
 
-if(!data||data.length===0){
-message("profileMessage","Update was not completed. Check permissions.");
-return;
-}
+message("profileMessage","Shop profile updated successfully.");
 
-message("profileMessage","Shop profile updated successfully!");
+document.getElementById("editShopLogo").value="";
 
 await loadVendorDashboard();
+
 await loadMarketplace();
 
 });
 
 
-// ADD PRODUCT
+// PRODUCT UPLOAD
 
 document.getElementById("productForm").addEventListener("submit",async function(e){
 
 e.preventDefault();
 
-if(!currentUser||!currentShop||currentShop.status!=="approved"){
-alert("Your shop must be approved before uploading products.");
+if(!currentShop||!currentUser){
+message("productMessage","Please register your shop first.");
 return;
 }
 
-const productName=document.getElementById("productName").value.trim();
-const productPrice=Number(document.getElementById("productPrice").value);
-const productDescription=document.getElementById("productDescription").value.trim();
 const file=document.getElementById("productImage").files[0];
-
-if(!file){
-alert("Please select a product image.");
-return;
-}
 
 const validation=validateImage(file);
 
 if(validation){
-alert(validation);
+message("productMessage",validation);
 return;
 }
 
+const name=document.getElementById("productName").value.trim();
+
+const price=Number(document.getElementById("productPrice").value);
+
+const description=document.getElementById("productDescription").value.trim();
+
+if(!name||!Number.isFinite(price)||price<0){
+message("productMessage","Enter a valid product name and price.");
+return;
+}
+
+message("productMessage","Uploading product...");
+
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const filePath=currentUser.id+"/"+Date.now()+"_"+safeName;
+
+const path=currentUser.id+"/"+Date.now()+"_"+safeName;
 
 const {error:uploadError}=await supabaseClient.storage
 .from("Product-images")
-.upload(filePath,file,{
+.upload(path,file,{
 contentType:file.type,
 upsert:false
 });
 
 if(uploadError){
-alert("Image upload failed: "+uploadError.message);
+message("productMessage",uploadError.message);
 return;
 }
 
-const {data:urlData}=supabaseClient.storage
+const {data:publicData}=supabaseClient.storage
 .from("Product-images")
-.getPublicUrl(filePath);
+.getPublicUrl(path);
 
 const {error}=await supabaseClient.from("products").insert({
 
 shop_id:currentShop.id,
-name:productName,
-product_name:productName,
-price:productPrice,
-description:productDescription,
-image_url:urlData.publicUrl
+
+name,
+
+product_name:name,
+
+price,
+
+description,
+
+image_url:publicData.publicUrl
 
 });
 
 if(error){
-alert("Product could not be saved: "+error.message);
+message("productMessage",error.message);
 return;
 }
 
-alert("Product uploaded successfully!");
+message("productMessage","Product uploaded successfully.");
 
 document.getElementById("productForm").reset();
 
 await loadMyProducts();
-await loadMarketplace();
 
 });
 
 
-// PRODUCT NAME
-
-function getProductName(product){
-return product.product_name||product.name||"Unnamed Product";
-}
-
-
-// LOAD MY PRODUCTS
+// LOAD VENDOR PRODUCTS
 
 async function loadMyProducts(){
 
 if(!currentShop)return;
 
-const {data,error}=await supabaseClient
+const area=document.getElementById("myProducts");
+
+area.innerHTML="Loading products...";
+
+const {data:products,error}=await supabaseClient
 .from("products")
 .select("*")
 .eq("shop_id",currentShop.id)
 .order("created_at",{ascending:false});
 
 if(error){
-document.getElementById("myProducts").textContent=error.message;
+area.textContent=error.message;
 return;
 }
 
-const area=document.getElementById("myProducts");
 area.innerHTML="";
 
-(data||[]).forEach(product=>{
+if(!products||products.length===0){
+
+area.innerHTML=
+'<div class="empty-state">You have not uploaded any products yet.</div>';
+
+return;
+
+}
+
+products.forEach(product=>{
 
 const card=document.createElement("div");
+
 card.className="card";
 
-card.innerHTML=`
+card.innerHTML=
 
-<img src="${safeURL(product.image_url)}" alt="Product">
+'<img class="product-image" src="'+
+escapeHTML(safeURL(product.image_url))+
+'" alt="Product">'+
 
-<h3>${escapeHTML(getProductName(product))}</h3>
+'<h3>'+escapeHTML(getProductName(product))+'</h3>'+
 
-<p class="price">₦${Number(product.price).toLocaleString()}</p>
+'<p class="price">₦'+Number(product.price).toLocaleString()+'</p>'+
 
-<p>${escapeHTML(product.description||"")}</p>
+'<p>'+escapeHTML(product.description||"")+'</p>'+
 
-<div class="actions">
+'<div class="actions">'+
 
-<button onclick="editProduct('${product.id}')">Edit</button>
+'<button class="edit-product-btn">Edit</button>'+
 
-<button class="danger" onclick="deleteProduct('${product.id}')">Delete</button>
+'<button class="danger delete-product-btn">Delete</button>'+
 
-</div>
+'</div>';
 
-`;
+card.querySelector(".edit-product-btn").addEventListener(
+"click",()=>editProduct(product.id)
+);
+
+card.querySelector(".delete-product-btn").addEventListener(
+"click",()=>deleteProduct(product.id)
+);
 
 area.appendChild(card);
 
@@ -1256,12 +1191,15 @@ return;
 }
 
 const name=prompt("Product name:",getProductName(product));
+
 if(name===null)return;
 
 const price=prompt("Price:",product.price);
+
 if(price===null)return;
 
 const description=prompt("Description:",product.description||"");
+
 if(description===null)return;
 
 if(!name.trim()||isNaN(Number(price))||Number(price)<0){
@@ -1328,34 +1266,18 @@ await loadMarketplace();
 }
 
 
-// MARKETPLACE
+// SHOP-BY-SHOP MARKETPLACE
 
 async function loadMarketplace(){
 
 const area=document.getElementById("marketProducts");
-area.innerHTML="Loading products...";
 
-const {data:shops,error:shopError}=await supabaseClient
+area.innerHTML="Loading shops...";
+
+const {data:shops,error}=await supabaseClient
 .from("shops")
-.select("id,shop_name,location,status,logo_url,public_phone")
-.eq("status","approved");
-
-if(shopError){
-area.textContent=shopError.message;
-return;
-}
-
-if(!shops||shops.length===0){
-area.textContent="No approved shops available yet.";
-return;
-}
-
-const shopIds=shops.map(s=>s.id);
-
-const {data:products,error}=await supabaseClient
-.from("products")
 .select("*")
-.in("shop_id",shopIds)
+.eq("status","approved")
 .order("created_at",{ascending:false});
 
 if(error){
@@ -1363,75 +1285,56 @@ area.textContent=error.message;
 return;
 }
 
-allMarketplaceProducts=(products||[]).map(p=>{
+allMarketplaceShops=shops||[];
 
-const shop=shops.find(s=>s.id===p.shop_id);
-
-return {
-...p,
-shop_name:shop?.shop_name||"",
-location:shop?.location||"",
-logo_url:shop?.logo_url||"",
-public_phone:shop?.public_phone||""
-};
-
-});
-
-renderMarketplace(allMarketplaceProducts);
+renderMarketplace(allMarketplaceShops);
 
 }
 
 
-// DISPLAY MARKETPLACE
-
-function renderMarketplace(products){
+function renderMarketplace(shops){
 
 const area=document.getElementById("marketProducts");
+
 area.innerHTML="";
 
-if(!products.length){
-area.textContent="No products found.";
+if(!shops||shops.length===0){
+
+area.innerHTML=
+'<div class="empty-state">No approved shops found.</div>';
+
 return;
+
 }
 
-products.forEach(p=>{
+shops.forEach(shop=>{
 
 const card=document.createElement("div");
-card.className="card";
 
-const whatsappMessage=encodeURIComponent(
-"Hello, I am interested in "+getProductName(p)
+card.className="card shop-card";
+
+card.innerHTML=
+
+'<div class="shop-heading">'+
+shopLogoHTML(shop.logo_url)+
+'<h3>'+escapeHTML(shop.shop_name)+'</h3>'+
+'</div>'+
+
+'<p>'+escapeHTML(shop.description||"No description provided.")+'</p>'+
+
+'<p class="small"><b>Address:</b> '+
+escapeHTML(shop.location||"Not provided")+
+'</p>'+
+
+'<p class="small"><b>Phone:</b> '+
+escapeHTML(shop.public_phone||"Not provided")+
+'</p>'+
+
+'<button class="green visit-shop-btn">Visit Shop</button>';
+
+card.querySelector(".visit-shop-btn").addEventListener(
+"click",()=>openIndividualShop(shop.id)
 );
-
-const phone=whatsappNumber(p.public_phone);
-
-const whatsappLink=phone?
-"https://wa.me/"+phone+"?text="+whatsappMessage:
-"https://wa.me/?text="+whatsappMessage;
-
-card.innerHTML=`
-
-${shopLogoHTML(p.logo_url)}
-
-<p class="small"><b>${escapeHTML(p.shop_name)}</b></p>
-
-<img src="${safeURL(p.image_url)}" alt="Product">
-
-<h3>${escapeHTML(getProductName(p))}</h3>
-
-<p class="price">₦${Number(p.price).toLocaleString()}</p>
-
-<p>${escapeHTML(p.description||"")}</p>
-
-<p class="small">Location: ${escapeHTML(p.location)}</p>
-
-<p class="small">Phone: ${escapeHTML(p.public_phone||"Not provided")}</p>
-
-<a href="${whatsappLink}" target="_blank" rel="noopener">
-<button class="green">Contact Vendor on WhatsApp</button>
-</a>
-
-`;
 
 area.appendChild(card);
 
@@ -1440,18 +1343,153 @@ area.appendChild(card);
 }
 
 
-// SEARCH PRODUCTS
+// OPEN INDIVIDUAL SHOP
+
+async function openIndividualShop(shopId){
+
+const shop=allMarketplaceShops.find(
+s=>String(s.id)===String(shopId)
+);
+
+if(!shop){
+alert("Shop not found. Please refresh the Marketplace.");
+return;
+}
+
+selectedShop=shop;
+
+showSection("individualShop");
+
+const phone=whatsappNumber(shop.public_phone);
+
+const contactLink=phone?
+"https://wa.me/"+phone:
+"https://wa.me/";
+
+document.getElementById("individualShopInfo").innerHTML=
+
+'<div class="shop-detail-heading">'+
+
+shopLogoHTML(shop.logo_url)+
+
+'<h2>'+escapeHTML(shop.shop_name)+'</h2>'+
+
+'</div>'+
+
+'<p>'+escapeHTML(shop.description||"No description provided.")+'</p>'+
+
+'<hr>'+
+
+'<p><b>Address:</b> '+
+escapeHTML(shop.location||"Not provided")+
+'</p>'+
+
+'<p><b>Phone:</b> '+
+escapeHTML(shop.public_phone||"Not provided")+
+'</p>'+
+
+'<p><a href="'+contactLink+'" target="_blank" rel="noopener">'+
+'<button class="green">Contact This Shop on WhatsApp</button>'+
+'</a></p>';
+
+await loadIndividualShopProducts(shop.id);
+
+}
+
+
+// LOAD PRODUCTS FOR SELECTED SHOP
+
+async function loadIndividualShopProducts(shopId){
+
+const area=document.getElementById("individualShopProducts");
+
+area.innerHTML="Loading products...";
+
+const {data:products,error}=await supabaseClient
+.from("products")
+.select("*")
+.eq("shop_id",shopId)
+.order("created_at",{ascending:false});
+
+if(error){
+area.textContent=error.message;
+return;
+}
+
+area.innerHTML="";
+
+if(!products||products.length===0){
+
+area.innerHTML=
+'<div class="empty-state">This shop has not uploaded any products yet.</div>';
+
+return;
+
+}
+
+products.forEach(product=>{
+
+const card=document.createElement("div");
+
+card.className="card";
+
+const phone=whatsappNumber(selectedShop?.public_phone);
+
+const whatsappMessage=encodeURIComponent(
+"Hello "+(selectedShop?.shop_name||"Vendor")+
+", I am interested in "+getProductName(product)
+);
+
+const whatsappLink=phone?
+"https://wa.me/"+phone+"?text="+whatsappMessage:
+"https://wa.me/?text="+whatsappMessage;
+
+card.innerHTML=
+
+'<img class="product-image" src="'+
+escapeHTML(safeURL(product.image_url))+
+'" alt="Product">'+
+
+'<h3>'+escapeHTML(getProductName(product))+'</h3>'+
+
+'<p class="price">₦'+Number(product.price).toLocaleString()+'</p>'+
+
+'<p>'+escapeHTML(product.description||"")+'</p>'+
+
+'<a href="'+whatsappLink+'" target="_blank" rel="noopener">'+
+'<button class="green">Contact Vendor on WhatsApp</button>'+
+'</a>';
+
+area.appendChild(card);
+
+});
+
+}
+
+
+function backToShops(){
+
+showSection("marketplace");
+
+}
+
+
+// SEARCH SHOPS
 
 function filterMarketplace(){
 
-const query=document.getElementById("searchProducts").value.toLowerCase();
+const query=document.getElementById("searchProducts")
+.value.toLowerCase().trim();
 
-const filtered=allMarketplaceProducts.filter(p=>
+const filtered=allMarketplaceShops.filter(shop=>
 
-getProductName(p).toLowerCase().includes(query)||
-(p.shop_name||"").toLowerCase().includes(query)||
-(p.description||"").toLowerCase().includes(query)||
-(p.location||"").toLowerCase().includes(query)
+(shop.shop_name||"").toLowerCase().includes(query)||
+
+(shop.description||"").toLowerCase().includes(query)||
+
+(shop.location||"").toLowerCase().includes(query)||
+
+(shop.public_phone||"").toLowerCase().includes(query)
 
 );
 
@@ -1465,6 +1503,7 @@ renderMarketplace(filtered);
 async function openAdminDashboard(){
 
 showSection("adminDashboard");
+
 await loadAdminDashboard();
 
 }
@@ -1473,13 +1512,17 @@ await loadAdminDashboard();
 async function loadAdminDashboard(){
 
 const box=document.getElementById("adminMessage");
+
 const content=document.getElementById("adminContent");
 
 content.classList.add("hidden");
 
 if(!currentUser){
+
 box.textContent="Please login with your admin account first.";
+
 return;
+
 }
 
 const {data:admin,error}=await supabaseClient
@@ -1489,19 +1532,27 @@ const {data:admin,error}=await supabaseClient
 .maybeSingle();
 
 if(error){
+
 box.textContent="Admin verification error: "+error.message;
+
 return;
+
 }
 
 if(!admin){
+
 box.textContent="Access denied. This account is not registered as an admin.";
+
 return;
+
 }
 
 box.textContent="Welcome, Admin.";
+
 content.classList.remove("hidden");
 
 await loadAdminShops();
+
 await loadAdminProducts();
 
 }
@@ -1512,6 +1563,7 @@ await loadAdminProducts();
 async function loadAdminShops(){
 
 const area=document.getElementById("adminShops");
+
 area.innerHTML="Loading shops...";
 
 const {data,error}=await supabaseClient
@@ -1529,33 +1581,44 @@ area.innerHTML="";
 (data||[]).forEach(shop=>{
 
 const card=document.createElement("div");
+
 card.className="card";
 
-card.innerHTML=`
+card.innerHTML=
 
-${shopLogoHTML(shop.logo_url)}
+shopLogoHTML(shop.logo_url)+
 
-<h3>${escapeHTML(shop.shop_name)}</h3>
+'<h3>'+escapeHTML(shop.shop_name)+'</h3>'+
 
-<p>${escapeHTML(shop.description||"")}</p>
+'<p>'+escapeHTML(shop.description||"")+'</p>'+
 
-<p>Location: ${escapeHTML(shop.location||"")}</p>
+'<p>Location: '+escapeHTML(shop.location||"")+'</p>'+
 
-<p>Phone: ${escapeHTML(shop.public_phone||"Not provided")}</p>
+'<p>Phone: '+escapeHTML(shop.public_phone||"Not provided")+'</p>'+
 
-<p>Status: <b>${escapeHTML(shop.status)}</b></p>
+'<p>Status: <b>'+escapeHTML(shop.status)+'</b></p>'+
 
-<div class="actions">
+'<div class="actions">'+
 
-<button class="green" onclick="changeShopStatus('${shop.id}','approved')">Approve</button>
+'<button class="green approve-btn">Approve</button>'+
 
-<button class="orange" onclick="changeShopStatus('${shop.id}','pending')">Set Pending</button>
+'<button class="orange pending-btn">Set Pending</button>'+
 
-<button class="danger" onclick="changeShopStatus('${shop.id}','rejected')">Reject</button>
+'<button class="danger reject-btn">Reject</button>'+
 
-</div>
+'</div>';
 
-`;
+card.querySelector(".approve-btn").addEventListener(
+"click",()=>changeShopStatus(shop.id,"approved")
+);
+
+card.querySelector(".pending-btn").addEventListener(
+"click",()=>changeShopStatus(shop.id,"pending")
+);
+
+card.querySelector(".reject-btn").addEventListener(
+"click",()=>changeShopStatus(shop.id,"rejected")
+);
 
 area.appendChild(card);
 
@@ -1570,7 +1633,7 @@ async function changeShopStatus(id,status){
 
 const {error}=await supabaseClient
 .from("shops")
-.update({status:status})
+.update({status})
 .eq("id",id);
 
 if(error){
@@ -1581,6 +1644,7 @@ return;
 alert("Shop status updated.");
 
 await loadAdminShops();
+
 await loadMarketplace();
 
 }
@@ -1591,6 +1655,7 @@ await loadMarketplace();
 async function loadAdminProducts(){
 
 const area=document.getElementById("adminProducts");
+
 area.innerHTML="Loading products...";
 
 const {data,error}=await supabaseClient
@@ -1608,19 +1673,24 @@ area.innerHTML="";
 (data||[]).forEach(p=>{
 
 const card=document.createElement("div");
+
 card.className="card";
 
-card.innerHTML=`
+card.innerHTML=
 
-<img src="${safeURL(p.image_url)}" alt="Product">
+'<img class="product-image" src="'+
+escapeHTML(safeURL(p.image_url))+
+'" alt="Product">'+
 
-<h3>${escapeHTML(getProductName(p))}</h3>
+'<h3>'+escapeHTML(getProductName(p))+'</h3>'+
 
-<p class="price">₦${Number(p.price).toLocaleString()}</p>
+'<p class="price">₦'+Number(p.price).toLocaleString()+'</p>'+
 
-<button class="danger" onclick="adminDeleteProduct('${p.id}')">Delete Product</button>
+'<button class="danger delete-admin-product">Delete Product</button>';
 
-`;
+card.querySelector(".delete-admin-product").addEventListener(
+"click",()=>adminDeleteProduct(p.id)
+);
 
 area.appendChild(card);
 
@@ -1654,6 +1724,7 @@ return;
 alert("Product deleted successfully.");
 
 await loadAdminProducts();
+
 await loadMarketplace();
 
 }
@@ -1666,7 +1737,10 @@ async function logout(){
 await supabaseClient.auth.signOut();
 
 currentUser=null;
+
 currentShop=null;
+
+selectedShop=null;
 
 location.reload();
 
@@ -1676,6 +1750,7 @@ location.reload();
 // START WEBSITE
 
 showSection("home");
+
 loadMarketplace();
 
 
@@ -1687,15 +1762,11 @@ window.addEventListener("load",function(){
 
 navigator.serviceWorker.register(
 "/Daura-Vendors-Online-Mall/service-worker.js"
-).then(function(registration){
+)
 
-console.log("App is ready:",registration.scope);
+.then(registration=>console.log("App is ready:",registration.scope))
 
-}).catch(function(error){
-
-console.log("App registration failed:",error);
-
-});
+.catch(error=>console.log("App registration failed:",error));
 
 });
 
