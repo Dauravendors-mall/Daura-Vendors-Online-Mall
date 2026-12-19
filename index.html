@@ -3,400 +3,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Daura Vendors Online Mall</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  scroll-behavior: smooth;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
 body {
-  background: #f8f9fc;
-  color: #222;
+  background:#f8f9fc;
+  color:#222;
 }
 
 header {
-  background: #142d24;
-  color: white;
-  padding: 22px;
+  background:#142d24;
+  color:white;
+  padding:25px;
+  text-align:center;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.logo span {
-  color: #f5c542;
-}
+header h1 span {color:#f5c542;}
 
 header p {
-  font-size: 12px;
-  margin-top: 5px;
-  letter-spacing: 2px;
+  font-size:12px;
+  letter-spacing:3px;
 }
 
 nav {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 17px 8px;
-  background: white;
-  box-shadow: 0 2px 8px #ddd;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  flex-wrap: wrap;
-  gap: 12px;
+  background:white;
+  padding:17px;
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 nav a {
-  text-decoration: none;
-  color: #142d24;
-  font-size: 13px;
-  font-weight: bold;
+  color:#142d24;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
 }
 
 .hero {
-  background: #e8f0e9;
-  padding: 65px 20px;
-  text-align: center;
+  background:#e8f0e9;
+  padding:65px 20px;
+  text-align:center;
 }
 
-.hero h1 {
-  color: #142d24;
-  font-size: 30px;
-  margin-bottom: 15px;
+.hero h2 {
+  font-size:30px;
+  color:#142d24;
+  margin-bottom:15px;
 }
 
-.hero p {
-  line-height: 1.7;
-  margin-bottom: 22px;
-}
-
-.search {
-  width: 100%;
-  max-width: 500px;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.button {
-  display: inline-block;
-  background: #142d24;
-  color: white;
-  padding: 14px 23px;
-  border-radius: 7px;
-  text-decoration: none;
-  margin-top: 18px;
-  border: none;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-section {
-  padding: 40px 18px;
-}
+section {padding:35px 18px;}
 
 h2 {
-  color: #142d24;
-  margin-bottom: 22px;
-  text-align: center;
+  text-align:center;
+  color:#142d24;
+  margin-bottom:20px;
 }
 
 .categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-width: 800px;
-  margin: auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  max-width:700px;
+  margin:auto;
 }
 
 .category {
-  background: white;
-  padding: 25px 10px;
-  text-align: center;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #eee;
-  font-weight: bold;
+  background:white;
+  padding:25px;
+  text-align:center;
+  border-radius:10px;
+  box-shadow:0 2px 8px #ddd;
+  font-weight:bold;
 }
 
-.shop {
-  background: white;
-  padding: 23px;
-  border-radius: 10px;
-  margin: 15px auto;
-  max-width: 650px;
-  box-shadow: 0 2px 8px #eee;
+.box {
+  background:white;
+  max-width:480px;
+  margin:25px auto;
+  padding:25px 20px;
+  border-radius:12px;
+  box-shadow:0 2px 12px #ddd;
 }
 
-.shop h3 {
-  color: #142d24;
-  margin-bottom: 10px;
+input, textarea {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:13px 0;
+  border:1px solid #ddd;
+  border-radius:7px;
+  font-size:15px;
 }
 
-.shop p {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.6;
+textarea {
+  min-height:100px;
+  resize:vertical;
 }
 
-.register-banner {
-  background: #142d24;
-  color: white;
-  text-align: center;
-  padding: 45px 20px;
-}
-
-.register-banner h2 {
-  color: #f5c542;
-}
-
-#vendor-register,
-#verificationBox {
-  background: white;
-  max-width: 500px;
-  margin: 35px auto;
-  padding: 28px 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px #ddd;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 14px 0;
-  border: 1px solid #ddd;
-  border-radius: 7px;
-  font-size: 15px;
-}
-
-#vendor-register button,
-#verificationBox button {
-  width: 100%;
-  padding: 15px;
-  background: #142d24;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 10px;
+button {
+  width:100%;
+  padding:15px;
+  background:#142d24;
+  color:white;
+  border:none;
+  border-radius:7px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
 }
 
 button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  opacity:.6;
 }
 
-#registerMessage,
-#verifyMessage {
-  margin-top: 15px;
-  font-size: 14px;
-  text-align: center;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.message {
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+  overflow-wrap:anywhere;
 }
 
-#verificationBox {
-  display: none;
+#otpSection,
+#shopSection,
+#dashboard {
+  display:none;
 }
 
-#otpCode {
-  text-align: center;
-  font-size: 25px;
-  letter-spacing: 10px;
-  font-weight: bold;
+#otp {
+  text-align:center;
+  font-size:25px;
+  letter-spacing:8px;
 }
 
-.back-top {
-  display: block;
-  width: fit-content;
-  margin: 25px auto;
-  color: #142d24;
-  text-decoration: none;
-  font-weight: bold;
+.register-banner {
+  background:#142d24;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
 }
 
 footer {
-  background: #101e18;
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 2;
-}
-
-@media (max-width: 400px) {
-  .hero h1 {
-    font-size: 25px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
+  background:#101e18;
+  color:white;
+  padding:30px;
+  text-align:center;
+  line-height:2;
+  font-size:13px;
 }
 </style>
 </head>
 
-<body id="home">
+<body>
 
 <header>
-  <div class="logo">DAURA <span>VENDORS</span></div>
-  <p>ONLINE MALL</p>
+<h1>DAURA <span>VENDORS</span></h1>
+<p>ONLINE MALL</p>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#categories">Categories</a>
-  <a href="#shops">Shops</a>
-  <a href="#vendor-register">Join Us</a>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shops">Shops</a>
+<a href="#register">Join Us</a>
 </nav>
 
-<div class="hero">
-  <h1>Welcome to Daura Vendors Mall</h1>
-  <p>One Market. Many Vendors. Endless Choices.</p>
-
-  <input class="search"
-  type="search"
-  placeholder="Search products and shops...">
-
-  <br>
-
-  <a href="#shops" class="button">Explore Shops</a>
+<div class="hero" id="home">
+<h2>Welcome to Daura Vendors Mall</h2>
+<p>One Market. Many Vendors. Endless Choices.</p>
+<br>
+<a href="#categories">
+<button style="max-width:200px">Explore Mall</button>
+</a>
 </div>
 
 <section id="categories">
-  <h2>Explore Categories</h2>
+<h2>Explore Categories</h2>
 
-  <div class="categories">
-    <div class="category">👗<br><br>Fashion</div>
-    <div class="category">🍔<br><br>Food & Snacks</div>
-    <div class="category">💄<br><br>Beauty</div>
-    <div class="category">🎁<br><br>Gifts</div>
-    <div class="category">👠<br><br>Shoes & Bags</div>
-    <div class="category">🏠<br><br>Home Items</div>
-  </div>
+<div class="categories">
+<div class="category">👗<br><br>Fashion</div>
+<div class="category">🍔<br><br>Food & Snacks</div>
+<div class="category">💄<br><br>Beauty</div>
+<div class="category">🎁<br><br>Gifts</div>
+<div class="category">👠<br><br>Shoes & Bags</div>
+<div class="category">🏠<br><br>Home Items</div>
+</div>
 </section>
 
 <section id="shops">
-  <h2>Featured Shops</h2>
-
-  <div class="shop">
-    <h3>Discover Our Vendors</h3>
-    <p>
-      Explore different businesses in Daura all in one place.
-      Find products and services from local vendors.
-    </p>
-  </div>
-
-  <div class="shop">
-    <h3>Are You a Business Owner?</h3>
-    <p>
-      Bring your business online and reach more customers
-      through Daura Vendors Online Mall.
-    </p>
-  </div>
+<h2>Featured Shops</h2>
+<div class="box">
+<p style="text-align:center">
+Discover businesses and products from vendors in Daura.
+</p>
+</div>
 </section>
 
 <div class="register-banner">
-  <h2>Own a Business?</h2>
-  <p>Join Daura Vendors Online Mall today!</p>
-
-  <button class="button"
-  onclick="goToRegistration()">
-    Become a Vendor
-  </button>
+<h2 style="color:#f5c542">Own a Business?</h2>
+<p>Join Daura Vendors Online Mall today!</p>
+<a href="#register">
+<button style="max-width:220px">Become a Vendor</button>
+</a>
 </div>
 
-<section id="vendor-register">
+<!-- SIGN UP -->
 
-  <h2>Vendor Registration</h2>
+<section id="register">
+<div class="box">
 
-  <p style="text-align:center;">
-    Create your vendor account to join our online mall.
-  </p>
+<h2>Vendor Registration</h2>
 
-  <form id="registrationForm">
+<form id="signupForm">
 
-    <input id="fullName"
-    type="text"
-    placeholder="Full Name"
-    required>
+<input id="fullName" placeholder="Full Name" required>
 
-    <input id="vendorEmail"
-    type="email"
-    placeholder="Email Address"
-    required>
+<input id="email" type="email"
+placeholder="Email Address" required>
 
-    <input id="vendorPhone"
-    type="tel"
-    placeholder="Phone Number"
-    required>
+<input id="phone" type="tel"
+placeholder="Phone Number" required>
 
-    <input id="vendorPassword"
-    type="password"
-    placeholder="Create Password (Minimum 6 characters)"
-    minlength="6"
-    required>
+<input id="password" type="password"
+placeholder="Create Password (Minimum 6 characters)"
+minlength="6" required>
 
-    <button type="submit" id="registerButton">
-      Create Vendor Account
-    </button>
+<button id="signupButton" type="submit">
+Create Account
+</button>
 
-  </form>
+</form>
 
-  <p id="registerMessage"></p>
+<p class="message" id="signupMessage"></p>
 
+</div>
 </section>
 
-<!-- EMAIL VERIFICATION -->
+<!-- OTP VERIFICATION -->
 
-<section id="verificationBox">
+<section id="otpSection">
 
-  <h2>Verify Your Email</h2>
+<div class="box">
 
-  <p style="text-align:center; line-height:1.6;">
-    We have sent a 6-digit confirmation code
-    to your email address.
-    Enter the code below to activate your account.
-  </p>
+<h2>Verify Your Email</h2>
 
-  <input
-    id="otpCode"
-    type="text"
-    inputmode="numeric"
-    maxlength="6"
-    placeholder="000000"
-    autocomplete="one-time-code"
-  >
+<p style="text-align:center">
+Enter the 6-digit code sent to your email address.
+</p>
 
-  <button id="verifyButton" type="button">
-    Verify Email
-  </button>
+<input id="otp"
+type="text"
+inputmode="numeric"
+maxlength="6"
+placeholder="000000">
 
-  <button id="resendButton" type="button">
-    Resend Confirmation Code
-  </button>
+<button id="verifyButton">
+Verify Email
+</button>
 
-  <p id="verifyMessage"></p>
+<button id="resendButton">
+Resend OTP
+</button>
 
+<p class="message" id="otpMessage"></p>
+
+</div>
 </section>
 
-<a href="#home" class="back-top">↑ Back to Top</a>
+<!-- SHOP REGISTRATION -->
+
+<section id="shopSection">
+
+<div class="box">
+
+<h2>Register Your Shop</h2>
+
+<p style="text-align:center">
+Congratulations! Your email has been verified.
+Now register your business.
+</p>
+
+<form id="shopForm">
+
+<input id="shopName"
+placeholder="Shop Name"
+required>
+
+<textarea id="description"
+placeholder="Shop Description"
+required></textarea>
+
+<input id="location"
+placeholder="Shop Location"
+required>
+
+<input id="logoUrl"
+type="url"
+placeholder="Shop Logo URL (Optional)">
+
+<button id="shopButton" type="submit">
+Register My Shop
+</button>
+
+</form>
+
+<p class="message" id="shopMessage"></p>
+
+</div>
+</section>
+
+<!-- VENDOR DASHBOARD -->
+
+<section id="dashboard">
+
+<div class="box">
+
+<h2>Vendor Dashboard</h2>
+
+<h3 id="welcomeVendor"
+style="text-align:center;color:#142d24">
+Welcome!
+</h3>
+
+<p id="dashboardShop"
+style="text-align:center;margin:15px">
+Your shop has been registered successfully.
+</p>
+
+<button id="logoutButton">
+Logout
+</button>
+
+</div>
+
+</section>
 
 <footer>
-  <h3>DAURA VENDORS ONLINE MALL</h3>
-  <p>One Market. Many Vendors. Endless Choices.</p>
-  <p>© 2026 Daura Vendors Mall. All Rights Reserved.</p>
+<h3>DAURA VENDORS ONLINE MALL</h3>
+<p>One Market. Many Vendors. Endless Choices.</p>
+<p>© 2026 All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -411,231 +364,384 @@ const SUPABASE_KEY =
 
 const supabaseClient =
 window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
-let verificationEmail = "";
+let verificationEmail =
+localStorage.getItem("verificationEmail") || "";
 
-function goToRegistration() {
-  document.getElementById("vendor-register")
-  .scrollIntoView({
-    behavior: "smooth"
-  });
-}
+function showSection(id) {
 
-// REGISTRATION
+[
+"register",
+"otpSection",
+"shopSection",
+"dashboard"
+].forEach(section => {
 
-document.getElementById("registrationForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const fullName =
-  document.getElementById("fullName").value.trim();
-
-  const email =
-  document.getElementById("vendorEmail").value.trim();
-
-  const phone =
-  document.getElementById("vendorPhone").value.trim();
-
-  const password =
-  document.getElementById("vendorPassword").value;
-
-  const message =
-  document.getElementById("registerMessage");
-
-  const button =
-  document.getElementById("registerButton");
-
-  if (password.length < 6) {
-    message.textContent =
-    "Password must be at least 6 characters.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Creating Account...";
-  message.textContent = "Please wait...";
-
-  try {
-
-    const { data, error } =
-    await supabaseClient.auth.signUp({
-
-      email: email,
-      password: password,
-
-      options: {
-        data: {
-          full_name: fullName,
-          phone: phone
-        }
-      }
-
-    });
-
-    if (error) {
-      throw error;
-    }
-
-    verificationEmail = email;
-
-    if (data.session) {
-
-      message.textContent =
-      "Your account is already verified!";
-
-    } else {
-
-      document.getElementById("verificationBox")
-      .style.display = "block";
-
-      message.textContent =
-      "Registration successful! Check your email for the 6-digit code.";
-
-      document.getElementById("verificationBox")
-      .scrollIntoView({
-        behavior: "smooth"
-      });
-
-    }
-
-  } catch (error) {
-
-    message.textContent = error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Create Vendor Account";
-
-  }
+document.getElementById(section).style.display =
+"none";
 
 });
 
-// VERIFY EMAIL CODE
+document.getElementById(id).style.display =
+"block";
+
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+// SIGN UP
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const button =
+document.getElementById("signupButton");
+
+const message =
+document.getElementById("signupMessage");
+
+const fullName =
+document.getElementById("fullName").value.trim();
+
+const email =
+document.getElementById("email").value.trim();
+
+const phone =
+document.getElementById("phone").value.trim();
+
+const password =
+document.getElementById("password").value;
+
+button.disabled = true;
+button.textContent = "Creating Account...";
+
+try {
+
+const {data,error} =
+await supabaseClient.auth.signUp({
+
+email:email,
+password:password,
+
+options:{
+data:{
+full_name:fullName,
+phone:phone
+}
+}
+
+});
+
+if(error) throw error;
+
+verificationEmail = email;
+
+localStorage.setItem(
+"verificationEmail",
+email
+);
+
+if(data.session) {
+
+showSection("shopSection");
+
+} else {
+
+showSection("otpSection");
+
+document.getElementById("otpMessage")
+.textContent =
+"OTP sent successfully. Check your email.";
+
+}
+
+} catch(error) {
+
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Create Account";
+
+}
+
+});
+
+// VERIFY OTP
 
 document.getElementById("verifyButton")
 .addEventListener("click", async function() {
 
-  const token =
-  document.getElementById("otpCode").value.trim();
+const token =
+document.getElementById("otp").value.trim();
 
-  const message =
-  document.getElementById("verifyMessage");
+const button = this;
 
-  const button =
-  document.getElementById("verifyButton");
+const message =
+document.getElementById("otpMessage");
 
-  if (!verificationEmail) {
-    message.textContent =
-    "Please register first.";
-    return;
-  }
+if(!verificationEmail) {
 
-  if (!/^[0-9]{6}$/.test(token)) {
-    message.textContent =
-    "Please enter a valid 6-digit code.";
-    return;
-  }
+message.textContent =
+"Please register your account first.";
 
-  button.disabled = true;
-  button.textContent = "Verifying...";
+return;
 
-  try {
+}
 
-    const { data, error } =
-    await supabaseClient.auth.verifyOtp({
+if(!/^[0-9]{6}$/.test(token)) {
 
-      email: verificationEmail,
-      token: token,
-      type: "email"
+message.textContent =
+"Enter a valid 6-digit OTP.";
 
-    });
+return;
 
-    if (error) {
-      throw error;
-    }
+}
 
-    message.textContent =
-    "Email verified successfully! Welcome to Daura Vendors Mall!";
+button.disabled = true;
+button.textContent = "Verifying...";
 
-    document.getElementById("otpCode").value = "";
+try {
 
-    document.getElementById("verificationBox")
-    .style.border = "2px solid green";
+const {data,error} =
+await supabaseClient.auth.verifyOtp({
 
-    document.getElementById("verifyButton")
-    .style.display = "none";
-
-    document.getElementById("resendButton")
-    .style.display = "none";
-
-    document.getElementById("registrationForm")
-    .reset();
-
-  } catch (error) {
-
-    message.textContent = error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Verify Email";
-
-  }
+email:verificationEmail,
+token:token,
+type:"email"
 
 });
 
-// RESEND CODE
+if(error) throw error;
+
+if(!data.session) {
+
+throw new Error(
+"Verification completed but no active session was returned. Please sign in."
+);
+
+}
+
+localStorage.removeItem("verificationEmail");
+
+message.textContent =
+"Email verified successfully!";
+
+document.getElementById("signupForm").reset();
+
+showSection("shopSection");
+
+} catch(error) {
+
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Verify Email";
+
+}
+
+});
+
+// RESEND OTP
 
 document.getElementById("resendButton")
 .addEventListener("click", async function() {
 
-  const message =
-  document.getElementById("verifyMessage");
+const button = this;
 
-  const button =
-  document.getElementById("resendButton");
+const message =
+document.getElementById("otpMessage");
 
-  if (!verificationEmail) {
-    message.textContent =
-    "Please register first.";
-    return;
-  }
+if(!verificationEmail) {
 
-  button.disabled = true;
-  button.textContent = "Sending...";
+message.textContent =
+"Please register first.";
 
-  try {
+return;
 
-    const { error } =
-    await supabaseClient.auth.resend({
+}
 
-      type: "signup",
-      email: verificationEmail
+button.disabled = true;
+button.textContent = "Sending...";
 
-    });
+try {
 
-    if (error) {
-      throw error;
-    }
+const {error} =
+await supabaseClient.auth.resend({
 
-    message.textContent =
-    "A new confirmation code has been sent. Please check your email.";
+type:"signup",
+email:verificationEmail
 
-  } catch (error) {
+});
 
-    message.textContent = error.message;
+if(error) throw error;
 
-  } finally {
+message.textContent =
+"New OTP sent. Check your email.";
 
-    button.disabled = false;
-    button.textContent = "Resend Confirmation Code";
+} catch(error) {
 
-  }
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Resend OTP";
+
+}
+
+});
+
+// REGISTER SHOP
+
+document.getElementById("shopForm")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const button =
+document.getElementById("shopButton");
+
+const message =
+document.getElementById("shopMessage");
+
+button.disabled = true;
+button.textContent = "Registering Shop...";
+
+try {
+
+const {
+data:{user},
+error:authError
+} = await supabaseClient.auth.getUser();
+
+if(authError) throw authError;
+
+if(!user) {
+
+throw new Error(
+"Please sign in before registering your shop."
+);
+
+}
+
+const shopName =
+document.getElementById("shopName").value.trim();
+
+const description =
+document.getElementById("description").value.trim();
+
+const location =
+document.getElementById("location").value.trim();
+
+const logoUrl =
+document.getElementById("logoUrl").value.trim();
+
+const {data,error} =
+await supabaseClient
+.from("shops")
+.insert({
+
+owner_id:user.id,
+shop_name:shopName,
+description:description,
+location:location,
+logo_url:logoUrl || null
+
+})
+.select()
+.single();
+
+if(error) throw error;
+
+document.getElementById("welcomeVendor")
+.textContent =
+"Welcome, " +
+(user.user_metadata.full_name || user.email);
+
+document.getElementById("dashboardShop")
+.textContent =
+"Your shop: " + data.shop_name +
+" has been registered successfully!";
+
+showSection("dashboard");
+
+} catch(error) {
+
+message.textContent = error.message;
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Register My Shop";
+
+}
+
+});
+
+// CHECK EXISTING SESSION
+
+async function checkSession() {
+
+const {
+data:{session}
+} = await supabaseClient.auth.getSession();
+
+if(session) {
+
+const {data:shop} =
+await supabaseClient
+.from("shops")
+.select("*")
+.eq("owner_id",session.user.id)
+.maybeSingle();
+
+if(shop) {
+
+document.getElementById("welcomeVendor")
+.textContent =
+"Welcome, " +
+(session.user.user_metadata.full_name ||
+session.user.email);
+
+document.getElementById("dashboardShop")
+.textContent =
+"Your shop: " + shop.shop_name;
+
+showSection("dashboard");
+
+} else {
+
+showSection("shopSection");
+
+}
+
+}
+
+}
+
+checkSession();
+
+// LOGOUT
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+await supabaseClient.auth.signOut();
+
+localStorage.removeItem("verificationEmail");
+
+location.reload();
 
 });
 
