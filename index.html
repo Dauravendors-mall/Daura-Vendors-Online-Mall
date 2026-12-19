@@ -116,6 +116,36 @@ background:white;
 overflow:hidden
 }
 
+/* SHOP CATEGORY DESIGN */
+
+.category-card{
+padding:0;
+overflow:hidden;
+text-align:center;
+border-radius:12px;
+background:white;
+border:1px solid #e5e7eb;
+transition:transform .2s;
+}
+
+.category-card:hover{
+transform:translateY(-4px);
+}
+
+.category-card img{
+width:100%;
+height:150px;
+object-fit:cover;
+display:block;
+}
+
+.category-card h3{
+color:#172554;
+padding:10px 5px;
+margin:0;
+font-size:16px;
+}
+
 .card img.product-image{
 width:100%;
 height:170px;
@@ -190,6 +220,7 @@ section{padding:15px}
 .card img.product-image{height:125px}
 .card h3{font-size:15px}
 .card p{font-size:13px}
+.category-card img{height:115px}
 }
 </style>
 </head>
@@ -227,13 +258,39 @@ alt="Daura Vendors Mall Logo">
 </div>
 
 <h2>Shop Categories</h2>
+
 <div class="card-grid">
-<div class="card">Fashion</div>
-<div class="card">Food &amp; Snacks</div>
-<div class="card">Beauty</div>
-<div class="card">Gifts</div>
-<div class="card">Shoes &amp; Bags</div>
-<div class="card">Home Items</div>
+
+<div class="category-card">
+<img src="fashion.jpg" alt="Fashion">
+<h3>Fashion</h3>
+</div>
+
+<div class="category-card">
+<img src="food-and-snacks.jpg" alt="Food and Snacks">
+<h3>Food &amp; Snacks</h3>
+</div>
+
+<div class="category-card">
+<img src="beauty.jpg" alt="Beauty">
+<h3>Beauty</h3>
+</div>
+
+<div class="category-card">
+<img src="gifts.jpg" alt="Gifts">
+<h3>Gifts</h3>
+</div>
+
+<div class="category-card">
+<img src="shoes-and-bags.jpg" alt="Shoes and Bags">
+<h3>Shoes &amp; Bags</h3>
+</div>
+
+<div class="category-card">
+<img src="home-items.jpg" alt="Home Items">
+<h3>Home Items</h3>
+</div>
+
 </div>
 </section>
 
