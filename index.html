@@ -101,13 +101,8 @@ nav a {
   font-size: 15px;
 }
 
-.button:hover {
-  background: #254d3d;
-}
-
 section {
   padding: 40px 18px;
-  scroll-margin-top: 75px;
 }
 
 h2 {
@@ -164,11 +159,8 @@ h2 {
   color: #f5c542;
 }
 
-.register-banner p {
-  line-height: 1.6;
-}
-
-#vendor-register {
+#vendor-register,
+#verificationBox {
   background: white;
   max-width: 500px;
   margin: 35px auto;
@@ -177,7 +169,7 @@ h2 {
   box-shadow: 0 2px 12px #ddd;
 }
 
-#vendor-register input {
+input {
   display: block;
   width: 100%;
   padding: 15px;
@@ -187,7 +179,8 @@ h2 {
   font-size: 15px;
 }
 
-#vendor-register button {
+#vendor-register button,
+#verificationBox button {
   width: 100%;
   padding: 15px;
   background: #142d24;
@@ -199,11 +192,29 @@ h2 {
   margin-top: 10px;
 }
 
-#registerMessage {
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#registerMessage,
+#verifyMessage {
   margin-top: 15px;
   font-size: 14px;
   text-align: center;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#verificationBox {
+  display: none;
+}
+
+#otpCode {
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 10px;
+  font-weight: bold;
 }
 
 .back-top {
@@ -252,14 +263,11 @@ footer {
 
 <div class="hero">
   <h1>Welcome to Daura Vendors Mall</h1>
-
   <p>One Market. Many Vendors. Endless Choices.</p>
 
-  <input
-    class="search"
-    type="search"
-    placeholder="Search products and shops..."
-  >
+  <input class="search"
+  type="search"
+  placeholder="Search products and shops...">
 
   <br>
 
@@ -301,13 +309,10 @@ footer {
 
 <div class="register-banner">
   <h2>Own a Business?</h2>
-
   <p>Join Daura Vendors Online Mall today!</p>
 
-  <button
-    class="button"
-    type="button"
-    onclick="goToRegistration()">
+  <button class="button"
+  onclick="goToRegistration()">
     Become a Vendor
   </button>
 </div>
@@ -316,40 +321,32 @@ footer {
 
   <h2>Vendor Registration</h2>
 
-  <p style="text-align:center; margin-bottom:20px;">
+  <p style="text-align:center;">
     Create your vendor account to join our online mall.
   </p>
 
   <form id="registrationForm">
 
-    <input
-      id="fullName"
-      type="text"
-      placeholder="Full Name"
-      required
-    >
+    <input id="fullName"
+    type="text"
+    placeholder="Full Name"
+    required>
 
-    <input
-      id="vendorEmail"
-      type="email"
-      placeholder="Email Address"
-      required
-    >
+    <input id="vendorEmail"
+    type="email"
+    placeholder="Email Address"
+    required>
 
-    <input
-      id="vendorPhone"
-      type="tel"
-      placeholder="Phone Number"
-      required
-    >
+    <input id="vendorPhone"
+    type="tel"
+    placeholder="Phone Number"
+    required>
 
-    <input
-      id="vendorPassword"
-      type="password"
-      placeholder="Create Password (Minimum 6 characters)"
-      minlength="6"
-      required
-    >
+    <input id="vendorPassword"
+    type="password"
+    placeholder="Create Password (Minimum 6 characters)"
+    minlength="6"
+    required>
 
     <button type="submit" id="registerButton">
       Create Vendor Account
@@ -361,65 +358,100 @@ footer {
 
 </section>
 
+<!-- EMAIL VERIFICATION -->
+
+<section id="verificationBox">
+
+  <h2>Verify Your Email</h2>
+
+  <p style="text-align:center; line-height:1.6;">
+    We have sent a 6-digit confirmation code
+    to your email address.
+    Enter the code below to activate your account.
+  </p>
+
+  <input
+    id="otpCode"
+    type="text"
+    inputmode="numeric"
+    maxlength="6"
+    placeholder="000000"
+    autocomplete="one-time-code"
+  >
+
+  <button id="verifyButton" type="button">
+    Verify Email
+  </button>
+
+  <button id="resendButton" type="button">
+    Resend Confirmation Code
+  </button>
+
+  <p id="verifyMessage"></p>
+
+</section>
+
 <a href="#home" class="back-top">↑ Back to Top</a>
 
 <footer>
   <h3>DAURA VENDORS ONLINE MALL</h3>
-
   <p>One Market. Many Vendors. Endless Choices.</p>
-
   <p>© 2026 Daura Vendors Mall. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 const SUPABASE_URL =
-  "https://ftxpnduywabaqtrjoytd.supabase.co";
+"https://ftxpnduywabaqtrjoytd.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
+"sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
 
-const supabaseClient = window.supabase.createClient(
+const supabaseClient =
+window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-// Become a Vendor button
+let verificationEmail = "";
+
 function goToRegistration() {
-  document.getElementById("vendor-register").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+  document.getElementById("vendor-register")
+  .scrollIntoView({
+    behavior: "smooth"
   });
 }
 
-// Vendor registration
+// REGISTRATION
+
 document.getElementById("registrationForm")
 .addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
   const fullName =
-    document.getElementById("fullName").value.trim();
+  document.getElementById("fullName").value.trim();
 
   const email =
-    document.getElementById("vendorEmail").value.trim();
+  document.getElementById("vendorEmail").value.trim();
 
   const phone =
-    document.getElementById("vendorPhone").value.trim();
+  document.getElementById("vendorPhone").value.trim();
 
   const password =
-    document.getElementById("vendorPassword").value;
+  document.getElementById("vendorPassword").value;
 
   const message =
-    document.getElementById("registerMessage");
+  document.getElementById("registerMessage");
 
   const button =
-    document.getElementById("registerButton");
+  document.getElementById("registerButton");
 
   if (password.length < 6) {
     message.textContent =
-      "Password must be at least 6 characters.";
+    "Password must be at least 6 characters.";
     return;
   }
 
@@ -430,33 +462,49 @@ document.getElementById("registrationForm")
   try {
 
     const { data, error } =
-      await supabaseClient.auth.signUp({
+    await supabaseClient.auth.signUp({
 
-        email: email,
-        password: password,
+      email: email,
+      password: password,
 
-        options: {
-          data: {
-            full_name: fullName,
-            phone: phone
-          }
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone
         }
+      }
 
-      });
+    });
 
     if (error) {
-      message.textContent = error.message;
-    } else {
-      message.textContent =
-        "Account created successfully! Please check your email to confirm your account.";
+      throw error;
+    }
 
-      document.getElementById("registrationForm").reset();
+    verificationEmail = email;
+
+    if (data.session) {
+
+      message.textContent =
+      "Your account is already verified!";
+
+    } else {
+
+      document.getElementById("verificationBox")
+      .style.display = "block";
+
+      message.textContent =
+      "Registration successful! Check your email for the 6-digit code.";
+
+      document.getElementById("verificationBox")
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+
     }
 
   } catch (error) {
 
-    message.textContent =
-      "Something went wrong. Please try again.";
+    message.textContent = error.message;
 
   } finally {
 
@@ -466,8 +514,132 @@ document.getElementById("registrationForm")
   }
 
 });
+
+// VERIFY EMAIL CODE
+
+document.getElementById("verifyButton")
+.addEventListener("click", async function() {
+
+  const token =
+  document.getElementById("otpCode").value.trim();
+
+  const message =
+  document.getElementById("verifyMessage");
+
+  const button =
+  document.getElementById("verifyButton");
+
+  if (!verificationEmail) {
+    message.textContent =
+    "Please register first.";
+    return;
+  }
+
+  if (!/^[0-9]{6}$/.test(token)) {
+    message.textContent =
+    "Please enter a valid 6-digit code.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Verifying...";
+
+  try {
+
+    const { data, error } =
+    await supabaseClient.auth.verifyOtp({
+
+      email: verificationEmail,
+      token: token,
+      type: "email"
+
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    message.textContent =
+    "Email verified successfully! Welcome to Daura Vendors Mall!";
+
+    document.getElementById("otpCode").value = "";
+
+    document.getElementById("verificationBox")
+    .style.border = "2px solid green";
+
+    document.getElementById("verifyButton")
+    .style.display = "none";
+
+    document.getElementById("resendButton")
+    .style.display = "none";
+
+    document.getElementById("registrationForm")
+    .reset();
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Verify Email";
+
+  }
+
+});
+
+// RESEND CODE
+
+document.getElementById("resendButton")
+.addEventListener("click", async function() {
+
+  const message =
+  document.getElementById("verifyMessage");
+
+  const button =
+  document.getElementById("resendButton");
+
+  if (!verificationEmail) {
+    message.textContent =
+    "Please register first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+
+  try {
+
+    const { error } =
+    await supabaseClient.auth.resend({
+
+      type: "signup",
+      email: verificationEmail
+
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    message.textContent =
+    "A new confirmation code has been sent. Please check your email.";
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Resend Confirmation Code";
+
+  }
+
+});
+
 </script>
 
 </body>
 </html>
-
