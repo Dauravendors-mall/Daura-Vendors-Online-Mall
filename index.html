@@ -1,21 +1,296 @@
-DAURA VENDORS ONLINE MALL
-Discover • Shop • Support Local Businesses
-Home
-Marketplace
-Register
-Login
-My Cart (0)
-Vendor Dashboard
-Admin
-Welcome to Daura Vendors Online Mall
-Discover trusted vendors, explore amazing products and support businesses in Daura and beyond.
-Explore Marketplace Become a Vendor
-Shop Categories
-Fashion
-Food & Snacks
-Beauty
-Gifts
-Shoes & Bags
-Home Items
-Daura Vendors Online Mall
-Connecting Buyers and Vendors
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daura Vendors Mall</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f8fa;
+    color: #222;
+}
+
+header {
+    background: #123b2a;
+    color: white;
+    padding: 20px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 12px;
+    font-size: 13px;
+}
+
+.hero {
+    background: #123b2a;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.search {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    outline: none;
+    min-width: 0;
+}
+
+.search button {
+    background: #e9a23b;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.container {
+    padding: 35px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #123b2a;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000d;
+    font-weight: bold;
+}
+
+.category span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.vendors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.vendor {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px #0000000d;
+}
+
+.vendor h3 {
+    color: #123b2a;
+    margin-bottom: 10px;
+}
+
+.vendor p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #123b2a;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.join {
+    background: #e9a23b;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.join h2 {
+    margin-bottom: 15px;
+}
+
+.join p {
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #123b2a;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    .nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .menu a {
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">DAURA VENDORS MALL</div>
+
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#vendors">Vendors</a>
+            <a href="#categories">Categories</a>
+            <a href="#join">Join Us</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Your Marketplace, Your Choice.</h1>
+
+    <p>Discover shops, explore products and shop from trusted vendors in Daura.</p>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search vendors or products...">
+
+        <button onclick="searchVendors()">Search</button>
+    </div>
+</section>
+
+<section class="container" id="categories">
+
+    <h2 class="section-title">Shop by Categories</h2>
+
+    <div class="categories">
+
+        <div class="category"><span>👗</span>Fashion</div>
+        <div class="category"><span>🍔</span>Food & Drinks</div>
+        <div class="category"><span>💄</span>Beauty</div>
+        <div class="category"><span>📱</span>Electronics</div>
+        <div class="category"><span>🏠</span>Home & Living</div>
+        <div class="category"><span>🎁</span>Accessories</div>
+
+    </div>
+</section>
+
+<section class="container" id="vendors">
+
+    <h2 class="section-title">Featured Vendors</h2>
+
+    <div class="vendors" id="vendorList">
+
+        <div class="vendor">
+            <h3>Snackszone.ng</h3>
+            <p>Food, Catering, Cakes & Small Chops</p>
+            <button class="btn">Visit Shop</button>
+        </div>
+
+        <div class="vendor">
+            <h3>By_ammoun.ng</h3>
+            <p>Fashion, Lefe Decoration & More</p>
+            <button class="btn">Visit Shop</button>
+        </div>
+
+        <div class="vendor">
+            <h3>The Munchies Palace</h3>
+            <p>Delicious Meals & Snacks</p>
+            <button class="btn">Visit Shop</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="join" id="join">
+
+    <h2>Are You a Business Owner?</h2>
+
+    <p>Join Daura Vendors Mall and showcase your business to more customers.</p>
+
+    <button class="btn">Become a Vendor</button>
+
+</section>
+
+<footer>
+    <h3>DAURA VENDORS MALL</h3>
+    <p>Your Marketplace, Your Choice.</p>
+    <p>Connecting Customers with Trusted Vendors.</p>
+    <p>© 2026 Daura Vendors Mall. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchVendors() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let vendors = document.querySelectorAll(".vendor");
+
+    vendors.forEach(vendor => {
+        vendor.style.display =
+        vendor.innerText.toLowerCase().includes(input) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
