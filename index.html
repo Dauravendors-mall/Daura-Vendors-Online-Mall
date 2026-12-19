@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daura Vendors Online Mall</title>
+
+<link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
+<meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daura Vendors Mall">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -1287,6 +1293,21 @@ location.reload();
 
 showSection("home");
 loadMarketplace();
+
+// REGISTER SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register(
+      "/Daura-Vendors-Online-Mall/service-worker.js"
+    )
+    .then(function(registration) {
+      console.log("App is ready:", registration.scope);
+    })
+    .catch(function(error) {
+      console.log("App registration failed:", error);
+    });
+  });
+}
 
 </script>
 
