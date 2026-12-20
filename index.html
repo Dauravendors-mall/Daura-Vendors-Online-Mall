@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--dark);
 }
@@ -225,7 +225,6 @@ footer{
 
 <main>
 
-<!-- HOME -->
 <section id="home" class="panel active">
   <h1>Welcome to Daura Vendors Online Mall</h1>
   <p>Shop from trusted vendors in Daura. Discover products from different shops in one place.</p>
@@ -245,10 +244,11 @@ footer{
 
   <hr>
   <h2>Explore Shops</h2>
-  <div id="homeShops"></div>
+  <div id="homeShops">
+    <p class="empty">Loading shops...</p>
+  </div>
 </section>
 
-<!-- REGISTER -->
 <section id="register" class="panel">
   <h2>Create Customer Account</h2>
 
@@ -276,33 +276,26 @@ footer{
   </div>
 </section>
 
-<!-- LOGIN -->
 <section id="login" class="panel">
   <h2>Login</h2>
-
   <label>Email</label>
   <input id="loginEmail" type="email" placeholder="Email address">
-
   <label>Password</label>
   <input id="loginPassword" type="password" placeholder="Password">
-
   <button onclick="loginUser()">Login</button>
   <button class="secondary" onclick="show('reset')">Forgot Password?</button>
 </section>
 
-<!-- RESET PASSWORD -->
 <section id="reset" class="panel">
   <h2>Reset Password</h2>
   <input id="resetEmail" type="email" placeholder="Enter your email">
   <button onclick="forgotPassword()">Send Reset Link</button>
-
   <hr>
   <h3>Set New Password</h3>
   <input id="newPassword" type="password" placeholder="New password">
   <button onclick="updatePassword()">Update Password</button>
 </section>
 
-<!-- ACCOUNT -->
 <section id="account" class="panel">
   <h2>My Account</h2>
   <div id="accountDetails">Please login to view your account.</div>
@@ -311,7 +304,6 @@ footer{
   <div id="customerOrders"></div>
 </section>
 
-<!-- SHOP REGISTRATION -->
 <section id="shopRegister" class="panel">
   <h2>Register Your Shop</h2>
   <p>Fill in your shop details to apply for vendor approval.</p>
@@ -343,7 +335,6 @@ footer{
   <button onclick="saveShop()">Submit Shop Registration</button>
 </section>
 
-<!-- MARKETPLACE -->
 <section id="marketplace" class="panel">
   <h2>Marketplace</h2>
 
@@ -360,14 +351,12 @@ footer{
   <div id="marketShops"></div>
 </section>
 
-<!-- SHOP VIEW -->
 <section id="shopView" class="panel">
   <div id="shopDetails"></div>
   <h3>Products</h3>
   <div id="shopProducts" class="grid"></div>
 </section>
 
-<!-- CART -->
 <section id="cart" class="panel">
   <h2>Shopping Cart</h2>
   <div id="cartItems"></div>
@@ -381,7 +370,6 @@ footer{
   <div id="checkoutResult"></div>
 </section>
 
-<!-- VENDOR -->
 <section id="vendor" class="panel">
   <h2>Vendor Dashboard</h2>
   <div id="vendorStatus"></div>
@@ -429,7 +417,6 @@ footer{
   </div>
 </section>
 
-<!-- DELIVERY -->
 <section id="delivery" class="panel">
   <h2>Delivery Dashboard</h2>
   <div id="deliveryStatus"></div>
@@ -448,7 +435,6 @@ footer{
   </div>
 </section>
 
-<!-- ADMIN -->
 <section id="admin" class="panel">
   <h2>Administrator Dashboard</h2>
   <div id="adminStatus">Checking access...</div>
@@ -484,7 +470,7 @@ footer{
 const SUPABASE_URL = "https://ftxpnduywabaqtrjoytd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser = null;
 let myShop = null;
@@ -505,7 +491,8 @@ function toast(message){
   const el = document.getElementById("toast");
   el.textContent = message;
   el.style.display = "block";
-  setTimeout(()=>el.style.display="none",3500);
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>el.style.display="none",3500);
 }
 
 function esc(value){
@@ -515,11 +502,7 @@ function esc(value){
 }
 
 function naira(amount){
-  return "₦" + Number(amount || 0).toLocaleString("en-NG");
-}
-
-function user(){
-  return currentUser;
+  return "₦"+Number(amount || 0).toLocaleString("en-NG");
 }
 
 function imageFallback(url){
@@ -541,6 +524,10 @@ function shopRelation(p){
   return p.shops || {};
 }
 
+function available(p){
+  return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0));
+}
+
 /* ================= AUTHENTICATION ================= */
 
 async function registerUser(){
@@ -549,13 +536,11 @@ async function registerUser(){
   const phone = document.getElementById("regPhone").value.trim();
   const password = document.getElementById("regPassword").value;
 
-  if(!name || !email || !phone || !password){
+  if(!name || !email || !phone || !password)
     return toast("Please fill in all fields.");
-  }
 
-  if(password.length < 6){
+  if(password.length < 6)
     return toast("Password must be at least 6 characters.");
-  }
 
   const {data,error} = await sb.auth.signUp({
     email,
@@ -607,6 +592,7 @@ async function verifyOTP(){
 
 async function resendOTP(){
   const email = document.getElementById("regEmail").value.trim();
+
   if(!email) return toast("Enter your email first.");
 
   const {error} = await sb.auth.resend({
@@ -615,6 +601,7 @@ async function resendOTP(){
   });
 
   if(error) return toast(error.message);
+
   toast("Verification code requested. Check your email.");
 }
 
@@ -637,9 +624,12 @@ async function loginUser(){
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  if(!email || !password) return toast("Enter email and password.");
+  if(!email || !password)
+    return toast("Enter email and password.");
 
-  const {data,error} = await sb.auth.signInWithPassword({email,password});
+  const {data,error} = await sb.auth.signInWithPassword({
+    email,password
+  });
 
   if(error) return toast(error.message);
 
@@ -657,21 +647,26 @@ async function logout(){
 
 async function forgotPassword(){
   const email = document.getElementById("resetEmail").value.trim();
+
   if(!email) return toast("Enter your email.");
 
   const {error} = await sb.auth.resetPasswordForEmail(email,{
-    redirectTo:location.origin + location.pathname
+    redirectTo:location.origin+location.pathname
   });
 
   if(error) return toast(error.message);
+
   toast("Password reset link sent to your email.");
 }
 
 async function updatePassword(){
   const password = document.getElementById("newPassword").value;
-  if(password.length < 6) return toast("Password must be at least 6 characters.");
+
+  if(password.length < 6)
+    return toast("Password must be at least 6 characters.");
 
   const {error} = await sb.auth.updateUser({password});
+
   if(error) return toast(error.message);
 
   toast("Password updated successfully.");
@@ -715,6 +710,7 @@ async function loadAccount(){
     <p><b>Name:</b> ${esc(data?.full_name || meta.full_name || "")}</p>
     <p><b>Email:</b> ${esc(currentUser.email)}</p>
     <p><b>Phone:</b> ${esc(data?.phone || meta.phone || "")}</p>
+    <button onclick="show('shopRegister')">Register Your Shop</button>
   `;
 
   await loadCustomerOrders();
@@ -733,9 +729,8 @@ async function saveShop(){
   const accountName = document.getElementById("shopAccountName").value.trim();
   const accountNumber = document.getElementById("shopAccountNumber").value.trim();
 
-  if(!name || !locationValue || !phone){
+  if(!name || !locationValue || !phone)
     return toast("Enter your business name, location and phone.");
-  }
 
   let logo_url = null;
   const file = document.getElementById("shopLogo").files[0];
@@ -752,8 +747,8 @@ async function saveShop(){
     public_phone:phone,
     description,
     bank_name:bank,
-    account_name:accountName,
-    account_number:accountNumber,
+    bank_account_name:accountName,
+    bank_account_number:accountNumber,
     logo_url,
     status:"pending"
   });
@@ -761,24 +756,31 @@ async function saveShop(){
   if(error) return toast(error.message);
 
   toast("Shop application submitted. Await admin approval.");
+  await getMyShop();
   show("account");
 }
 
+/* ================= GET MY SHOP ================= */
+
 async function getMyShop(){
-  if(!currentUser) return null;
-
-  const {data,error} = await sb.from("shops")
-    .select("*")
-    .eq("owner_id",currentUser.id)
-    .maybeSingle();
-
-  if(error){
-    console.log(error.message);
+  if(!currentUser){
     myShop = null;
     return null;
   }
 
-  myShop = data;
+  const {data,error} = await sb.from("shops")
+    .select("*")
+    .eq("owner_id",currentUser.id)
+    .order("created_at",{ascending:false})
+    .limit(1);
+
+  if(error){
+    console.log("My shop error:",error.message);
+    myShop = null;
+    return null;
+  }
+
+  myShop = data && data.length ? data[0] : null;
   return myShop;
 }
 
@@ -786,7 +788,7 @@ async function getMyShop(){
 
 async function uploadPublic(bucket,file){
   const extension = file.name.split(".").pop();
-  const path = currentUser.id + "/" + Date.now() + "." + extension;
+  const path = currentUser.id+"/"+Date.now()+"."+extension;
 
   const {error} = await sb.storage.from(bucket).upload(path,file,{
     upsert:true
@@ -865,14 +867,14 @@ async function updateShop(){
 
   toast("Shop information updated.");
   await getMyShop();
+  await loadMarketplace();
 }
 
 /* ================= PRODUCTS ================= */
 
 async function addProduct(){
-  if(!myShop || myShop.status !== "approved"){
+  if(!myShop || myShop.status !== "approved")
     return toast("Your shop must be approved first.");
-  }
 
   const name = document.getElementById("productName").value.trim();
   const description = document.getElementById("productDescription").value.trim();
@@ -880,7 +882,8 @@ async function addProduct(){
   const stock = Number(document.getElementById("productStock").value);
   const file = document.getElementById("productImage").files[0];
 
-  if(!name || price <= 0 || stock < 0){
+  if(!name || !Number.isFinite(price) || price<=0 ||
+     !Number.isInteger(stock) || stock<0){
     return toast("Enter valid product details.");
   }
 
@@ -938,7 +941,7 @@ async function loadMyProducts(){
   box.innerHTML = data.map(p=>`
     <div class="order-box">
       <b>${esc(p.name)}</b>
-      <p>${naira(p.price)} | Stock: ${Number(p.stock || 0)}</p>
+      <p>${naira(p.price)} | Stock: ${Number(p.stock||0)}</p>
       <span class="badge">${esc(p.status)}</span>
       <div class="actions">
         <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">Update Stock</button>
@@ -950,12 +953,12 @@ async function loadMyProducts(){
 
 async function updateStock(id,oldStock){
   const value = prompt("Enter new stock quantity:",oldStock);
-  if(value === null) return;
+  if(value===null) return;
 
   const stock = Number(value);
-  if(!Number.isInteger(stock) || stock < 0){
+
+  if(!Number.isInteger(stock)||stock<0)
     return toast("Enter a valid stock quantity.");
-  }
 
   const {error} = await sb.from("products")
     .update({stock})
@@ -988,49 +991,58 @@ async function deleteProduct(id){
 
 async function loadMarketplace(){
 
-  // Load shops independently
+  const shopBox = document.getElementById("marketShops");
+  const homeShopBox = document.getElementById("homeShops");
+  const productBox = document.getElementById("marketProducts");
+
+  shopBox.innerHTML = '<p class="empty">Loading shops...</p>';
+  homeShopBox.innerHTML = '<p class="empty">Loading shops...</p>';
+  productBox.innerHTML = '<p class="empty">Loading products...</p>';
+
+  // Load approved shops separately
   const {data:shops,error:shopError} = await sb
     .from("shops")
-    .select("*")
+    .select("id,owner_id,shop_name,description,logo_url,location,status,public_phone,created_at")
     .eq("status","approved")
-    .order("shop_name");
+    .order("shop_name",{ascending:true});
 
   if(shopError){
-    console.error("Shops error:",shopError.message);
-    document.getElementById("marketShops").innerHTML =
-      "Unable to load shops: " + esc(shopError.message);
-    document.getElementById("homeShops").innerHTML =
-      "Unable to load shops.";
+    console.error("Shops error:",shopError);
+    marketShops = [];
+    shopBox.innerHTML = "Unable to load shops: "+esc(shopError.message);
+    homeShopBox.innerHTML = "Unable to load shops: "+esc(shopError.message);
   }else{
-    marketShops = shops || [];
+    marketShops = (shops||[]).filter(s=>s.shop_name && s.shop_name.trim()!=="");
     renderHomeShops();
   }
 
-  // Load products independently
+  // Load active products separately
   const {data:products,error:productError} = await sb
     .from("products")
-    .select("*,shops!inner(shop_name,status,logo_url,location)")
+    .select("*")
     .eq("status","active")
-    .eq("shops.status","approved")
     .order("created_at",{ascending:false});
 
   if(productError){
-    console.error("Products error:",productError.message);
+    console.error("Products error:",productError);
     marketProducts = [];
-    document.getElementById("marketProducts").innerHTML =
-      "Unable to load products: " + esc(productError.message);
+    productBox.innerHTML = "Unable to load products: "+esc(productError.message);
     document.getElementById("homeProducts").innerHTML =
-      "Unable to load products.";
+      "Unable to load products: "+esc(productError.message);
   }else{
-    marketProducts = products || [];
+    const approvedIds = new Set(marketShops.map(s=>s.id));
+
+    marketProducts = (products||[])
+      .filter(p=>approvedIds.has(p.shop_id))
+      .map(p=>{
+        const shop = marketShops.find(s=>s.id===p.shop_id);
+        return {...p,shops:shop||{}};
+      });
+
     renderHomeProducts();
   }
 
   renderMarketplace();
-}
-
-function available(p){
-  return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0));
 }
 
 function productCard(p){
@@ -1048,7 +1060,7 @@ function productCard(p){
       <p class="price">${naira(p.price)}</p>
 
       <p class="muted">
-        Shop: <b>${esc(shop.shop_name || "Vendor")}</b>
+        Shop: <b>${esc(shop.shop_name||"Vendor")}</b>
       </p>
 
       <p class="muted">Available: ${stock}</p>
@@ -1056,7 +1068,7 @@ function productCard(p){
       <div class="actions">
         <button ${stock<=0?"disabled":""}
           onclick="addCart('${p.id}')">
-          Add to Cart
+          ${stock<=0?"Out of Stock":"Add to Cart"}
         </button>
       </div>
     </div>
@@ -1064,11 +1076,12 @@ function productCard(p){
 }
 
 function renderMarketplace(){
-  const term = (document.getElementById("marketSearch")?.value || "")
+  const term = (document.getElementById("marketSearch")?.value||"")
     .trim().toLowerCase();
 
   const filtered = marketProducts.filter(p=>{
     const shop = shopRelation(p);
+
     return !term ||
       (p.name||"").toLowerCase().includes(term) ||
       (p.description||"").toLowerCase().includes(term) ||
@@ -1086,8 +1099,10 @@ function renderMarketplace(){
     (s.location||"").toLowerCase().includes(term) ||
     marketProducts.some(p=>
       p.shop_id===s.id &&
-      ((p.name||"").toLowerCase().includes(term) ||
-       (p.description||"").toLowerCase().includes(term))
+      (
+        (p.name||"").toLowerCase().includes(term) ||
+        (p.description||"").toLowerCase().includes(term)
+      )
     )
   );
 
@@ -1137,6 +1152,7 @@ function searchHomeProducts(){
 
   const results = marketProducts.filter(p=>{
     const shop = shopRelation(p);
+
     return !term ||
       (p.name||"").toLowerCase().includes(term) ||
       (p.description||"").toLowerCase().includes(term) ||
@@ -1147,7 +1163,7 @@ function searchHomeProducts(){
     term
     ? `<h3>Search Results (${results.length})</h3>
        <div class="grid">
-         ${results.length ? results.map(productCard).join("") :
+         ${results.length?results.map(productCard).join(""):
          '<p class="empty">No matching products found.</p>'}
        </div>`
     : "";
@@ -1156,10 +1172,32 @@ function searchHomeProducts(){
 /* ================= OPEN SHOP ================= */
 
 async function openShop(id){
-  const shop = marketShops.find(s=>s.id===id);
-  if(!shop) return toast("Shop not found.");
 
   show("shopView");
+
+  document.getElementById("shopDetails").innerHTML =
+    '<p class="empty">Loading shop...</p>';
+
+  document.getElementById("shopProducts").innerHTML =
+    '<p class="empty">Loading products...</p>';
+
+  // Fetch shop directly from database
+  const {data:shop,error:shopError} = await sb.from("shops")
+    .select("*")
+    .eq("id",id)
+    .eq("status","approved")
+    .maybeSingle();
+
+  if(shopError){
+    document.getElementById("shopDetails").innerHTML = esc(shopError.message);
+    return;
+  }
+
+  if(!shop){
+    document.getElementById("shopDetails").innerHTML =
+      '<p class="empty">Shop not found or not approved.</p>';
+    return;
+  }
 
   document.getElementById("shopDetails").innerHTML = `
     <div class="shop-card">
@@ -1179,31 +1217,80 @@ async function openShop(id){
   const {data,error} = await sb.from("products")
     .select("*")
     .eq("shop_id",id)
-    .eq("status","active");
+    .eq("status","active")
+    .order("created_at",{ascending:false});
 
   if(error){
     document.getElementById("shopProducts").innerHTML = esc(error.message);
     return;
   }
 
+  const shopProducts = data||[];
+
+  // Add shop products to shared cache so cart can find them
+  shopProducts.forEach(p=>{
+    const existingIndex = marketProducts.findIndex(x=>x.id===p.id);
+    const prepared = {...p,shops:shop};
+
+    if(existingIndex>=0){
+      marketProducts[existingIndex] = prepared;
+    }else{
+      marketProducts.push(prepared);
+    }
+  });
+
   document.getElementById("shopProducts").innerHTML =
-    data?.length
-    ? data.map(p=>productCard({...p,shops:{shop_name:shop.shop_name}})).join("")
+    shopProducts.length
+    ? shopProducts.map(p=>productCard({...p,shops:shop})).join("")
     : '<p class="empty">This shop has no products yet.</p>';
 }
 
 /* ================= CART ================= */
 
-function addCart(id){
-  const p = marketProducts.find(x=>x.id===id);
-  if(!p) return toast("Product not found.");
+async function addCart(id){
 
-  if(available(p)<=0) return toast("This product is out of stock.");
+  let p = marketProducts.find(x=>x.id===id);
+
+  // If product is not in cache, fetch it directly
+  if(!p){
+    const {data,error} = await sb.from("products")
+      .select("*")
+      .eq("id",id)
+      .eq("status","active")
+      .maybeSingle();
+
+    if(error) return toast(error.message);
+    if(!data) return toast("Product not found.");
+
+    const shop = marketShops.find(s=>s.id===data.shop_id);
+
+    if(!shop){
+      const {data:shopData,error:shopError} = await sb.from("shops")
+        .select("*")
+        .eq("id",data.shop_id)
+        .eq("status","approved")
+        .maybeSingle();
+
+      if(shopError) return toast(shopError.message);
+      if(!shopData) return toast("This shop is not available.");
+
+      p = {...data,shops:shopData};
+    }else{
+      p = {...data,shops:shop};
+    }
+
+    marketProducts.push(p);
+  }
+
+  if(available(p)<=0)
+    return toast("This product is out of stock.");
 
   const existing = cart.find(x=>x.id===id);
 
   if(existing){
-    if(existing.qty>=available(p)) return toast("Not enough stock available.");
+    if(existing.qty>=available(p))
+      return toast("Not enough stock available.");
+
     existing.qty++;
   }else{
     cart.push({
@@ -1217,7 +1304,7 @@ function addCart(id){
   }
 
   saveCart();
-  toast("Added to cart.");
+  toast("Added to cart successfully.");
 }
 
 function renderCart(){
@@ -1244,19 +1331,35 @@ function renderCart(){
   `).join("");
 
   const total = cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-  document.getElementById("cartTotal").textContent = "Total: "+naira(total);
+
+  document.getElementById("cartTotal").textContent =
+    "Total: "+naira(total);
 
   updateCartCount();
 }
 
-function changeQty(id,change){
+async function changeQty(id,change){
   const item = cart.find(x=>x.id===id);
   if(!item) return;
 
-  const product = marketProducts.find(p=>p.id===id);
+  if(change>0){
+    let product = marketProducts.find(p=>p.id===id);
 
-  if(change>0 && product && item.qty>=available(product)){
-    return toast("Not enough stock available.");
+    if(!product){
+      const {data,error} = await sb.from("products")
+        .select("*")
+        .eq("id",id)
+        .maybeSingle();
+
+      if(error) return toast(error.message);
+      if(!data) return toast("Product not found.");
+
+      product = data;
+      marketProducts.push(product);
+    }
+
+    if(item.qty>=available(product))
+      return toast("Not enough stock available.");
   }
 
   item.qty += change;
@@ -1282,6 +1385,7 @@ async function checkout(){
   if(!cart.length) return toast("Your cart is empty.");
 
   const address = document.getElementById("deliveryAddress").value.trim();
+
   if(!address) return toast("Enter your delivery address.");
 
   const items = cart.map(item=>({
@@ -1301,8 +1405,8 @@ async function checkout(){
   renderCart();
 
   const orderIds = Array.isArray(data)
-    ? data.map(x=>typeof x==="string"?x:x.order_id || x.id).filter(Boolean)
-    : data?.order_ids || (data?.order_id?[data.order_id]:[]);
+    ? data.map(x=>typeof x==="string"?x:x.order_id||x.id).filter(Boolean)
+    : data?.order_ids||(data?.order_id?[data.order_id]:[]);
 
   document.getElementById("checkoutResult").innerHTML = `
     <div class="notice">
@@ -1336,8 +1440,8 @@ function orderPaymentDetails(order){
   return `
     <div class="order-box">
       <b>Order: ${esc(order.id)}</b>
-      <p>Total: ${naira(order.total_amount || order.total || 0)}</p>
-      <p>Payment Status: ${esc(order.payment_status || order.status || "Pending")}</p>
+      <p>Total: ${naira(order.total_amount||order.total||0)}</p>
+      <p>Payment Status: ${esc(order.payment_status||order.status||"Pending")}</p>
       <p>Check your order details in My Account.</p>
     </div>
   `;
@@ -1352,6 +1456,7 @@ async function sendProof(orderId){
   const referenceInput = document.getElementById("reference_"+orderId);
 
   const file = fileInput?.files[0];
+
   if(!file) return toast("Select your payment receipt.");
 
   const path = currentUser.id+"/"+orderId+"_"+Date.now()+"_"+file.name;
@@ -1362,7 +1467,7 @@ async function sendProof(orderId){
 
   if(uploadError) return toast(uploadError.message);
 
-  const reference = referenceInput?.value.trim() || null;
+  const reference = referenceInput?.value.trim()||null;
 
   const {error} = await sb.rpc("submit_order_payment_proof",{
     p_order_id:orderId,
@@ -1418,9 +1523,9 @@ async function loadCustomerOrders(){
 
     div.innerHTML = `
       <b>Order ID: ${esc(order.id)}</b>
-      <p>Total: ${naira(order.total_amount || order.total || 0)}</p>
-      <p>Status: ${esc(order.status || "Pending")}</p>
-      <p>Payment: ${esc(order.payment_status || "Pending")}</p>
+      <p>Total: ${naira(order.total_amount||order.total||0)}</p>
+      <p>Status: ${esc(order.status||"Pending")}</p>
+      <p>Payment: ${esc(order.payment_status||"Pending")}</p>
 
       <label>Payment Reference (optional)</label>
       <input id="reference_${order.id}" placeholder="Payment reference">
@@ -1460,7 +1565,7 @@ async function loadVendorOrders(){
   box.innerHTML = data.map(order=>`
     <div class="order-box">
       <b>Order: ${esc(order.id)}</b>
-      <p>Total: ${naira(order.total_amount || order.total || 0)}</p>
+      <p>Total: ${naira(order.total_amount||order.total||0)}</p>
       <p>Status: ${esc(order.status||"Pending")}</p>
       <p>Payment: ${esc(order.payment_status||"Pending")}</p>
 
@@ -1507,7 +1612,7 @@ async function loadCommission(){
   if(!myShop) return;
 
   const {data,error} = await sb.from("commission_payments")
-    .select("amount,status")
+    .select("amount,status,created_at")
     .eq("vendor_id",currentUser.id)
     .order("created_at",{ascending:false});
 
@@ -1544,7 +1649,8 @@ async function submitCommission(){
   const reference = document.getElementById("commissionReference").value.trim();
   const file = document.getElementById("commissionReceipt").files[0];
 
-  if(amount<=0 || !file) return toast("Enter amount and upload receipt.");
+  if(amount<=0||!file)
+    return toast("Enter amount and upload receipt.");
 
   const receipt_url = await uploadPublic("payment-proofs",file);
   if(!receipt_url) return;
@@ -1583,9 +1689,9 @@ async function loadDelivery(){
   if(error) console.log(error.message);
 
   if(data){
-    document.getElementById("deliveryName").value = data.full_name || "";
-    document.getElementById("deliveryPhone").value = data.phone || "";
-    document.getElementById("deliveryLocation").value = data.location || "";
+    document.getElementById("deliveryName").value = data.full_name||"";
+    document.getElementById("deliveryPhone").value = data.phone||"";
+    document.getElementById("deliveryLocation").value = data.location||"";
     status.innerHTML = '<span class="badge green">Delivery account found</span>';
   }else{
     status.textContent = "Register your delivery details below.";
@@ -1604,9 +1710,8 @@ async function saveDelivery(){
     location:document.getElementById("deliveryLocation").value.trim()
   };
 
-  if(!payload.full_name || !payload.phone || !payload.location){
+  if(!payload.full_name||!payload.phone||!payload.location)
     return toast("Fill in all delivery details.");
-  }
 
   const {error} = await sb.from("delivery_men").upsert(payload,{
     onConflict:"user_id"
@@ -1629,7 +1734,7 @@ async function isAdmin(){
 
   if(error) return false;
 
-  return data?.role === "admin";
+  return data?.role==="admin";
 }
 
 async function loadAdmin(){
@@ -1650,7 +1755,9 @@ async function loadAdmin(){
     return;
   }
 
-  status.innerHTML = '<span class="badge green">Administrator Access Granted</span>';
+  status.innerHTML =
+    '<span class="badge green">Administrator Access Granted</span>';
+
   content.classList.remove("hidden");
 
   await loadAdminShops();
@@ -1720,11 +1827,13 @@ async function loadAdminProducts(){
 
   box.innerHTML = data?.length ? data.map(p=>{
     const shop = shopRelation(p);
+
     return `
       <div class="order-box">
         <b>${esc(p.name)}</b>
         <p>Shop: ${esc(shop.shop_name||"")}</p>
         <p>Price: ${naira(p.price)}</p>
+        <p>Stock: ${Number(p.stock||0)}</p>
         <p>Status: ${esc(p.status)}</p>
         <button class="danger" onclick="adminDeleteProduct('${p.id}')">Delete Product</button>
       </div>
@@ -1765,7 +1874,7 @@ async function loadAdminCommissions(){
       <p>Reference: ${esc(p.payment_reference||"")}</p>
       <p>Status: ${esc(p.status)}</p>
 
-      ${p.receipt_url ? `
+      ${p.receipt_url?`
         <p><a href="${esc(p.receipt_url)}" target="_blank">View Receipt</a></p>
       `:""}
 
@@ -1813,7 +1922,7 @@ async function initialize(){
 }
 
 sb.auth.onAuthStateChange((event,session)=>{
-  currentUser = session?.user || null;
+  currentUser = session?.user||null;
 });
 
 initialize();
