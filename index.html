@@ -454,8 +454,7 @@ return;
 const s=await getMyShop();
 
 if(!s){
-$("vendorStatus").innerHTML='You have not registered a shop. <button onclick="show(\\'shopRegister\\')">Register Shop</button>';
-return;
+$("vendorStatus").innerHTML = `You have not registered a shop. <button onclick="show('shopRegister')">Register Shop</button>`;
 }
 
 $("vendorStatus").innerHTML=`
