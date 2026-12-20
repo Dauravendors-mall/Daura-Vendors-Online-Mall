@@ -987,33 +987,46 @@ async function deleteProduct(id){
 /* ================= MARKETPLACE ================= */
 
 async function loadMarketplace(){
-  const {data,error} = await sb.from("products")
+
+  // Load shops independently
+  const {data:shops,error:shopError} = await sb
+    .from("shops")
+    .select("*")
+    .eq("status","approved")
+    .order("shop_name");
+
+  if(shopError){
+    console.error("Shops error:",shopError.message);
+    document.getElementById("marketShops").innerHTML =
+      "Unable to load shops: " + esc(shopError.message);
+    document.getElementById("homeShops").innerHTML =
+      "Unable to load shops.";
+  }else{
+    marketShops = shops || [];
+    renderHomeShops();
+  }
+
+  // Load products independently
+  const {data:products,error:productError} = await sb
+    .from("products")
     .select("*,shops!inner(shop_name,status,logo_url,location)")
     .eq("status","active")
     .eq("shops.status","approved")
     .order("created_at",{ascending:false});
 
-  if(error){
-    console.log(error.message);
+  if(productError){
+    console.error("Products error:",productError.message);
+    marketProducts = [];
     document.getElementById("marketProducts").innerHTML =
-      `<p>${esc(error.message)}</p>`;
-    return;
+      "Unable to load products: " + esc(productError.message);
+    document.getElementById("homeProducts").innerHTML =
+      "Unable to load products.";
+  }else{
+    marketProducts = products || [];
+    renderHomeProducts();
   }
 
-  marketProducts = data || [];
-
-  const {data:shops,error:shopError} = await sb.from("shops")
-    .select("*")
-    .eq("status","approved")
-    .order("shop_name");
-
-  if(shopError) console.log(shopError.message);
-
-  marketShops = shops || [];
-
   renderMarketplace();
-  renderHomeProducts();
-  renderHomeShops();
 }
 
 function available(p){
