@@ -351,8 +351,16 @@ capture="environment"
 <h3>Manage Shops</h3>
 <div id="adminShops" class="grid"></div>
 <hr>
-<h3>Manage Products</h3>
-<div id="adminProducts" class="grid"></div>
+<h3>Manage Shops</h3>
+
+<input
+id="adminShopSearch"
+type="search"
+placeholder="Search shops by name, location or phone..."
+oninput="renderAdminShops()"
+>
+
+<div id="adminShops" class="grid"></div>
 <hr>
 <h3>Manage Delivery Men</h3>
 <div id="adminDeliveryMen" class="grid"></div>
