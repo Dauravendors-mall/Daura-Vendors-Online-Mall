@@ -1347,6 +1347,7 @@ a.innerHTML="Loading...";
 
 let {data,error}=await sb.from("shops")
 .select("*")
+.neq("status","rejected")
 .order("created_at",{ascending:false});
 
 if(error)return a.textContent=error.message;
