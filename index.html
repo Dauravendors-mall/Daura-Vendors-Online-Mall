@@ -332,10 +332,16 @@ capture="environment"
 </section>
 
 <section id="marketplace" class="hidden">
-<h2>Explore Shops</h2>
-<input id="searchProducts" placeholder="Search shops..." oninput="filterMarketplace()">
+<h2>Explore Shops & Products</h2>
+
+<input
+id="searchProducts"
+type="search"
+placeholder="Search products or shops..."
+oninput="filterMarketplace()"
+>
+
 <div id="marketProducts" class="grid"></div>
-</section>
 
 <section id="individualShop" class="hidden">
 <button class="dark" onclick="backToShops()">← Back to Shops</button>
