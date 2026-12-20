@@ -1095,13 +1095,99 @@ renderHomeShops(allMarketplaceShops.filter(s=>
 ));
 }
 
-function filterMarketplace(){
-let q=$("searchProducts").value.toLowerCase();
+async function filterMarketplace(){
 
-renderMarketplace(allMarketplaceShops.filter(s=>
+let q=$("searchProducts").value.trim().toLowerCase();
+
+if(!q){
+renderMarketplace(allMarketplaceShops);
+return;
+}
+
+let box=$("marketProducts");
+
+box.innerHTML='<div class="empty">Searching...</div>';
+
+let {data:products,error}=await sb
+.from("products")
+.select("*")
+.ilike("name","%"+q+"%")
+.order("created_at",{ascending:false});
+
+if(error){
+box.textContent=error.message;
+return;
+}
+
+let matchingProducts=(products||[]).filter(p=>
+allMarketplaceShops.some(s=>
+String(s.id)===String(p.shop_id)
+)
+);
+
+let matchingShops=allMarketplaceShops.filter(s=>
 [s.shop_name,s.description,s.location]
-.some(v=>(v||"").toLowerCase().includes(q))
-));
+.some(v=>String(v||"").toLowerCase().includes(q))
+);
+
+box.innerHTML="";
+
+if(!matchingProducts.length && !matchingShops.length){
+box.innerHTML='<div class="empty">No matching products or shops found.</div>';
+return;
+}
+
+matchingProducts.forEach(p=>{
+
+let shop=allMarketplaceShops.find(s=>
+String(s.id)===String(p.shop_id)
+);
+
+let c=document.createElement("div");
+c.className="card";
+
+c.innerHTML=`
+${imageHTML(p.image_url)}
+<h3>${esc(productName(p))}</h3>
+<p class="price">₦${Number(p.price).toLocaleString()}</p>
+<p>${esc(p.description||"")}</p>
+<p>Sold by: <b>${esc(shop.shop_name)}</b></p>
+<button>Visit Shop</button>
+`;
+
+c.querySelector("button").onclick=()=>{
+openIndividualShop(shop.id);
+};
+
+box.append(c);
+
+});
+
+if(matchingShops.length){
+
+let heading=document.createElement("h3");
+heading.textContent="Matching Shops";
+box.append(heading);
+
+matchingShops.forEach(s=>{
+let c=document.createElement("div");
+c.className="card";
+
+c.innerHTML=`
+<h3>${esc(s.shop_name)}</h3>
+<p>${esc(s.location||"")}</p>
+<button>Visit Shop</button>
+`;
+
+c.querySelector("button").onclick=()=>{
+openIndividualShop(s.id);
+};
+
+box.append(c);
+});
+
+}
+
 }
 
 function showMarketplace(){
