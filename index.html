@@ -73,11 +73,23 @@ footer{background:#d71920;color:white;text-align:center;padding:25px;margin-top:
 .account-logout{display:block;width:100%;margin:22px 0 5px;padding:14px}
 hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
+/* FEATURED PRODUCTS */
+.featured-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 12px}
+.featured-heading h2{margin:0}
+.featured-label{background:#fff1f1;color:#d71920;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.featured-card{position:relative}
+.featured-card .product-image{height:180px}
+.featured-shop-name{font-size:11px;color:#777;margin-top:7px}
+.featured-badge{display:inline-block;background:#fff1f1;color:#d71920;padding:5px 8px;border-radius:15px;font-size:10px;font-weight:bold;margin-bottom:7px}
+.featured-card button{width:100%}
+.my-products-heading{margin-top:25px}
+
 @media(max-width:700px){
 .shop-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .product-image{height:125px}
 .shop-card .shop-logo{height:110px}
 .account-grid{grid-template-columns:1fr}
+.featured-card .product-image{height:135px}
 }
 </style>
 </head>
@@ -92,6 +104,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
 <nav>
 <button onclick="showSection('home')">Home</button>
+<button onclick="openMyProducts()">My Products</button>
 <button onclick="showMarketplace()">Shops</button>
 <button id="signupNav" onclick="showSection('register')">Sign Up</button>
 <button id="loginNav" onclick="showSection('login')">Login</button>
@@ -103,18 +116,38 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <div class="container">
 
 <section id="home">
+
 <div class="hero">
 <h2>Welcome to Daura Vendors Online Mall</h2>
 <p>Shop from trusted businesses in Daura. Discover shops, explore products and support local vendors.</p>
 <button onclick="showMarketplace()">Explore Shops</button>
 </div>
+
+<div class="featured-heading">
+<h2>Featured Products</h2>
+<span class="featured-label">SHOP NOW</span>
+</div>
+
+<p style="font-size:13px;color:#777;margin-bottom:12px">
+Discover selected products from our trusted vendors.
+</p>
+
+<div id="featuredProducts" class="product-grid">
+<div class="empty-state">Loading featured products...</div>
+</div>
+
+<hr>
+
 <h2>Explore Shops</h2>
+
 <div class="search-box">
 <input id="homeSearch" placeholder="Search for shops..." oninput="searchHomeShops()">
 </div>
+
 <div id="homeShops" class="shop-grid">
 <div class="empty-state">Loading shops...</div>
 </div>
+
 </section>
 
 <section id="register" class="hidden">
@@ -299,7 +332,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <p id="productMessage" class="notice"></p>
 </div>
 
-<h3>My Products</h3>
+<h3 class="my-products-heading" id="myProductsHeading">My Products</h3>
 <div id="myProducts" class="product-grid"></div>
 <button class="danger" onclick="logout()">Logout</button>
 </section>
@@ -446,6 +479,34 @@ document.getElementById("vendorNav").classList.remove("hidden");
 document.getElementById("customerNav").classList.remove("hidden");
 }
 });
+}
+
+// MY PRODUCTS NAVIGATION
+
+async function openMyProducts(){
+if(!currentUser){
+alert("Please login as a vendor to view your products.");
+showSection("login");
+return;
+}
+
+if(currentUser.user_metadata?.account_type!=="vendor"){
+alert("My Products is available for vendor accounts.");
+return;
+}
+
+if(await checkAdminAccess()){
+alert("Please use the Admin dashboard.");
+return;
+}
+
+await loadVendorDashboard();
+showSection("vendorDashboard");
+
+setTimeout(()=>{
+const heading=document.getElementById("myProductsHeading");
+if(heading)heading.scrollIntoView({behavior:"smooth",block:"start"});
+},300);
 }
 
 // AUTH SESSION
@@ -940,6 +1001,7 @@ return;
 message("productMessage","Product uploaded successfully.");
 document.getElementById("productForm").reset();
 await loadMyProducts();
+await loadMarketplace();
 });
 
 // LOAD MY PRODUCTS
@@ -1018,6 +1080,7 @@ if(updateError){alert(updateError.message);return;}
 
 alert("Product updated successfully.");
 await loadMyProducts();
+await loadMarketplace();
 }
 
 // DELETE PRODUCT
@@ -1032,6 +1095,7 @@ if(!data||!data.length){alert("Product was not deleted. Check permissions.");ret
 
 alert("Product deleted.");
 await loadMyProducts();
+await loadMarketplace();
 }
 
 // LOAD MARKETPLACE
@@ -1039,9 +1103,11 @@ await loadMyProducts();
 async function loadMarketplace(){
 const home=document.getElementById("homeShops");
 const marketplace=document.getElementById("marketProducts");
+const featured=document.getElementById("featuredProducts");
 
 home.innerHTML='<div class="empty-state">Loading shops...</div>';
 marketplace.innerHTML='<div class="empty-state">Loading shops...</div>';
+featured.innerHTML='<div class="empty-state">Loading featured products...</div>';
 
 const {data:shops,error}=await supabaseClient.from("shops")
 .select("*")
@@ -1051,13 +1117,90 @@ const {data:shops,error}=await supabaseClient.from("shops")
 if(error){
 home.textContent=error.message;
 marketplace.textContent=error.message;
+featured.textContent=error.message;
 return;
 }
 
 allMarketplaceShops=shops||[];
+
 renderHomeShops(allMarketplaceShops);
 renderMarketplace(allMarketplaceShops);
+await loadFeaturedProducts(allMarketplaceShops);
 }
+
+// FEATURED PRODUCTS: ONE PRODUCT PER APPROVED VENDOR
+
+async function loadFeaturedProducts(shops){
+const area=document.getElementById("featuredProducts");
+area.innerHTML="";
+
+if(!shops||!shops.length){
+area.innerHTML='<div class="empty-state">Featured products will appear here when approved vendors upload products.</div>';
+return;
+}
+
+const shopIds=shops.map(shop=>shop.id);
+
+const {data:products,error}=await supabaseClient.from("products")
+.select("*")
+.in("shop_id",shopIds)
+.order("created_at",{ascending:false});
+
+if(error){
+area.innerHTML='<div class="empty-state">Unable to load featured products: '+escapeHTML(error.message)+'</div>';
+return;
+}
+
+if(!products||!products.length){
+area.innerHTML='<div class="empty-state">No products uploaded yet. Products from our vendors will appear here.</div>';
+return;
+}
+
+// Select only one latest product from each approved shop.
+const featured=[];
+const usedShops=new Set();
+
+products.forEach(product=>{
+const shop=shops.find(s=>String(s.id)===String(product.shop_id));
+
+if(shop&&!usedShops.has(String(product.shop_id))){
+featured.push({product,shop});
+usedShops.add(String(product.shop_id));
+}
+});
+
+if(!featured.length){
+area.innerHTML='<div class="empty-state">Featured products will appear here soon.</div>';
+return;
+}
+
+featured.forEach(item=>{
+const product=item.product;
+const shop=item.shop;
+
+const card=document.createElement("div");
+card.className="card product-card featured-card";
+
+const image=safeURL(product.image_url);
+
+card.innerHTML=
+'<img class="product-image" src="'+escapeHTML(image)+'" alt="'+escapeHTML(getProductName(product))+'">'+
+'<div class="product-info">'+
+'<span class="featured-badge">FEATURED PRODUCT</span>'+
+'<h3>'+escapeHTML(getProductName(product))+'</h3>'+
+'<p class="price">₦'+Number(product.price).toLocaleString()+'</p>'+
+'<p>'+escapeHTML(product.description||"")+'</p>'+
+'<p class="featured-shop-name">Sold by: <b>'+escapeHTML(shop.shop_name)+'</b></p>'+
+'<button class="visit-featured-btn">View & Order</button>'+
+'</div>';
+
+card.querySelector(".visit-featured-btn").onclick=()=>openIndividualShop(shop.id);
+
+area.appendChild(card);
+});
+}
+
+// SHOW MARKETPLACE
 
 function showMarketplace(){
 showSection("marketplace");
@@ -1371,7 +1514,7 @@ const {data,error}=await supabaseClient.from("products")
 .select("id");
 
 if(error){alert(error.message);return;}
-if(!data||!data.length){alert("Product was not deleted. Check Supabase permissions.");return;}
+if(!data||!data.length){alert("Product was not deleted. Check permissions.");return;}
 
 alert("Product deleted successfully.");
 
