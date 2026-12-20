@@ -254,9 +254,17 @@ a{text-decoration:none}
 <input id="editShopLocation" required>
 <label>Phone</label>
 <input id="editShopPhone" required>
-<label>Change Logo</label>
-<input id="editShopLogo" type="file" accept="image/jpeg,image/png,image/webp">
-<button>Update Shop</button>
+<label>Choose New Shop Logo</label>
+<input
+id="editShopLogo"
+type="file"
+accept="image/*"
+capture="environment"
+>
+
+<div id="logoPreview" style="margin:10px 0;text-align:center"></div>
+
+<button type="submit">Update Shop</button>
 </form>
 <p id="profileMessage" class="notice"></p>
 </div>
