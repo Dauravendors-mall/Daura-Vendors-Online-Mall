@@ -544,12 +544,11 @@ return msg("registerMessage","Choose an account type.");
 if(role==="delivery"&&!$("deliveryVehicle").value)
 return msg("registerMessage","Select your vehicle type.");
 
-registrationEmail=email;
 registrationRole=role;
 
 registrationDetails={
 full_name:name,
-phone,
+phone:phone,
 whatsapp:$("deliveryWhatsapp").value.trim(),
 address:$("deliveryAddress").value.trim(),
 vehicle_type:$("deliveryVehicle").value,
@@ -557,19 +556,17 @@ plate_number:$("deliveryPlate").value.trim(),
 profile_picture:$("deliveryPicture").value.trim()
 };
 
-localStorage.setItem("dvm_registration_email",email);
-localStorage.setItem("dvm_registration_role",role);
-localStorage.setItem("dvm_registration_details",JSON.stringify(registrationDetails));
-
 msg("registerMessage","Creating account...");
 
-let {error}=await sb.auth.signUp({
-email,
-password,
+try{
+
+let {data,error}=await sb.auth.signUp({
+email:email,
+password:password,
 options:{
 data:{
 full_name:name,
-phone,
+phone:phone,
 account_type:role
 }
 }
@@ -578,58 +575,29 @@ account_type:role
 if(error)
 return msg("registerMessage",error.message);
 
-$("otpBox").classList.remove("hidden");
-msg("registerMessage","A verification code has been requested. Check your email.");
-});
-
-async function verifyOTP(){
-let token=$("otpCode").value.trim();
-
-if(!token)return alert("Enter the verification code.");
-
-if(!registrationEmail||!registrationRole)
-return alert("Registration details are missing. Please register again.");
-
-let {data,error}=await sb.auth.verifyOtp({
-email:registrationEmail,
-token,
-type:"signup"
-});
-
-if(error)return alert(error.message);
+if(!data.session||!data.user)
+return msg("registerMessage","Email confirmation is still enabled. Check Supabase settings.");
 
 currentUser=data.user;
-
-localStorage.removeItem("dvm_registration_email");
-localStorage.removeItem("dvm_registration_role");
-localStorage.removeItem("dvm_registration_details");
-
-$("otpBox").classList.add("hidden");
 updateNav();
 
-if(registrationRole==="vendor"){
-$("shopPhone").value=registrationDetails.phone||"";
+if(role==="vendor"){
+$("shopPhone").value=phone;
 show("shopRegistration");
-}else if(registrationRole==="delivery"){
+}else if(role==="delivery"){
 await createDeliveryProfile(registrationDetails);
 }else{
 await loadCustomerDashboard();
 show("customerDashboard");
 }
+
+msg("registerMessage","Registration successful!");
+
+}catch(error){
+msg("registerMessage",error.message);
 }
 
-async function resendOTP(){
-if(!registrationEmail)
-return alert("Registration email not found. Register again.");
-
-let {error}=await sb.auth.resend({
-type:"signup",
-email:registrationEmail
 });
-
-alert(error?error.message:"A new verification email has been requested.");
-}
-
 async function createDeliveryProfile(d){
 if(!currentUser)return;
 
