@@ -332,16 +332,10 @@ capture="environment"
 </section>
 
 <section id="marketplace" class="hidden">
-<h2>Explore Shops & Products</h2>
-
-<input
-id="searchProducts"
-type="search"
-placeholder="Search products or shops..."
-oninput="filterMarketplace()"
->
-
+<h2>Explore Shops</h2>
+<input id="searchProducts" placeholder="Search shops..." oninput="filterMarketplace()">
 <div id="marketProducts" class="grid"></div>
+</section>
 
 <section id="individualShop" class="hidden">
 <button class="dark" onclick="backToShops()">← Back to Shops</button>
@@ -1355,83 +1349,7 @@ loadAdminDeliveryMen()
 ]);
 }
 
-let adminShopsCache=[];
-
 async function loadAdminShops(){
-
-let a=$("adminShops");
-a.innerHTML="Loading...";
-
-let {data,error}=await sb.from("shops")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error)return a.textContent=error.message;
-
-// Remove rejected shops from the displayed list
-adminShopsCache=(data||[]).filter(s=>
-String(s.status||"").toLowerCase()!=="rejected"
-);
-
-renderAdminShops();
-
-}
-
-function renderAdminShops(){
-
-let a=$("adminShops");
-let q=($("adminShopSearch")?.value||"").toLowerCase().trim();
-
-let shops=adminShopsCache.filter(s=>
-[
-s.shop_name,
-s.description,
-s.location,
-s.public_phone,
-s.status
-].some(v=>String(v||"").toLowerCase().includes(q))
-);
-
-a.innerHTML="";
-
-if(!shops.length){
-a.innerHTML='<div class="empty">No matching shops found.</div>';
-return;
-}
-
-shops.forEach((s,index)=>{
-
-let c=document.createElement("div");
-c.className="card shopcard";
-
-let serial=String(index+1).padStart(3,"0");
-
-c.innerHTML=`
-<h3>SHOP #${serial}</h3>
-${imageHTML(s.logo_url)}
-<h3>${esc(s.shop_name)}</h3>
-<p>${esc(s.description||"")}</p>
-<p>${esc(s.location||"")}</p>
-<p>Status: <b>${esc(s.status)}</b></p>
-
-<div class="actions">
-<button class="green approve">Approve</button>
-<button class="orange pending">Pending</button>
-<button class="danger reject">Reject</button>
-</div>
-`;
-
-c.querySelector(".approve").onclick=()=>changeShopStatus(s.id,"approved");
-
-c.querySelector(".pending").onclick=()=>changeShopStatus(s.id,"pending");
-
-c.querySelector(".reject").onclick=()=>changeShopStatus(s.id,"rejected");
-
-a.append(c);
-
-});
-
-}
 let a=$("adminShops");
 a.innerHTML="Loading...";
 
