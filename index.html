@@ -446,36 +446,40 @@ return data;
 }
 
 async function loadVendor(){
-if(!await user()){
-$("vendorStatus").textContent="Please log in as a vendor.";
-return;
+  if(!await user()){
+    $("vendorStatus").textContent="Please log in as a vendor.";
+    return;
+  }
+
+  const s=await getMyShop();
+
+  if(!s){
+    $("vendorStatus").innerHTML =
+      `You have not registered a shop.
+      <button onclick="show('shopRegister')">Register Shop</button>`;
+
+    $("vendorShopForm").classList.add("hidden");
+    return;
+  }
+
+  $("vendorStatus").innerHTML=`
+    <p><b>${esc(s.shop_name)}</b> —
+    <span class="badge">${esc(s.status)}</span></p>`;
+
+  $("vendorShopForm").classList.remove("hidden");
+
+  $("editShopName").value=s.shop_name||"";
+  $("editShopDescription").value=s.description||"";
+  $("editShopLocation").value=s.location||"";
+  $("editShopPhone").value=s.public_phone||"";
+  $("editBankName").value=s.bank_name||"";
+  $("editBankNumber").value=s.bank_account_number||"";
+  $("editBankAccountName").value=s.bank_account_name||"";
+
+  await loadMyProducts();
+  await loadVendorOrders();
+  await loadCommission();
 }
-
-const s=await getMyShop();
-
-if(!s){
-$("vendorStatus").innerHTML = `You have not registered a shop. <button onclick="show('shopRegister')">Register Shop</button>`;
-}
-
-$("vendorStatus").innerHTML=`
-<p><b>${esc(s.shop_name)}</b> —
-<span class="badge">${esc(s.status)}</span></p>`;
-
-$("vendorShopForm").classList.remove("hidden");
-
-$("editShopName").value=s.shop_name||"";
-$("editShopDescription").value=s.description||"";
-$("editShopLocation").value=s.location||"";
-$("editShopPhone").value=s.public_phone||"";
-$("editBankName").value=s.bank_name||"";
-$("editBankNumber").value=s.bank_account_number||"";
-$("editBankAccountName").value=s.bank_account_name||"";
-
-await loadMyProducts();
-await loadVendorOrders();
-await loadCommission();
-}
-
 async function updateShop(e){
 e.preventDefault();
 if(!myShop)return;
