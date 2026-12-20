@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d71920">
+<title>Daura Vendors Online Mall</title>
+<link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
+<link rel="icon" href="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff}
+header,footer{background:#d71920;color:#fff;text-align:center;padding:16px}
+header img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+header h1{font-size:20px;margin:8px 0}
+nav{display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:9px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button{border:0;border-radius:6px;background:#d71920;color:white;padding:10px 13px;margin:3px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.green{background:#15803d}.orange{background:#d97706}.danger{background:#b91c1c}.dark{background:#555}
+.container{max-width:1150px;margin:auto;padding:12px}
+section{padding:14px;margin:10px 0 20px;border-radius:10px}
+.hidden{display:none!important}
+h2{color:#d71920;font-size:21px}
+h3{margin:10px 0}
+input,textarea,select{display:block;width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;margin:7px 0 13px;font:inherit}
+textarea{min-height:75px}
+label{font-size:13px;font-weight:bold}
+.hero{background:#d71920;color:white;text-align:center;padding:24px;border-radius:10px}
+.hero h2{color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid #eee;border-radius:9px;overflow:hidden;padding:10px;min-width:0}
+.card img{width:100%;height:140px;object-fit:cover;background:#f5f5f5}
+.shopcard{text-align:center}
+.shopcard img{object-fit:contain}
+.card p{font-size:13px;line-height:1.5;color:#555;overflow-wrap:anywhere}
+.price{color:#d71920!important;font-weight:bold;font-size:17px!important}
+.notice{background:#fff1f1;border-left:4px solid #d71920;padding:11px;margin:10px 0;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;text-align:center;padding:22px;background:#fff5f5;border-radius:8px;color:#666}
+.actions{display:flex;flex-wrap:wrap;gap:4px}
+.actions button{flex:1}
+.status{display:inline-block;background:#fff1f1;color:#d71920;padding:5px 9px;border-radius:20px;font-size:12px}
+.detail{text-align:center;background:#fff5f5;padding:18px;border-radius:10px}
+.detail img{width:100px;height:100px;object-fit:contain;border-radius:50%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wide{grid-column:1/-1}
+a{text-decoration:none}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card img{height:120px}
+.row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png" alt="Mall logo">
+<h1>DAURA VENDORS ONLINE MALL</h1>
+<p>Discover • Shop • Support Local Businesses</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="showMarketplace()">Shops</button>
+<button onclick="openMyProducts()">My Products</button>
+<button onclick="show('deliveryMen');loadPublicDeliveryMen()">Delivery Men</button>
+<button id="signupNav" onclick="show('register')">Sign Up</button>
+<button id="loginNav" onclick="show('login')">Login</button>
+<button id="customerNav" class="hidden" onclick="openCustomerDashboard()">My Account</button>
+<button id="vendorNav" class="hidden" onclick="openVendorDashboard()">Vendor Dashboard</button>
+<button id="deliveryNav" class="hidden" onclick="openDeliveryDashboard()">Delivery Dashboard</button>
+<button id="adminNav" class="hidden" onclick="openAdminDashboard()">Admin</button>
+<button id="logoutNav" class="hidden danger" onclick="logout()">Logout</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+<div class="hero">
+<h2>Welcome to Daura Vendors Online Mall</h2>
+<p>Shop from trusted businesses in Daura. Discover shops, explore products and support local vendors.</p>
+<button onclick="showMarketplace()">Explore Shops</button>
+</div>
+<h2>Featured Products</h2>
+<div id="featuredProducts" class="grid"><div class="empty">Loading...</div></div>
+<hr>
+<h2>Search Products & Shops</h2>
+<input id="homeSearch" type="search" placeholder="Search product or shop name..." oninput="searchHomeShops()">
+<div id="homeSearchResults" class="grid"></div>
+<h2>Explore Shops</h2>
+<div id="homeShops" class="grid"></div>
+</section>
+
+<section id="register" class="hidden">
+<h2>Create Your Account</h2>
+<form id="registerForm">
+<label>Full Name</label><input id="regName" required>
+<label>Email</label><input id="regEmail" type="email" required>
+<label>Phone</label><input id="regPhone" type="tel" required>
+<label>Password</label><input id="regPassword" type="password" minlength="6" required>
+<label>Confirm Password</label><input id="regConfirmPassword" type="password" minlength="6" required>
+<label>Account Type</label>
+<select id="accountType" required onchange="toggleDeliveryFields()">
+<option value="">Choose account type</option>
+<option value="customer">Customer</option>
+<option value="vendor">Vendor</option>
+<option value="delivery">Delivery Man</option>
+</select>
+<div id="deliveryRegistrationFields" class="hidden">
+<h3>Delivery details</h3>
+<label>WhatsApp</label><input id="deliveryWhatsapp" type="tel">
+<label>Address</label><textarea id="deliveryAddress"></textarea>
+<label>Vehicle</label>
+<select id="deliveryVehicle">
+<option value="">Select vehicle</option><option>Motorcycle / Bike</option><option>Keke Napep</option><option>Car</option><option>Bicycle</option><option>Other</option>
+</select>
+<label>Plate Number</label><input id="deliveryPlate">
+<label>Profile Picture URL (optional)</label><input id="deliveryPicture" type="url">
+</div>
+<button type="submit">Create Account</button>
+</form>
+<div id="otpBox" class="hidden">
+<h3>Email Verification</h3>
+<p>Enter the 6-digit verification code sent to your email.</p>
+<input id="otpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Verification code">
+<button onclick="verifyOTP()">Verify Email</button>
+<button class="orange" onclick="resendOTP()">Resend Code</button>
+</div>
+<p id="registerMessage" class="notice"></p>
+</section>
+
+<section id="login" class="hidden">
+<h2>Login</h2>
+<form id="loginForm">
+<label>Email</label><input id="loginEmail" type="email" required>
+<label>Password</label><input id="loginPassword" type="password" required>
+<button>Login</button>
+</form>
+<button class="orange" onclick="show('forgotPassword')">Forgot Password?</button>
+<p id="loginMessage" class="notice"></p>
+</section>
+
+<section id="forgotPassword" class="hidden">
+<h2>Forgot Password</h2>
+<form id="forgotForm">
+<label>Email</label><input id="forgotEmail" type="email" required>
+<button>Send Recovery Link</button>
+</form>
+<p id="forgotMessage" class="notice"></p>
+</section>
+
+<section id="resetPassword" class="hidden">
+<h2>Create New Password</h2>
+<form id="resetPasswordForm">
+<label>New Password</label><input id="newPassword" type="password" minlength="6" required>
+<label>Confirm Password</label><input id="confirmPassword" type="password" minlength="6" required>
+<button>Update Password</button>
+</form>
+<p id="resetMessage" class="notice"></p>
+</section>
+
+<section id="customerDashboard" class="hidden">
+<h2>My Account</h2><p id="customerWelcome"></p>
+<div class="row">
+<div class="card"><h3>Personal Information</h3><p id="accountPersonal"></p></div>
+<div class="card"><h3>Delivery Information</h3><p id="accountDelivery"></p></div>
+<div class="card"><h3>Account Summary</h3><p id="accountSummary"></p></div>
+<div class="card"><h3>Shopping</h3><button onclick="showMarketplace()">Explore Shops</button></div>
+<div class="card wide">
+<h3>Edit My Details</h3>
+<form id="profileForm">
+<label>Full Name</label><input id="profileName" required>
+<label>Phone</label><input id="profilePhone" required>
+<label>Delivery Address</label><textarea id="profileAddress"></textarea>
+<label>State</label><input id="profileState">
+<label>LGA</label><input id="profileLga">
+<button>Save Details</button>
+</form><p id="profileSaveMessage" class="notice"></p>
+</div>
+</div>
+</section>
+
+<section id="shopRegistration" class="hidden">
+<h2>Register Your Shop</h2><p>Submit your business for admin approval.</p>
+<form id="shopForm">
+<label>Shop Name</label><input id="shopName" required>
+<label>Description</label><textarea id="shopDescription" required></textarea>
+<label>Location</label><input id="shopLocation" required>
+<label>Business Phone</label><input id="shopPhone" required>
+<label>Shop Logo</label><input id="shopLogoFile" type="file" accept="image/jpeg,image/png,image/webp">
+<button>Submit Shop</button>
+</form><p id="shopMessage" class="notice"></p>
+</section>
+
+<section id="vendorDashboard" class="hidden">
+<h2>Vendor Dashboard</h2><p id="vendorWelcome"></p><div id="shopInfo" class="notice"></div>
+<div id="shopProfileArea" class="hidden">
+<h3>Shop Profile</h3><div id="currentShopLogo"></div>
+<form id="shopProfileForm">
+<label>Description</label><textarea id="editShopDescription" required></textarea>
+<label>Location</label><input id="editShopLocation" required>
+<label>Phone</label><input id="editShopPhone" required>
+<label>Choose New Shop Logo</label><input id="editShopLogo" type="file" accept="image/jpeg,image/png,image/webp">
+<div id="logoPreview" style="margin:10px 0;text-align:center"></div>
+<button type="submit">Update Shop</button>
+</form><p id="profileMessage" class="notice"></p>
+</div>
+<div id="addProductArea" class="hidden">
+<hr><h3>Add Product</h3>
+<form id="productForm">
+<label>Product Name</label><input id="productName" required>
+<label>Price (₦)</label><input id="productPrice" type="number" min="0" required>
+<label>Description</label><textarea id="productDescription" required></textarea>
+<label>Product Image</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+<button>Upload Product</button>
+</form><p id="productMessage" class="notice"></p>
+</div>
+<h3 id="myProductsHeading">My Products</h3><div id="myProducts" class="grid"></div>
+</section>
+
+<section id="deliveryMen" class="hidden">
+<h2>Available Delivery Men</h2><div id="publicDeliveryMen" class="grid"></div>
+</section>
+
+<section id="deliveryDashboard" class="hidden">
+<h2>Delivery Man Dashboard</h2><p id="deliveryWelcome"></p><div id="deliveryProfileInfo" class="notice"></div>
+<div class="card">
+<form id="deliveryProfileForm">
+<label>Full Name</label><input id="deliveryEditName" required>
+<label>Phone</label><input id="deliveryEditPhone" required>
+<label>WhatsApp</label><input id="deliveryEditWhatsapp">
+<label>Address</label><textarea id="deliveryEditAddress"></textarea>
+<label>Vehicle</label>
+<select id="deliveryEditVehicle"><option>Motorcycle / Bike</option><option>Keke Napep</option><option>Car</option><option>Bicycle</option><option>Other</option></select>
+<label>Plate Number</label><input id="deliveryEditPlate">
+<label>Profile Picture URL</label><input id="deliveryEditPicture" type="url">
+<label>Availability</label>
+<select id="deliveryEditAvailability"><option value="available">Available</option><option value="unavailable">Unavailable</option></select>
+<button>Save Details</button>
+</form><p id="deliverySaveMessage" class="notice"></p>
+</div>
+</section>
+
+<section id="marketplace" class="hidden">
+<h2>Explore Shops & Products</h2>
+<input id="searchProducts" type="search" placeholder="Search products or shops..." oninput="filterMarketplace()">
+<div id="marketProducts" class="grid"></div>
+</section>
+
+<section id="individualShop" class="hidden">
+<button class="dark" onclick="backToShops()">← Back to Shops</button>
+<div id="individualShopInfo"></div>
+<h2>Products</h2><div id="individualShopProducts" class="grid"></div>
+</section>
+
+<section id="adminDashboard" class="hidden">
+<h2>Admin Dashboard</h2><p id="adminMessage" class="notice">Checking admin access...</p>
+<div id="adminContent" class="hidden">
+<h3>Manage Shops</h3>
+<input id="adminShopSearch" type="search" placeholder="Search shops by name, location or phone..." oninput="renderAdminShops()">
+<div id="adminShops" class="grid"></div>
+<hr><h3>Manage Products</h3><div id="adminProducts" class="grid"></div>
+<hr><h3>Manage Delivery Men</h3><div id="adminDeliveryMen" class="grid"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h3>DAURA VENDORS ONLINE MALL</h3>
+<p>Connecting Buyers and Vendors</p>
+<p>Discover • Shop • Support Local Businesses</p>
+</footer>
+
+<script>
+"use strict";
+
+const SUPABASE_URL="https://ftxpnduywabaqtrjoytd.supabase.co";
+const SUPABASE_KEY="sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
+
+const $=id=>document.getElementById(id);
+let currentUser=null,currentShop=null,currentDelivery=null,selectedShop=null;
+let allMarketplaceShops=[],adminShopsCache=[];
+let registrationEmail=localStorage.getItem("dvm_registration_email")||"";
+let registrationRole=localStorage.getItem("dvm_registration_role")||"";
+let registrationDetails={};
+try{registrationDetails=JSON.parse(localStorage.getItem("dvm_registration_details")||"{}");}catch(e){registrationDetails={};}
+let recoveryMode=false;
+
+function show(id){
+document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
+const target=$(id);
+if(target)target.classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function msg(id,text){if($(id))$(id).textContent=text;}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function httpsURL(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:"";}catch(e){return "";}}
+function phoneForWhatsApp(v){let n=String(v||"").replace(/\D/g,"");if(n.startsWith("0"))n="234"+n.slice(1);return n;}
+function productName(p){return p.name||p.product_name||"Unnamed product";}
+function imageHTML(url,cls=""){const u=httpsURL(url);return u?`<img class="${cls}" src="${esc(u)}" alt="">`:`<div class="empty">No image</div>`;}
+function imageError(file){if(!file)return "Please select an image.";if(!["image/jpeg","image/png","image/webp"].includes(file.type))return "Use JPG, PNG or WEBP images.";if(file.size>5*1024*1024)return "Image must not exceed 5MB.";return "";}
+async function uploadImage(bucket,file){
+const problem=imageError(file);if(problem)throw Error(problem);
+const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const path=currentUser.id+"/"+Date.now()+"_"+clean;
+const {error}=await sb.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+if(error)throw error;
+return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+async function isAdmin(){
+if(!currentUser)return false;
+const {data,error}=await sb.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+return !error&&!!data;
+}
+function updateNav(){
+["customerNav","vendorNav","deliveryNav","adminNav","logoutNav"].forEach(id=>$(id).classList.add("hidden"));
+$("signupNav").classList.toggle("hidden",!!currentUser);
+$("loginNav").classList.toggle("hidden",!!currentUser);
+if(!currentUser)return;
+$("logoutNav").classList.remove("hidden");
+isAdmin().then(admin=>{
+if(!currentUser)return;
+if(admin){$("adminNav").classList.remove("hidden");return;}
+const role=currentUser.user_metadata?.account_type;
+if(role==="vendor")$("vendorNav").classList.remove("hidden");
+else if(role==="delivery")$("deliveryNav").classList.remove("hidden");
+else $("customerNav").classList.remove("hidden");
+});
+}
+function toggleDeliveryFields(){$("deliveryRegistrationFields").classList.toggle("hidden",$("accountType").value!=="delivery");}
+
+async function getSession(){
+const {data,error}=await sb.auth.getSession();
+if(error){console.error(error);return;}
+currentUser=data.session?.user||null;
+updateNav();
+if(currentUser){if(recoveryMode)show("resetPassword");else await routeUser();}
+}
+sb.auth.onAuthStateChange((event,session)=>{
+currentUser=session?.user||null;
+updateNav();
+if(event==="PASSWORD_RECOVERY"){recoveryMode=true;show("resetPassword");msg("resetMessage","Enter your new password.");}
+});
+
+$("registerForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const name=$("regName").value.trim(),email=$("regEmail").value.trim(),phone=$("regPhone").value.trim();
+const password=$("regPassword").value,confirmPassword=$("regConfirmPassword").value,role=$("accountType").value;
+if(password!==confirmPassword)return msg("registerMessage","Passwords do not match.");
+if(!role)return msg("registerMessage","Choose an account type.");
+if(role==="delivery"&&!$("deliveryVehicle").value)return msg("registerMessage","Select your vehicle type.");
+registrationRole=role;
+registrationEmail=email;
+registrationDetails={
+full_name:name,phone,whatsapp:$("deliveryWhatsapp").value.trim(),address:$("deliveryAddress").value.trim(),
+vehicle_type:$("deliveryVehicle").value,plate_number:$("deliveryPlate").value.trim(),profile_picture:$("deliveryPicture").value.trim()
+};
+localStorage.setItem("dvm_registration_email",registrationEmail);
+localStorage.setItem("dvm_registration_role",registrationRole);
+localStorage.setItem("dvm_registration_details",JSON.stringify(registrationDetails));
+msg("registerMessage","Creating account and sending verification code...");
+try{
+const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone,account_type:role}}});
+if(error)return msg("registerMessage",error.message);
+if(data.session&&data.user){
+currentUser=data.user;updateNav();await finishRegistration();
+}else{
+$("otpBox").classList.remove("hidden");
+msg("registerMessage","A verification code has been sent to your email. Check your inbox and spam folder.");
+}
+}catch(err){msg("registerMessage",err.message||"Registration failed.");}
+});
+
+async function verifyOTP(){
+const token=$("otpCode").value.trim();
+if(!registrationEmail||!token)return msg("registerMessage","Enter the verification code sent to your email.");
+msg("registerMessage","Verifying email...");
+const {data,error}=await sb.auth.verifyOtp({email:registrationEmail,token,type:"signup"});
+if(error)return msg("registerMessage",error.message);
+currentUser=data.user||data.session?.user||null;
+updateNav();
+await finishRegistration();
+}
+async function resendOTP(){
+if(!registrationEmail)return msg("registerMessage","Please enter your email and create your account again.");
+msg("registerMessage","Sending a new verification code...");
+const {error}=await sb.auth.resend({type:"signup",email:registrationEmail});
+msg("registerMessage",error?error.message:"A new verification code has been sent. Check your email.");
+}
+async function finishRegistration(){
+if(!currentUser)return msg("registerMessage","Email verified, but the account session was not returned. Please log in.");
+$("otpBox").classList.add("hidden");
+if(registrationRole==="vendor"){
+$("shopPhone").value=registrationDetails.phone||currentUser.user_metadata?.phone||"";
+show("shopRegistration");
+msg("registerMessage","Email verified. Complete your shop registration.");
+}else if(registrationRole==="delivery"){
+await createDeliveryProfile(registrationDetails);
+}else{
+await loadCustomerDashboard();show("customerDashboard");
+}
+localStorage.removeItem("dvm_registration_email");
+localStorage.removeItem("dvm_registration_role");
+localStorage.removeItem("dvm_registration_details");
+}
+async function routeUser(){
+if(!currentUser)return;
+if(await isAdmin()){show("adminDashboard");await loadAdminDashboard();return;}
+const role=currentUser.user_metadata?.account_type;
+if(role==="vendor"){await loadVendorDashboard();show("vendorDashboard");}
+else if(role==="delivery"){await loadDeliveryDashboard();show("deliveryDashboard");}
+else{await loadCustomerDashboard();show("customerDashboard");}
+}
+async function createDeliveryProfile(d){
+if(!currentUser)return;
+const {data:old,error:findError}=await sb.from("delivery_men").select("id").eq("user_id",currentUser.id).maybeSingle();
+if(findError)return msg("registerMessage",findError.message);
+if(old){await loadDeliveryDashboard();show("deliveryDashboard");return;}
+const {error}=await sb.from("delivery_men").insert({
+user_id:currentUser.id,full_name:d.full_name||"",phone:d.phone||"",whatsapp:d.whatsapp||"",
+email:currentUser.email,address:d.address||"",vehicle_type:d.vehicle_type||"",plate_number:d.plate_number||"",
+profile_picture:d.profile_picture||"",status:"pending",availability:"unavailable"
+});
+if(error)return msg("registerMessage","Account verified, but delivery profile could not be saved: "+error.message);
+alert("Registration complete. Your delivery application is waiting for admin approval.");
+await loadDeliveryDashboard();show("deliveryDashboard");
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();msg("loginMessage","Logging in...");
+const {data,error}=await sb.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+if(error)return msg("loginMessage",error.message);
+currentUser=data.user;updateNav();await routeUser();
+});
+$("forgotForm").addEventListener("submit",async e=>{
+e.preventDefault();msg("forgotMessage","Sending recovery link...");
+const redirect=location.origin+location.pathname;
+const {error}=await sb.auth.resetPasswordForEmail($("forgotEmail").value.trim(),{redirectTo:redirect});
+msg("forgotMessage",error?error.message:"Recovery link requested. Check your email.");
+});
+$("resetPasswordForm").addEventListener("submit",async e=>{
+e.preventDefault();const password=$("newPassword").value;
+if(password!==$("confirmPassword").value)return msg("resetMessage","Passwords do not match.");
+const {error}=await sb.auth.updateUser({password});
+if(error)return msg("resetMessage",error.message);
+msg("resetMessage","Password updated successfully.");recoveryMode=false;
+await sb.auth.signOut();currentUser=null;updateNav();setTimeout(()=>show("login"),1200);
+});
+
+async function loadCustomerDashboard(){
+if(!currentUser)return;
+const m=currentUser.user_metadata||{},name=m.full_name||"Customer";
+$("customerWelcome").textContent="Welcome, "+name;
+$("accountPersonal").innerHTML=`<b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(currentUser.email)}<br><b>Phone:</b> ${esc(m.phone||"Not provided")}`;
+$("accountDelivery").innerHTML=`<b>Address:</b> ${esc(m.delivery_address||"Not added")}<br><b>State:</b> ${esc(m.state||"Not added")}<br><b>LGA:</b> ${esc(m.lga||"Not added")}`;
+$("accountSummary").textContent="Account type: Customer | Status: Active";
+$("profileName").value=m.full_name||"";$("profilePhone").value=m.phone||"";$("profileAddress").value=m.delivery_address||"";
+$("profileState").value=m.state||"";$("profileLga").value=m.lga||"";
+}
+$("profileForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const {data,error}=await sb.auth.updateUser({data:{
+full_name:$("profileName").value.trim(),phone:$("profilePhone").value.trim(),
+delivery_address:$("profileAddress").value.trim(),state:$("profileState").value.trim(),lga:$("profileLga").value.trim()
+}});
+if(error)return msg("profileSaveMessage",error.message);
+currentUser=data.user;msg("profileSaveMessage","Your details have been saved.");await loadCustomerDashboard();
+});
+async function openCustomerDashboard(){
+if(!currentUser)return show("login");
+if(await isAdmin())return openAdminDashboard();
+if(currentUser.user_metadata?.account_type!=="customer")return alert("This is not a customer account.");
+await loadCustomerDashboard();show("customerDashboard");
+}
+
+$("shopForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!currentUser)return show("login");
+msg("shopMessage","Submitting shop...");
+const {data:old,error:check}=await sb.from("shops").select("id").eq("owner_id",currentUser.id).limit(1);
+if(check)return msg("shopMessage",check.message);
+if(old?.length)return msg("shopMessage","You already have a shop registered.");
+let logo="",file=$("shopLogoFile").files[0];
+if(file){try{logo=await uploadImage("shop-logos",file);}catch(err){return msg("shopMessage",err.message);}}
+const {error}=await sb.from("shops").insert({
+owner_id:currentUser.id,shop_name:$("shopName").value.trim(),description:$("shopDescription").value.trim(),
+location:$("shopLocation").value.trim(),public_phone:$("shopPhone").value.trim(),logo_url:logo,status:"pending"
+});
+if(error)return msg("shopMessage",error.message);
+msg("shopMessage","Shop application submitted and waiting for admin approval.");
+$("shopForm").reset();await loadVendorDashboard();show("vendorDashboard");
+});
+async function openVendorDashboard(){
+if(!currentUser)return show("login");
+if(await isAdmin())return openAdminDashboard();
+if(currentUser.user_metadata?.account_type!=="vendor")return alert("This is not a vendor account.");
+await loadVendorDashboard();show("vendorDashboard");
+}
+async function openMyProducts(){
+if(!currentUser)return show("login");
+if(currentUser.user_metadata?.account_type!=="vendor")return alert("My Products is for vendor accounts.");
+await loadVendorDashboard();show("vendorDashboard");$("myProductsHeading").scrollIntoView({behavior:"smooth"});
+}
+async function loadVendorDashboard(){
+if(!currentUser)return;
+const {data:shops,error}=await sb.from("shops").select("*").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
+$("vendorWelcome").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email);
+$("shopProfileArea").classList.add("hidden");$("addProductArea").classList.add("hidden");$("myProducts").innerHTML="";
+if(error)return msg("shopInfo",error.message);
+if(!shops?.length){currentShop=null;$("shopInfo").innerHTML=`You have not registered a shop yet. <button onclick="show('shopRegistration')">Register Shop</button>`;return;}
+currentShop=shops[0];const s=currentShop;
+$("shopInfo").innerHTML=`${imageHTML(s.logo_url)}<h3>${esc(s.shop_name)}</h3><p>${esc(s.description||"")}</p><p>Location: ${esc(s.location||"")}</p><p>Status: <b>${esc(s.status)}</b></p>`;
+if(s.status==="rejected"){$("shopInfo").innerHTML+="<p>This application was rejected. Contact admin for details.</p>";return;}
+$("shopProfileArea").classList.remove("hidden");
+$("editShopDescription").value=s.description||"";$("editShopLocation").value=s.location||"";$("editShopPhone").value=s.public_phone||"";
+$("currentShopLogo").innerHTML=imageHTML(s.logo_url);$("logoPreview").innerHTML="";
+if(s.status==="approved")$("addProductArea").classList.remove("hidden");
+else $("shopInfo").innerHTML+="<p>Awaiting admin approval. Product uploads are disabled.</p>";
+await loadMyProducts();
+}
+$("editShopLogo").addEventListener("change",()=>{
+const f=$("editShopLogo").files[0];$("logoPreview").innerHTML=f?`<p>New logo preview</p><img src="${URL.createObjectURL(f)}" alt="Logo preview" style="width:110px;height:110px;object-fit:contain">`:"";
+});
+$("shopProfileForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!currentShop)return;
+let logo=currentShop.logo_url||"",file=$("editShopLogo").files[0];
+if(file){try{logo=await uploadImage("shop-logos",file);}catch(err){return msg("profileMessage",err.message);}}
+const {error}=await sb.from("shops").update({
+description:$("editShopDescription").value.trim(),location:$("editShopLocation").value.trim(),
+public_phone:$("editShopPhone").value.trim(),logo_url:logo
+}).eq("id",currentShop.id);
+if(error)return msg("profileMessage",error.message);
+msg("profileMessage","Shop updated.");await loadVendorDashboard();await loadMarketplace();
+});
+$("productForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!currentShop||currentShop.status!=="approved")return msg("productMessage","Your approved shop is required.");
+const file=$("productImage").files[0],problem=imageError(file);if(problem)return msg("productMessage",problem);
+const price=Number($("productPrice").value);if(!Number.isFinite(price)||price<0)return msg("productMessage","Enter a valid price.");
+msg("productMessage","Uploading product image...");
+let url;try{url=await uploadImage("Product-images",file);}catch(err){return msg("productMessage",err.message);}
+const {error}=await sb.from("products").insert({
+shop_id:currentShop.id,name:$("productName").value.trim(),price,description:$("productDescription").value.trim(),image_url:url
+});
+if(error)return msg("productMessage",error.message);
+msg("productMessage","Product uploaded successfully.");$("productForm").reset();await loadMyProducts();await loadMarketplace();
+});
+async function loadMyProducts(){
+if(!currentShop)return;
+const {data,error}=await sb.from("products").select("*").eq("shop_id",currentShop.id).order("created_at",{ascending:false});
+if(error)return $("myProducts").textContent=error.message;
+$("myProducts").innerHTML="";
+if(!data?.length)return $("myProducts").innerHTML='<div class="empty">No products uploaded yet.</div>';
+data.forEach(p=>{
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`${imageHTML(p.image_url)}<h3>${esc(productName(p))}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>${esc(p.description||"")}</p><div class="actions"><button class="edit">Edit</button><button class="danger delete">Delete</button></div>`;
+c.querySelector(".edit").onclick=()=>editProduct(p.id);c.querySelector(".delete").onclick=()=>deleteProduct(p.id);$("myProducts").append(c);
+});
+}
+async function editProduct(id){
+const {data:p,error}=await sb.from("products").select("*").eq("id",id).single();
+if(error)return alert(error.message);
+const name=prompt("Product name",productName(p));if(name===null)return;
+const price=prompt("Price",p.price);if(price===null)return;
+const description=prompt("Description",p.description||"");if(description===null)return;
+if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<0)return alert("Invalid details.");
+const {error:err}=await sb.from("products").update({name:name.trim(),price:Number(price),description:description.trim()}).eq("id",id);
+if(err)return alert(err.message);await loadMyProducts();await loadMarketplace();
+}
+async function deleteProduct(id){
+if(!confirm("Delete this product?"))return;
+const {data,error}=await sb.from("products").delete().eq("id",id).select("id");
+if(error)return alert(error.message);if(!data?.length)return alert("Delete blocked. Check product permissions.");
+await loadMyProducts();await loadMarketplace();
+}
+
+async function loadMarketplace(){
+const {data,error}=await sb.from("shops").select("*").eq("status","approved").order("created_at",{ascending:false});
+if(error){$("homeShops").textContent=error.message;$("marketProducts").textContent=error.message;$("featuredProducts").textContent=error.message;return;}
+allMarketplaceShops=data||[];
+renderHomeShops(allMarketplaceShops);renderMarketplace(allMarketplaceShops);
+await loadFeaturedProducts(allMarketplaceShops);
+}
+function renderShopCards(area,shops){
+area.innerHTML="";
+if(!shops?.length){area.innerHTML='<div class="empty">No approved shops found.</div>';return;}
+shops.forEach(s=>{
+const c=document.createElement("div");c.className="card shopcard";
+c.innerHTML=`${imageHTML(s.logo_url)}<h3>${esc(s.shop_name)}</h3><p>${esc(s.description||"")}</p><p>${esc(s.location||"")}</p><button>Visit Shop</button>`;
+c.querySelector("button").onclick=()=>openIndividualShop(s.id);area.append(c);
+});
+}
+function renderHomeShops(shops){renderShopCards($("homeShops"),shops);}
+function renderMarketplace(shops){renderShopCards($("marketProducts"),shops);}
+function productCard(p,shop){
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`${imageHTML(p.image_url)}<h3>${esc(productName(p))}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>${esc(p.description||"")}</p><p>Sold by: <b>${esc(shop.shop_name)}</b></p><button>Visit Shop</button>`;
+c.querySelector("button").onclick=()=>openIndividualShop(shop.id);return c;
+}
+async function searchHomeShops(){
+const q=$("homeSearch").value.trim().toLowerCase(),results=$("homeSearchResults");
+if(!q){results.innerHTML="";renderHomeShops(allMarketplaceShops);return;}
+renderHomeShops(allMarketplaceShops.filter(s=>[s.shop_name,s.description,s.location].some(v=>String(v||"").toLowerCase().includes(q))));
+results.innerHTML='<div class="empty">Searching products...</div>';
+const {data:products,error}=await sb.from("products").select("*").ilike("name","%"+q+"%").order("created_at",{ascending:false});
+if(error){results.textContent=error.message;return;}
+const approvedProducts=(products||[]).filter(p=>allMarketplaceShops.some(s=>String(s.id)===String(p.shop_id)));
+results.innerHTML="";
+if(!approvedProducts.length){results.innerHTML='<div class="empty">No matching products found.</div>';return;}
+approvedProducts.forEach(p=>{const shop=allMarketplaceShops.find(s=>String(s.id)===String(p.shop_id));if(shop)results.append(productCard(p,shop));});
+}
+async function filterMarketplace(){
+const q=$("searchProducts").value.trim().toLowerCase();
+if(!q){renderMarketplace(allMarketplaceShops);return;}
+const box=$("marketProducts");box.innerHTML='<div class="empty">Searching products and shops...</div>';
+const matchingShops=allMarketplaceShops.filter(s=>[s.shop_name,s.description,s.location].some(v=>String(v||"").toLowerCase().includes(q)));
+const {data:products,error}=await sb.from("products").select("*").ilike("name","%"+q+"%").order("created_at",{ascending:false});
+if(error){box.textContent=error.message;return;}
+const approvedProducts=(products||[]).filter(p=>allMarketplaceShops.some(s=>String(s.id)===String(p.shop_id)));
+box.innerHTML="";
+if(!approvedProducts.length&&!matchingShops.length){box.innerHTML='<div class="empty">No matching products or shops found.</div>';return;}
+if(approvedProducts.length){
+const heading=document.createElement("h3");heading.textContent="Matching Products";box.append(heading);
+approvedProducts.forEach(p=>{const shop=allMarketplaceShops.find(s=>String(s.id)===String(p.shop_id));if(shop)box.append(productCard(p,shop));});
+}
+if(matchingShops.length){
+const heading=document.createElement("h3");heading.textContent="Matching Shops";box.append(heading);
+matchingShops.forEach(s=>{
+const c=document.createElement("div");c.className="card shopcard";
+c.innerHTML=`${imageHTML(s.logo_url)}<h3>${esc(s.shop_name)}</h3><p>${esc(s.location||"")}</p><button>Visit Shop</button>`;
+c.querySelector("button").onclick=()=>openIndividualShop(s.id);box.append(c);
+});
+}
+}
+async function loadFeaturedProducts(shops){
+const area=$("featuredProducts");area.innerHTML="";
+if(!shops?.length){area.innerHTML='<div class="empty">Featured products will appear when approved vendors upload products.</div>';return;}
+const {data,error}=await sb.from("products").select("*").in("shop_id",shops.map(s=>s.id)).order("created_at",{ascending:false});
+if(error){area.textContent=error.message;return;}
+if(!data?.length){area.innerHTML='<div class="empty">No products uploaded yet.</div>';return;}
+const seen=new Set(),items=[];
+for(const p of data){const shop=shops.find(s=>String(s.id)===String(p.shop_id));if(shop&&!seen.has(String(shop.id))){items.push({p,shop});seen.add(String(shop.id));}}
+items.forEach(({p,shop})=>area.append(productCard(p,shop)));
+}
+
+async function showMarketplace(){show("marketplace");await loadMarketplace();}
+async function openIndividualShop(id){
+const shop=allMarketplaceShops.find(s=>String(s.id)===String(id));
+if(!shop)return alert("Shop not found.");
+selectedShop=shop;const n=phoneForWhatsApp(shop.public_phone);
+$("individualShopInfo").innerHTML=`<div class="detail">${imageHTML(shop.logo_url)}<h2>${esc(shop.shop_name)}</h2><p>${esc(shop.description||"")}</p><p>Location: ${esc(shop.location||"")}</p><p>Phone: ${esc(shop.public_phone||"")}</p>${n?`<a target="_blank" rel="noopener" href="https://wa.me/${n}"><button class="green">Contact Shop on WhatsApp</button></a>`:""}</div>`;
+show("individualShop");await loadIndividualShopProducts(id);
+}
+async function loadIndividualShopProducts(id){
+const area=$("individualShopProducts");area.innerHTML='<div class="empty">Loading products...</div>';
+const {data,error}=await sb.from("products").select("*").eq("shop_id",id).order("created_at",{ascending:false});
+if(error){area.textContent=error.message;return;}
+area.innerHTML="";
+if(!data?.length){area.innerHTML='<div class="empty">This shop has no products yet.</div>';return;}
+data.forEach(p=>{
+const n=phoneForWhatsApp(selectedShop?.public_phone);
+const text=encodeURIComponent(`Hello ${selectedShop.shop_name}, I am interested in ${productName(p)}. Price: ₦${p.price}`);
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`${imageHTML(p.image_url)}<h3>${esc(productName(p))}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>${esc(p.description||"")}</p>${n?`<a target="_blank" rel="noopener" href="https://wa.me/${n}?text=${text}"><button class="green">Order on WhatsApp</button></a>`:""}`;
+area.append(c);
+});
+}
+function backToShops(){showMarketplace();}
+
+async function openDeliveryDashboard(){
+if(!currentUser)return show("login");if(await isAdmin())return openAdminDashboard();
+if(currentUser.user_metadata?.account_type!=="delivery")return alert("This is not a delivery account.");
+await loadDeliveryDashboard();show("deliveryDashboard");
+}
+async function loadDeliveryDashboard(){
+if(!currentUser)return;
+$("deliveryWelcome").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email);
+const {data,error}=await sb.from("delivery_men").select("*").eq("user_id",currentUser.id).maybeSingle();
+if(error)return msg("deliveryProfileInfo",error.message);
+if(!data)return msg("deliveryProfileInfo","Delivery profile not found. Contact Admin.");
+currentDelivery=data;
+msg("deliveryProfileInfo","Application status: "+data.status+". Availability: "+(data.availability||"unavailable"));
+$("deliveryEditName").value=data.full_name||"";$("deliveryEditPhone").value=data.phone||"";$("deliveryEditWhatsapp").value=data.whatsapp||"";
+$("deliveryEditAddress").value=data.address||"";$("deliveryEditVehicle").value=data.vehicle_type||"Motorcycle / Bike";
+$("deliveryEditPlate").value=data.plate_number||"";$("deliveryEditPicture").value=data.profile_picture||"";
+$("deliveryEditAvailability").value=data.availability||"unavailable";$("deliveryEditAvailability").disabled=data.status!=="approved";
+}
+$("deliveryProfileForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!currentDelivery)return;
+const availability=currentDelivery.status==="approved"?$("deliveryEditAvailability").value:"unavailable";
+const {data,error}=await sb.from("delivery_men").update({
+full_name:$("deliveryEditName").value.trim(),phone:$("deliveryEditPhone").value.trim(),
+whatsapp:$("deliveryEditWhatsapp").value.trim(),address:$("deliveryEditAddress").value.trim(),
+vehicle_type:$("deliveryEditVehicle").value,plate_number:$("deliveryEditPlate").value.trim(),
+profile_picture:$("deliveryEditPicture").value.trim(),availability
+}).eq("user_id",currentUser.id).select().single();
+if(error)return msg("deliverySaveMessage",error.message);
+currentDelivery=data;msg("deliverySaveMessage","Your details have been updated.");await loadDeliveryDashboard();
+});
+async function loadPublicDeliveryMen(){
+const area=$("publicDeliveryMen");area.innerHTML='<div class="empty">Loading available delivery men...</div>';
+const {data,error}=await sb.from("delivery_men").select("id,full_name,phone,whatsapp,address,vehicle_type,profile_picture,availability,status").eq("status","approved").eq("availability","available");
+if(error){area.innerHTML='<div class="empty">Unable to load delivery men. Check public read permissions.</div>';return;}
+area.innerHTML="";
+if(!data?.length){area.innerHTML='<div class="empty">No delivery men are currently available.</div>';return;}
+data.forEach(p=>{
+const n=phoneForWhatsApp(p.whatsapp||p.phone),c=document.createElement("div");c.className="card shopcard";
+c.innerHTML=`${imageHTML(p.profile_picture)}<h3>${esc(p.full_name)}</h3><p>${esc(p.vehicle_type||"")}</p><p>${esc(p.address||"")}</p><span class="status">Available</span>${n?`<a target="_blank" rel="noopener" href="https://wa.me/${n}"><button class="green">Contact</button></a>`:""}`;
+area.append(c);
+});
+}
+
+async function openAdminDashboard(){show("adminDashboard");await loadAdminDashboard();}
+async function loadAdminDashboard(){
+msg("adminMessage","Checking admin access...");$("adminContent").classList.add("hidden");
+if(!currentUser)return msg("adminMessage","Please login first.");
+if(!(await isAdmin()))return msg("adminMessage","Access denied. Admin only.");
+msg("adminMessage","Welcome, Admin.");$("adminContent").classList.remove("hidden");
+await Promise.all([loadAdminShops(),loadAdminProducts(),loadAdminDeliveryMen()]);
+}
+async function loadAdminShops(){
+const area=$("adminShops");area.innerHTML='<div class="empty">Loading shops...</div>';
+const {data,error}=await sb.from("shops").select("*").order("created_at",{ascending:false});
+if(error){area.textContent=error.message;return;}
+adminShopsCache=(data||[]).filter(s=>String(s.status||"").toLowerCase()!=="rejected");
+renderAdminShops();
+}
+function renderAdminShops(){
+const area=$("adminShops"),q=($("adminShopSearch")?.value||"").toLowerCase().trim();
+const shops=adminShopsCache.filter(s=>[s.shop_name,s.description,s.location,s.public_phone,s.status].some(v=>String(v||"").toLowerCase().includes(q)));
+area.innerHTML="";
+if(!shops.length){area.innerHTML='<div class="empty">No matching shops found.</div>';return;}
+shops.forEach((s,index)=>{
+const card=document.createElement("div");card.className="card shopcard";
+const serial=String(index+1).padStart(3,"0");
+card.innerHTML=`<h3>SHOP #${serial}</h3>${imageHTML(s.logo_url)}<h3>${esc(s.shop_name)}</h3><p>${esc(s.description||"")}</p><p>${esc(s.location||"")}</p><p>Status: <b>${esc(s.status)}</b></p><div class="actions"><button class="green approve">Approve</button><button class="orange pending">Pending</button><button class="danger reject">Reject</button></div>`;
+card.querySelector(".approve").onclick=()=>changeShopStatus(s.id,"approved");
+card.querySelector(".pending").onclick=()=>changeShopStatus(s.id,"pending");
+card.querySelector(".reject").onclick=()=>changeShopStatus(s.id,"rejected");
+area.append(card);
+});
+}
+async function changeShopStatus(id,status){
+if(!(await isAdmin()))return alert("Admin only.");
+if(!confirm("Set shop status to "+status+"?"))return;
+const {data,error}=await sb.from("shops").update({status}).eq("id",id).select("id");
+if(error)return alert(error.message);
+if(!data?.length)return alert("No shop updated. Check admin RLS policy.");
+await loadAdminShops();await loadMarketplace();
+}
+async function loadAdminProducts(){
+const area=$("adminProducts");area.innerHTML="Loading...";
+const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+if(error){area.textContent=error.message;return;}
+area.innerHTML="";
+if(!data?.length){area.innerHTML='<div class="empty">No products.</div>';return;}
+data.forEach(p=>{
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`${imageHTML(p.image_url)}<h3>${esc(productName(p))}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><button class="danger">Delete Product</button>`;
+c.querySelector("button").onclick=()=>adminDeleteProduct(p.id);area.append(c);
+});
+}
+async function adminDeleteProduct(id){
+if(!(await isAdmin()))return alert("Admin only.");
+if(!confirm("Delete this product?"))return;
+const {data,error}=await sb.from("products").delete().eq("id",id).select("id");
+if(error)return alert(error.message);if(!data?.length)return alert("Delete blocked by permissions.");
+await loadAdminProducts();await loadMarketplace();
+}
+async function loadAdminDeliveryMen(){
+const area=$("adminDeliveryMen");area.innerHTML="Loading...";
+const {data,error}=await sb.from("delivery_men").select("*").order("created_at",{ascending:false});
+if(error){area.textContent=error.message;return;}
+area.innerHTML="";
+if(!data?.length){area.innerHTML='<div class="empty">No delivery registrations.</div>';return;}
+data.forEach(p=>{
+const c=document.createElement("div");c.className="card";
+c.innerHTML=`${imageHTML(p.profile_picture)}<h3>${esc(p.full_name)}</h3><p>Email: ${esc(p.email||"")}</p><p>Phone: ${esc(p.phone||"")}</p><p>WhatsApp: ${esc(p.whatsapp||"")}</p><p>Address: ${esc(p.address||"")}</p><p>Vehicle: ${esc(p.vehicle_type||"")}</p><p>Status: <b>${esc(p.status)}</b></p><p>Availability: ${esc(p.availability||"unavailable")}</p><div class="actions"><button class="green approve">Approve</button><button class="orange pending">Pending</button><button class="danger reject">Reject</button><button class="danger delete">Delete</button></div>`;
+c.querySelector(".approve").onclick=()=>changeDeliveryStatus(p.id,"approved");
+c.querySelector(".pending").onclick=()=>changeDeliveryStatus(p.id,"pending");
+c.querySelector(".reject").onclick=()=>changeDeliveryStatus(p.id,"rejected");
+c.querySelector(".delete").onclick=()=>deleteDeliveryPerson(p.id);area.append(c);
+});
+}
+async function changeDeliveryStatus(id,status){
+if(!(await isAdmin()))return alert("Admin only.");
+if(!confirm("Set delivery status to "+status+"?"))return;
+const {error}=await sb.from("delivery_men").update({status,availability:status==="approved"?"available":"unavailable"}).eq("id",id);
+if(error)return alert(error.message);await loadAdminDeliveryMen();await loadPublicDeliveryMen();
+}
+async function deleteDeliveryPerson(id){
+if(!(await isAdmin()))return alert("Admin only.");
+if(!confirm("Delete this delivery registration?"))return;
+const {error}=await sb.from("delivery_men").delete().eq("id",id);
+if(error)return alert(error.message);await loadAdminDeliveryMen();await loadPublicDeliveryMen();
+}
+async function logout(){
+await sb.auth.signOut();currentUser=null;currentShop=null;currentDelivery=null;selectedShop=null;
+updateNav();show("home");await loadMarketplace();
+}
+
+show("home");
+loadMarketplace();
+getSession();
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("/Daura-Vendors-Online-Mall/service-worker.js")
+.then(reg=>reg.update()).catch(e=>console.log("Service worker:",e));
+});
+}
+</script>
+</body>
+</html>
