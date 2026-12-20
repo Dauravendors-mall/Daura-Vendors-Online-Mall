@@ -116,8 +116,6 @@ background:white;
 overflow:hidden
 }
 
-/* SHOP CATEGORY DESIGN */
-
 .category-card{
 padding:0;
 overflow:hidden;
@@ -128,9 +126,7 @@ border:1px solid #e5e7eb;
 transition:transform .2s;
 }
 
-.category-card:hover{
-transform:translateY(-4px);
-}
+.category-card:hover{transform:translateY(-4px)}
 
 .category-card img{
 width:100%;
@@ -203,6 +199,7 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 .back-button{background:#475569;margin-bottom:15px}
 .shop-detail-heading{text-align:center}
 .shop-detail-heading .shop-logo{display:block;margin:10px auto}
+
 .empty-state{
 padding:20px;
 text-align:center;
@@ -536,6 +533,7 @@ let selectedShop = null;
 // GENERAL HELPERS
 
 function showSection(id){
+
 document.querySelectorAll(".container section").forEach(section=>{
 section.classList.add("hidden");
 });
@@ -547,14 +545,19 @@ target.classList.remove("hidden");
 }
 
 window.scrollTo({top:0,behavior:"smooth"});
+
 }
 
 function message(id,text){
+
 const el=document.getElementById(id);
+
 if(el)el.textContent=text;
+
 }
 
 function escapeHTML(value){
+
 return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
@@ -562,17 +565,25 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 '"':"&quot;",
 "'":"&#039;"
 }[c]));
+
 }
 
 function safeURL(value){
+
 try{
+
 const url=new URL(value);
+
 if(url.protocol==="https:")return url.href;
+
 }catch(e){}
+
 return "";
+
 }
 
 function validateImage(file){
+
 if(!file)return "Please select an image.";
 
 if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
@@ -584,13 +595,17 @@ return "Image must be 5MB or smaller.";
 }
 
 return "";
+
 }
 
 async function uploadShopLogo(file){
+
 const validation=validateImage(file);
+
 if(validation)throw new Error(validation);
 
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
 const filePath=currentUser.id+"/"+Date.now()+"_"+safeName;
 
 const {error}=await supabaseClient.storage
@@ -607,9 +622,11 @@ const {data}=supabaseClient.storage
 .getPublicUrl(filePath);
 
 return data.publicUrl;
+
 }
 
 function whatsappNumber(phone){
+
 let number=String(phone||"").replace(/\D/g,"");
 
 if(number.startsWith("0")){
@@ -617,9 +634,11 @@ number="234"+number.substring(1);
 }
 
 return number;
+
 }
 
 function shopLogoHTML(url){
+
 const image=safeURL(url);
 
 if(!image){
@@ -627,15 +646,21 @@ return '<div class="logo-placeholder">No Logo</div>';
 }
 
 return '<img class="shop-logo" src="'+escapeHTML(image)+'" alt="Shop Logo">';
+
 }
 
 function getProductName(product){
+
 return product.product_name||product.name||"Unnamed Product";
+
 }
 
 function showMarketplace(){
+
 showSection("marketplace");
+
 loadMarketplace();
+
 }
 
 
@@ -646,13 +671,17 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 currentUser=session?.user||null;
 
 if(event==="PASSWORD_RECOVERY"){
+
 showSection("resetPassword");
+
 message("resetMessage","Enter your new password.");
+
 }
 
 });
 
 async function getSession(){
+
 const {data,error}=await supabaseClient.auth.getSession();
 
 if(error){
@@ -661,6 +690,7 @@ return;
 }
 
 currentUser=data.session?.user||null;
+
 }
 
 getSession();
@@ -749,6 +779,7 @@ message("registerMessage","Email verified successfully!");
 if(registrationRole==="customer"){
 
 await loadCustomerDashboard();
+
 showSection("customerDashboard");
 
 }else if(registrationRole==="vendor"){
@@ -824,38 +855,55 @@ const {data:admin}=await supabaseClient
 .maybeSingle();
 
 if(admin){
+
 showSection("adminDashboard");
+
 await loadAdminDashboard();
+
 return;
+
 }
 
 const accountType=currentUser.user_metadata?.account_type;
 
 if(accountType==="customer"){
+
 await loadCustomerDashboard();
+
 showSection("customerDashboard");
+
 return;
+
 }
 
 if(accountType==="vendor"){
+
 await loadVendorDashboard();
+
 showSection("vendorDashboard");
+
 return;
+
 }
 
-const {data:shop}=await supabaseClient
+const {data:shops}=await supabaseClient
 .from("shops")
 .select("id")
 .eq("owner_id",currentUser.id)
-.maybeSingle();
+.limit(1);
 
-if(shop){
+if(shops&&shops.length>0){
+
 await loadVendorDashboard();
+
 showSection("vendorDashboard");
+
 return;
+
 }
 
 await loadCustomerDashboard();
+
 showSection("customerDashboard");
 
 }
@@ -866,17 +914,25 @@ showSection("customerDashboard");
 async function openCustomerDashboard(){
 
 if(!currentUser){
+
 showSection("login");
+
 message("loginMessage","Please login to access your customer account.");
+
 return;
+
 }
 
 if(currentUser.user_metadata?.account_type!=="customer"){
+
 alert("This account is not a customer account.");
+
 return;
+
 }
 
 await loadCustomerDashboard();
+
 showSection("customerDashboard");
 
 }
@@ -915,8 +971,11 @@ email,
 );
 
 if(error){
+
 message("forgotMessage",error.message);
+
 return;
+
 }
 
 message("forgotMessage","Password recovery link sent. Check your email inbox and spam folder.");
@@ -931,15 +990,21 @@ const password=document.getElementById("newPassword").value;
 const confirm=document.getElementById("confirmPassword").value;
 
 if(password!==confirm){
+
 message("resetMessage","Passwords do not match.");
+
 return;
+
 }
 
 const {error}=await supabaseClient.auth.updateUser({password});
 
 if(error){
+
 message("resetMessage",error.message);
+
 return;
+
 }
 
 message("resetMessage","Password updated successfully!");
@@ -958,26 +1023,37 @@ document.getElementById("shopForm").addEventListener("submit",async function(e){
 e.preventDefault();
 
 if(!currentUser){
+
 alert("Please login first.");
+
 return;
+
 }
 
 const {data:existing,error:checkError}=await supabaseClient
 .from("shops")
 .select("id")
 .eq("owner_id",currentUser.id)
-.maybeSingle();
+.limit(1);
 
 if(checkError){
+
 message("shopMessage",checkError.message);
+
 return;
+
 }
 
-if(existing){
+if(existing&&existing.length>0){
+
 message("shopMessage","You already have a registered shop.");
+
 await loadVendorDashboard();
+
 showSection("vendorDashboard");
+
 return;
+
 }
 
 const logoFile=document.getElementById("shopLogoFile").files[0];
@@ -985,12 +1061,19 @@ const logoFile=document.getElementById("shopLogoFile").files[0];
 let logoURL="";
 
 if(logoFile){
+
 try{
+
 logoURL=await uploadShopLogo(logoFile);
+
 }catch(error){
+
 message("shopMessage",error.message);
+
 return;
+
 }
+
 }
 
 const {error}=await supabaseClient.from("shops").insert({
@@ -1012,8 +1095,11 @@ status:"pending"
 });
 
 if(error){
+
 message("shopMessage",error.message);
+
 return;
+
 }
 
 message("shopMessage","Shop application submitted successfully. Waiting for admin approval.");
@@ -1032,14 +1118,21 @@ showSection("vendorDashboard");
 async function openVendorDashboard(){
 
 if(!currentUser){
+
 showSection("login");
+
 message("loginMessage","Please login first.");
+
 return;
+
 }
 
 if(currentUser.user_metadata?.account_type!=="vendor"){
+
 alert("This account is not a vendor account.");
+
 return;
+
 }
 
 await loadVendorDashboard();
@@ -1063,15 +1156,19 @@ shopInfo.innerHTML="Loading your shop information...";
 profileArea.classList.add("hidden");
 productArea.classList.add("hidden");
 
-const {data:shop,error}=await supabaseClient
+const {data:shops,error}=await supabaseClient
 .from("shops")
 .select("*")
 .eq("owner_id",currentUser.id)
-.maybeSingle();
+.order("created_at",{ascending:false})
+.limit(1);
 
 if(error){
+
 shopInfo.textContent=error.message;
+
 return;
+
 }
 
 document.getElementById("vendorWelcome").textContent=
@@ -1081,7 +1178,7 @@ document.getElementById("vendorWelcome").textContent=
 
 // VENDOR HAS NO SHOP
 
-if(!shop){
+if(!shops||shops.length===0){
 
 currentShop=null;
 
@@ -1098,6 +1195,8 @@ return;
 
 // VENDOR HAS A SHOP
 
+const shop=shops[0];
+
 currentShop=shop;
 
 shopInfo.innerHTML=
@@ -1113,6 +1212,20 @@ shopLogoHTML(shop.logo_url)+
 '<p>Phone: '+escapeHTML(shop.public_phone||"")+'</p>'+
 
 '<p>Status: <b>'+escapeHTML(shop.status)+'</b></p>';
+
+
+// REJECTED VENDOR
+
+if(shop.status==="rejected"){
+
+shopInfo.innerHTML+=
+'<div class="notice">Your shop application has been rejected. Please contact the administrator for assistance.</div>';
+
+productsArea.innerHTML="";
+
+return;
+
+}
 
 
 // SHOW PROFILE AND PRODUCT SECTIONS
@@ -1153,8 +1266,11 @@ document.getElementById("shopProfileForm").addEventListener("submit",async funct
 e.preventDefault();
 
 if(!currentShop||!currentUser){
+
 message("profileMessage","Shop not found.");
+
 return;
+
 }
 
 message("profileMessage","Updating shop profile...");
@@ -1166,10 +1282,15 @@ let logoURL=currentShop.logo_url||"";
 if(logoFile){
 
 try{
+
 logoURL=await uploadShopLogo(logoFile);
+
 }catch(error){
+
 message("profileMessage",error.message);
+
 return;
+
 }
 
 }
@@ -1192,8 +1313,11 @@ const {error}=await supabaseClient
 .eq("id",currentShop.id);
 
 if(error){
+
 message("profileMessage",error.message);
+
 return;
+
 }
 
 message("profileMessage","Shop profile updated successfully.");
@@ -1214,8 +1338,19 @@ document.getElementById("productForm").addEventListener("submit",async function(
 e.preventDefault();
 
 if(!currentShop||!currentUser){
+
 message("productMessage","Please register your shop first.");
+
 return;
+
+}
+
+if(currentShop.status!=="approved"){
+
+message("productMessage","Your shop must be approved before uploading products.");
+
+return;
+
 }
 
 const file=document.getElementById("productImage").files[0];
@@ -1223,8 +1358,11 @@ const file=document.getElementById("productImage").files[0];
 const validation=validateImage(file);
 
 if(validation){
+
 message("productMessage",validation);
+
 return;
+
 }
 
 const name=document.getElementById("productName").value.trim();
@@ -1234,8 +1372,11 @@ const price=Number(document.getElementById("productPrice").value);
 const description=document.getElementById("productDescription").value.trim();
 
 if(!name||!Number.isFinite(price)||price<0){
+
 message("productMessage","Enter a valid product name and price.");
+
 return;
+
 }
 
 message("productMessage","Uploading product...");
@@ -1252,8 +1393,11 @@ upsert:false
 });
 
 if(uploadError){
+
 message("productMessage",uploadError.message);
+
 return;
+
 }
 
 const {data:publicData}=await supabaseClient.storage
@@ -1277,8 +1421,11 @@ image_url:publicData.publicUrl
 });
 
 if(error){
+
 message("productMessage",error.message);
+
 return;
+
 }
 
 message("productMessage","Product uploaded successfully.");
@@ -1307,8 +1454,11 @@ const {data:products,error}=await supabaseClient
 .order("created_at",{ascending:false});
 
 if(error){
+
 area.textContent=error.message;
+
 return;
+
 }
 
 area.innerHTML="";
@@ -1374,8 +1524,11 @@ const {data:product,error}=await supabaseClient
 .single();
 
 if(error){
+
 alert(error.message);
+
 return;
+
 }
 
 const name=prompt("Product name:",getProductName(product));
@@ -1391,8 +1544,11 @@ const description=prompt("Description:",product.description||"");
 if(description===null)return;
 
 if(!name.trim()||isNaN(Number(price))||Number(price)<0){
+
 alert("Please enter valid details.");
+
 return;
+
 }
 
 const {data,error:updateError}=await supabaseClient
@@ -1407,18 +1563,25 @@ description:description.trim()
 .select("id");
 
 if(updateError){
+
 alert(updateError.message);
+
 return;
+
 }
 
 if(!data||data.length===0){
+
 alert("Product was not updated. Check permissions.");
+
 return;
+
 }
 
 alert("Product updated successfully.");
 
 await loadMyProducts();
+
 await loadMarketplace();
 
 }
@@ -1437,18 +1600,25 @@ const {data,error}=await supabaseClient
 .select("id");
 
 if(error){
+
 alert(error.message);
+
 return;
+
 }
 
 if(!data||data.length===0){
+
 alert("Product was not deleted. Check permissions.");
+
 return;
+
 }
 
 alert("Product deleted successfully.");
 
 await loadMyProducts();
+
 await loadMarketplace();
 
 }
@@ -1469,8 +1639,11 @@ const {data:shops,error}=await supabaseClient
 .order("created_at",{ascending:false});
 
 if(error){
+
 area.textContent=error.message;
+
 return;
+
 }
 
 allMarketplaceShops=shops||[];
@@ -1540,8 +1713,11 @@ s=>String(s.id)===String(shopId)
 );
 
 if(!shop){
+
 alert("Shop not found. Please refresh the Marketplace.");
+
 return;
+
 }
 
 selectedShop=shop;
@@ -1600,8 +1776,11 @@ const {data:products,error}=await supabaseClient
 .order("created_at",{ascending:false});
 
 if(error){
+
 area.textContent=error.message;
+
 return;
+
 }
 
 area.innerHTML="";
@@ -1747,6 +1926,7 @@ await loadAdminProducts();
 
 
 // ADMIN SHOPS
+// REJECTED SHOPS ARE HIDDEN FROM THIS LIST
 
 async function loadAdminShops(){
 
@@ -1757,16 +1937,28 @@ area.innerHTML="Loading shops...";
 const {data,error}=await supabaseClient
 .from("shops")
 .select("*")
+.neq("status","rejected")
 .order("created_at",{ascending:false});
 
 if(error){
+
 area.textContent=error.message;
+
 return;
+
 }
 
 area.innerHTML="";
 
-(data||[]).forEach(shop=>{
+if(!data||data.length===0){
+
+area.innerHTML='<div class="empty-state">No shops available.</div>';
+
+return;
+
+}
+
+data.forEach(shop=>{
 
 const card=document.createElement("div");
 
@@ -1816,20 +2008,92 @@ area.appendChild(card);
 
 
 // CHANGE SHOP STATUS
+// REJECT ALL SHOPS BELONGING TO THE SAME VENDOR
+// NEVER DELETE THE AUTH USER ACCOUNT
 
 async function changeShopStatus(id,status){
 
-const {error}=await supabaseClient
+if(status==="rejected"){
+
+const confirmed=confirm(
+"Are you sure you want to reject this vendor? All shops belonging to this vendor will be rejected and hidden from the mall. The vendor login account will NOT be deleted."
+);
+
+if(!confirmed)return;
+
+}else{
+
+const confirmed=confirm(
+"Are you sure you want to change this shop status to "+status+"?"
+);
+
+if(!confirmed)return;
+
+}
+
+const {data:shop,error:findError}=await supabaseClient
+.from("shops")
+.select("owner_id")
+.eq("id",id)
+.single();
+
+if(findError){
+
+alert("Could not find shop: "+findError.message);
+
+return;
+
+}
+
+if(!shop||!shop.owner_id){
+
+alert("Shop owner could not be found.");
+
+return;
+
+}
+
+let updateQuery=supabaseClient
 .from("shops")
 .update({status})
 .eq("id",id);
 
-if(error){
-alert(error.message);
-return;
+if(status==="rejected"){
+
+updateQuery=supabaseClient
+.from("shops")
+.update({status:"rejected"})
+.eq("owner_id",shop.owner_id);
+
 }
 
-alert("Shop status updated.");
+const {data,error}=await updateQuery.select("id");
+
+if(error){
+
+alert("Status update failed: "+error.message);
+
+return;
+
+}
+
+if(!data||data.length===0){
+
+alert("No shop was updated. Please check Supabase permissions.");
+
+return;
+
+}
+
+if(status==="rejected"){
+
+alert("Vendor rejected successfully. All shops belonging to this vendor have been hidden. The vendor account remains active.");
+
+}else{
+
+alert("Shop status updated successfully.");
+
+}
 
 await loadAdminShops();
 
@@ -1852,8 +2116,11 @@ const {data,error}=await supabaseClient
 .order("created_at",{ascending:false});
 
 if(error){
+
 area.textContent=error.message;
+
 return;
+
 }
 
 area.innerHTML="";
@@ -1900,13 +2167,19 @@ const {data,error}=await supabaseClient
 .select("id");
 
 if(error){
+
 alert(error.message);
+
 return;
+
 }
 
 if(!data||data.length===0){
+
 alert("Product was not deleted. Check permissions.");
+
 return;
+
 }
 
 alert("Product deleted successfully.");
