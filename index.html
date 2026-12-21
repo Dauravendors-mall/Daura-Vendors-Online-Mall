@@ -2546,6 +2546,19 @@ sb.auth.onAuthStateChange((event,session)=>{
 initialize();
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register(
+        "/Daura-Vendors-Online-Mall/service-worker.js"
+      );
+      console.log("DV Mall PWA installed successfully.");
+    } catch (error) {
+      console.error("DV Mall PWA error:", error);
+    }
+  });
+}
+</script>
 </body>
 </html>
