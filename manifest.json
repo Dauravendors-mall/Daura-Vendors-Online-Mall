@@ -1,23 +1,24 @@
 {
-“name”: “Daura Vendors Online Mall”,
-“short_name”: “DVM Mall”,
-“description”: “Discover, shop and support trusted vendors in Daura.”,
-“start_url”: “/Daura-Vendors-Online-Mall/”,
-“scope”: “/Daura-Vendors-Online-Mall/”,
-“display”: “standalone”,
-“background_color”: “#ffffff”,
-“theme_color”: “#172554”,
-“orientation”: “portrait”,
-“icons”: [
-{
-“src”: “https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png”,
-“sizes”: “192x192”,
-“type”: “image/png”
-},
-{
-“src”: “https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png”,
-“sizes”: “512x512”,
-“type”: “image/png”
-}
-]
+  "id": "/Daura-Vendors-Online-Mall/",
+  "name": "Daura Vendors Online Mall",
+  "short_name": "DV Mall",
+  "description": "Discover, shop and support trusted vendors in Daura.",
+  "start_url": "/Daura-Vendors-Online-Mall/",
+  "scope": "/Daura-Vendors-Online-Mall/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d71920",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "CC43F2B0-833C-4E19-9E1F-F53523E50319.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "CC43F2B0-833C-4E19-9E1F-F53523E50319.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
