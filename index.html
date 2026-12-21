@@ -1358,7 +1358,13 @@ async function addProduct(){
 
  const {error}=await sb.from("products").insert({
 
-  owner_id:currentUser.id,
+shop_id:myShop.id,
+product_name:name,
+description:description,
+price:price,
+stock:stock,
+image_url:image_url,
+status:"active"
   shop_id:myShop.id,
   product_name:name,
   description:description,
