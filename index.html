@@ -1356,15 +1356,7 @@ async function addProduct(){
 
  }
 
- const {error}=await sb.from("products").insert({
-
-shop_id:myShop.id,
-product_name:name,
-description:description,
-price:price,
-stock:stock,
-image_url:image_url,
-status:"active"
+const {error}=await sb.from("products").insert({
   shop_id:myShop.id,
   product_name:name,
   description:description,
@@ -1372,8 +1364,7 @@ status:"active"
   stock:stock,
   image_url:image_url,
   status:"active"
-
- });
+});
 
  if(error)return toast("Product upload error: "+error.message);
 
