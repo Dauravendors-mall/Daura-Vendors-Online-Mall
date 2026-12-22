@@ -23,9 +23,7 @@
  --border:#e5e5e5;
 }
 
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 html{
  width:100%;
@@ -267,8 +265,6 @@ label{
  background:#eee;
 }
 
-/* SHOP GRID */
-
 #homeShops,#shopsList{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
@@ -407,8 +403,6 @@ footer{
  overflow-wrap:anywhere;
 }
 
-/* SEARCH RESULTS */
-
 #globalSearchResults{
  display:none;
  position:fixed;
@@ -453,8 +447,6 @@ footer{
  color:var(--red);
  font-weight:bold;
 }
-
-/* FEATURED PRODUCTS */
 
 .featured-intro{
  color:#777;
@@ -548,11 +540,7 @@ footer{
  font-weight:bold;
 }
 
-/* MOBILE BOTTOM NAVIGATION */
-
-.bottom-nav{
- display:none;
-}
+.bottom-nav{display:none}
 
 @media(max-width:600px){
 
@@ -562,13 +550,10 @@ footer{
  }
 
  .header-top{min-height:35px}
-
  .brand{font-size:14px}
  .brand img{width:34px;height:34px}
 
- nav{
-  gap:5px;
- }
+ nav{gap:5px}
 
  nav button{
   font-size:11px;
@@ -950,7 +935,18 @@ footer{
  <div id="adminContent" class="hidden">
 
   <hr>
-  <h3>Vendor Applications</h3>
+  <h3>Manage Shops & Vendor Applications</h3>
+
+  <div class="notice">
+   You can search, approve, reject and permanently delete shops from this section.
+  </div>
+
+  <input
+   id="adminShopSearch"
+   placeholder="Search shop by name, location or phone..."
+   oninput="renderAdminShops()"
+  >
+
   <div id="adminShops"></div>
 
   <hr>
@@ -1017,6 +1013,7 @@ let myShop=null;
 let myProfile=null;
 let homeProducts=[];
 let approvedShops=[];
+let adminShopsCache=[];
 
 
 /* GENERAL */
@@ -1156,7 +1153,7 @@ function runGlobalSearch(){
 
   const shop=shopForProduct(p);
 
-  return (p.product_name||p.name||"").toLowerCase().includes(term)||
+  return (p.product_name||"").toLowerCase().includes(term)||
    (p.description||"").toLowerCase().includes(term)||
    (shop.shop_name||"").toLowerCase().includes(term);
 
@@ -1197,7 +1194,7 @@ function runGlobalSearch(){
     <img src="${esc(imageFallback(p.image_url))}" alt="Product">
 
     <div>
-     <h4>${esc(p.product_name||p.name||"Product")}</h4>
+     <h4>${esc(p.product_name||"Product")}</h4>
      <p>${naira(p.price)}</p>
      <small>${esc(shopForProduct(p).shop_name||"")}</small>
     </div>
@@ -1234,7 +1231,7 @@ function orderWhatsApp(productId){
 
  const message=`Hello ${shop.shop_name||"Vendor"}, I want to order this product from Daura Vendors Online Mall:
 
-Product: ${p.product_name||p.name}
+Product: ${p.product_name}
 Price: ${naira(p.price)}
 Available stock: ${available(p)}
 Shop: ${shop.shop_name||""}
@@ -1733,7 +1730,6 @@ async function addProduct(){
  const {error}=await sb.from("products").insert({
   owner_id:currentUser.id,
   shop_id:myShop.id,
-  name:name,
   product_name:name,
   description:description,
   price:price,
@@ -1742,7 +1738,17 @@ async function addProduct(){
   status:"active"
  });
 
- if(error)return toast("Product upload error: "+error.message);
+ if(error){
+
+  console.error("Product upload:",error);
+
+  if(error.message?.toLowerCase().includes("schema cache")){
+   return toast("Product database schema needs refreshing. Please contact administrator.");
+  }
+
+  return toast("Product upload error: "+error.message);
+
+ }
 
  toast("Product added successfully.");
 
@@ -1781,7 +1787,7 @@ async function loadMyProducts(){
 
   <div class="order-box">
 
-   <b>${esc(p.product_name||p.name||"Product")}</b>
+   <b>${esc(p.product_name||"Product")}</b>
    <p>${esc(p.description||"")}</p>
    <p>${naira(p.price)} | Stock: ${Number(p.stock||0)}</p>
 
@@ -1917,14 +1923,14 @@ function featuredProductCard(p){
 
    <img class="featured-image"
     src="${esc(imageFallback(p.image_url))}"
-    alt="${esc(p.product_name||p.name||"Product")}"
+    alt="${esc(p.product_name||"Product")}"
     onerror="this.src='https://placehold.co/400x300?text=Product'">
 
    <div class="featured-content">
 
     <span class="featured-label">DAURA VENDORS</span>
 
-    <h3 class="featured-name">${esc(p.product_name||p.name||"Product")}</h3>
+    <h3 class="featured-name">${esc(p.product_name||"Product")}</h3>
 
     <div class="featured-price">${naira(p.price)}</div>
 
@@ -2043,7 +2049,7 @@ function searchHomeProducts(){
 
   const shop=shopForProduct(p);
 
-  return (p.product_name||p.name||"").toLowerCase().includes(term)||
+  return (p.product_name||"").toLowerCase().includes(term)||
    (p.description||"").toLowerCase().includes(term)||
    (shop.shop_name||"").toLowerCase().includes(term);
 
@@ -2397,23 +2403,27 @@ async function loadAdmin(){
 }
 
 
-/* ADMIN SHOPS */
+/* ADMIN SHOPS: SEARCH, APPROVE, REJECT AND DELETE */
 
 async function loadAdminShops(){
 
  const box=document.getElementById("adminShops");
 
+ box.innerHTML='<p class="empty">Loading shops...</p>';
+
  const {data,error}=await sb.from("shops")
   .select("*")
-  .in("status",["pending","approved"])
+  .in("status",["pending","approved","rejected"])
   .order("created_at",{ascending:false});
 
  if(error){
 
+  adminShopsCache=[];
+
   box.innerHTML=`
 
    <div class="notice">
-    Unable to load vendor applications: ${esc(error.message)}
+    Unable to load shops: ${esc(error.message)}
     <p>Check shops SELECT permission in Supabase.</p>
    </div>
 
@@ -2423,19 +2433,48 @@ async function loadAdminShops(){
 
  }
 
- const shops=data||[];
+ adminShopsCache=data||[];
 
- const pending=shops.filter(s=>s.status==="pending");
- const approved=shops.filter(s=>s.status==="approved");
+ renderAdminShops();
+
+}
+
+
+function renderAdminShops(){
+
+ const box=document.getElementById("adminShops");
+
+ if(!box)return;
+
+ const term=(document.getElementById("adminShopSearch")?.value||"")
+  .trim()
+  .toLowerCase();
+
+ const filtered=adminShopsCache.filter(s=>{
+
+  return !term||
+   (s.shop_name||"").toLowerCase().includes(term)||
+   (s.location||"").toLowerCase().includes(term)||
+   (s.public_phone||"").toLowerCase().includes(term)||
+   (s.status||"").toLowerCase().includes(term);
+
+ });
+
+ const pending=adminShopsCache.filter(s=>s.status==="pending");
+ const approved=adminShopsCache.filter(s=>s.status==="approved");
+ const rejected=adminShopsCache.filter(s=>s.status==="rejected");
 
  box.innerHTML=`
 
   <div class="notice">
+   Total shops: <b>${adminShopsCache.length}</b><br>
    Pending applications: <b>${pending.length}</b><br>
-   Approved shops: <b>${approved.length}</b>
+   Approved shops: <b>${approved.length}</b><br>
+   Rejected shops: <b>${rejected.length}</b><br>
+   Search results: <b>${filtered.length}</b>
   </div>
 
-  ${shops.length?shops.map(s=>`
+  ${filtered.length?filtered.map(s=>`
 
    <div class="order-box">
 
@@ -2449,7 +2488,10 @@ async function loadAdminShops(){
      <p>${esc(s.location||"")}</p>
      <p>${esc(s.public_phone||"")}</p>
 
-     <span class="badge ${s.status==="approved"?"green":"yellow"}">${esc(s.status)}</span>
+     <span class="badge ${
+      s.status==="approved"?"green":
+      s.status==="rejected"?"red":"yellow"
+     }">${esc(s.status)}</span>
 
     </div>
 
@@ -2457,26 +2499,86 @@ async function loadAdminShops(){
 
     <div class="actions">
 
-     ${s.status==="pending"
-      ?`
-       <button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>
-       <button class="danger" onclick="reviewShop('${s.id}','rejected')">Reject</button>
-      `
-      :"<span class='badge green'>Already approved</span>"
+     ${s.status!=="approved"
+      ?`<button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>`
+      :""
      }
+
+     ${s.status!=="rejected"
+      ?`<button class="gray" onclick="reviewShop('${s.id}','rejected')">Reject</button>`
+      :""
+     }
+
+    </div>
+
+    <div class="actions">
+
+     <button class="danger" onclick="deleteShop('${s.id}','${esc(s.shop_name)}')">
+      Delete Shop
+     </button>
 
     </div>
 
    </div>
 
-  `).join(""):'<p class="empty">No vendor applications found.</p>'}
+  `).join(""):'<p class="empty">No matching shops found.</p>'}
 
  `;
 
 }
 
 
+/* PERMANENT SHOP DELETION */
+
+async function deleteShop(id,name){
+
+ if(!currentUser)return toast("Please login first.");
+
+ if(!await isAdmin())return toast("Access denied. Administrator only.");
+
+ const confirmed=confirm(
+  "PERMANENTLY DELETE THIS SHOP?\n\n"+
+  "Shop: "+name+"\n\n"+
+  "This will delete the shop and its products from the database.\n"+
+  "The vendor's login account will NOT be deleted.\n\n"+
+  "This action cannot be undone."
+ );
+
+ if(!confirmed)return;
+
+ const {error}=await sb.rpc("admin_delete_shop",{
+  p_shop_id:id
+ });
+
+ if(error){
+
+  console.error("Delete shop error:",error);
+
+  return toast("Unable to delete shop: "+error.message);
+
+ }
+
+ adminShopsCache=adminShopsCache.filter(s=>String(s.id)!==String(id));
+
+ toast("Shop and its products deleted successfully.");
+
+ renderAdminShops();
+
+ await loadAdminProducts();
+ await loadPublicData();
+
+ if(myShop&&String(myShop.id)===String(id)){
+  myShop=null;
+ }
+
+}
+
+
+/* REVIEW SHOP */
+
 async function reviewShop(id,status){
+
+ if(!await isAdmin())return toast("Access denied.");
 
  if(!confirm(status==="rejected"
   ?"Reject this vendor? Their products will be hidden from the shops list."
@@ -2618,7 +2720,7 @@ async function loadAdminProducts(){
 
    <div class="order-box">
 
-    <b>${esc(p.product_name||p.name||"Product")}</b>
+    <b>${esc(p.product_name||"Product")}</b>
     <p>Shop: ${esc(shopMap[p.shop_id]||"")}</p>
     <p>Price: ${naira(p.price)}</p>
     <p>Stock: ${Number(p.stock||0)}</p>
@@ -2727,7 +2829,8 @@ async function reviewCommission(id,status){
   "updateShop","updateStock","deleteProduct","loadVendor",
   "loadDelivery","saveDelivery","loadAdmin","loadShops",
   "openShop","submitCommission","reviewShop","reviewDelivery",
-  "adminDeleteProduct","reviewCommission","loadAccount"
+  "adminDeleteProduct","reviewCommission","loadAccount",
+  "deleteShop"
  ];
 
  let clickedButton=null;
