@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#d71920">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Daura Vendors Online Mall</title>
 
 <link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
@@ -21,10 +23,23 @@
  --border:#e5e5e5;
 }
 
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
+
+html{
+ width:100%;
+ max-width:100%;
+ overflow-x:hidden;
+ overscroll-behavior-x:none;
+}
 
 body{
  margin:0;
+ width:100%;
+ max-width:100%;
+ overflow-x:hidden;
+ overscroll-behavior-x:none;
  font-family:Arial,sans-serif;
  background:var(--light);
  color:var(--dark);
@@ -74,16 +89,50 @@ button,.btn{
  color:#fff;
  font-weight:bold;
  font-size:13px;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ transition:transform .12s ease,background-color .12s ease,opacity .12s ease;
 }
 
-button:hover,.btn:hover{opacity:.85}
+button:hover,.btn:hover{
+ opacity:.85;
+}
+
+button:active,.btn:active{
+ transform:scale(.96);
+ background:#fff;
+ color:var(--red);
+}
+
 button.secondary{background:#333}
 button.green{background:var(--green)}
 button.gray{background:#777}
 button.danger{background:#b00020}
-button:disabled{opacity:.5;cursor:not-allowed}
+
+button:disabled{
+ opacity:.65;
+ cursor:wait;
+ transform:none;
+}
+
+.button-spinner{
+ display:inline-block;
+ width:13px;
+ height:13px;
+ border:2px solid currentColor;
+ border-right-color:transparent;
+ border-radius:50%;
+ vertical-align:middle;
+ margin-right:6px;
+ animation:dvSpin .7s linear infinite;
+}
+
+@keyframes dvSpin{
+ to{transform:rotate(360deg)}
+}
 
 main{
+ width:100%;
  max-width:1150px;
  margin:auto;
  padding:18px;
@@ -96,6 +145,7 @@ main{
  border-radius:12px;
  margin-bottom:20px;
  box-shadow:0 2px 10px #0000000a;
+ min-width:0;
 }
 
 .panel.active{display:block}
@@ -109,8 +159,9 @@ input,textarea,select{
  border:1px solid var(--border);
  border-radius:7px;
  margin:6px 0 13px;
- font-size:14px;
+ font-size:16px;
  background:#fff;
+ max-width:100%;
 }
 
 textarea{
@@ -143,6 +194,7 @@ label{
  border-radius:10px;
  overflow:hidden;
  padding:12px;
+ min-width:0;
 }
 
 .card img.product-image{
@@ -179,6 +231,7 @@ label{
  border-radius:12px;
  background:#fff;
  min-width:0;
+ overflow-wrap:anywhere;
 }
 
 .shop-card h3{margin:0}
@@ -268,9 +321,10 @@ footer{
  border-radius:9px;
  padding:13px;
  margin:12px 0;
+ overflow-wrap:anywhere;
 }
 
-/* HOME FEATURED PRODUCTS DESIGN */
+/* FEATURED PRODUCTS */
 
 .featured-intro{
  color:#777;
@@ -308,6 +362,7 @@ footer{
  display:flex;
  flex-direction:column;
  flex:1;
+ min-width:0;
 }
 
 .featured-label{
@@ -327,6 +382,7 @@ footer{
  font-weight:bold;
  margin:0 0 9px;
  line-height:1.25;
+ overflow-wrap:anywhere;
 }
 
 .featured-price{
@@ -365,20 +421,74 @@ footer{
 }
 
 @media(max-width:600px){
- header{position:relative}
- nav button{font-size:11px;padding:8px}
+
+ header{
+  position:relative;
+  padding:10px;
+ }
+
+ .brand{
+  font-size:16px;
+ }
+
+ .brand img{
+  width:40px;
+  height:40px;
+ }
+
+ nav{
+  width:100%;
+  justify-content:center;
+ }
+
+ nav button{
+  font-size:11px;
+  padding:8px;
+ }
+
  main{padding:10px}
+
  .panel{padding:14px}
+
  .search-box{flex-direction:column}
- .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+ .featured-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+
  .featured-image{height:145px}
+
  .featured-content{padding:10px}
+
  .featured-name{font-size:16px}
+
  .featured-price{font-size:19px}
+
  .featured-description{font-size:13px}
+
  .featured-seller{font-size:12px}
- .featured-label{font-size:10px;padding:7px 9px}
- .featured-order{font-size:13px;padding:12px 5px}
+
+ .featured-label{
+  font-size:10px;
+  padding:7px 9px;
+ }
+
+ .featured-order{
+  font-size:13px;
+  padding:12px 5px;
+ }
+
+ #homeShops,#shopsList{
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+ button,.btn{
+  transition:none;
+ }
 }
 </style>
 </head>
@@ -405,8 +515,6 @@ footer{
 </header>
 
 <main>
-
-<!-- HOME -->
 
 <section id="home" class="panel active">
 
@@ -443,8 +551,6 @@ footer{
 
 </section>
 
-
-<!-- REGISTRATION -->
 
 <section id="register" class="panel">
 
@@ -483,8 +589,6 @@ footer{
 </section>
 
 
-<!-- LOGIN -->
-
 <section id="login" class="panel">
 
  <h2>Login</h2>
@@ -500,8 +604,6 @@ footer{
 
 </section>
 
-
-<!-- PASSWORD RESET -->
 
 <section id="reset" class="panel">
 
@@ -522,8 +624,6 @@ footer{
 </section>
 
 
-<!-- CUSTOMER ACCOUNT -->
-
 <section id="account" class="panel">
 
  <h2>My Account</h2>
@@ -538,8 +638,6 @@ footer{
 
 </section>
 
-
-<!-- SHOP REGISTRATION -->
 
 <section id="shopRegister" class="panel">
 
@@ -576,8 +674,6 @@ footer{
 </section>
 
 
-<!-- SHOPS LIST -->
-
 <section id="shops" class="panel">
 
  <h2>Our Shops</h2>
@@ -596,8 +692,6 @@ footer{
 </section>
 
 
-<!-- VISIT SHOP -->
-
 <section id="shopView" class="panel">
 
  <button class="secondary" onclick="show('shops');loadShops()">← Back to Shops</button>
@@ -612,8 +706,6 @@ footer{
 
 </section>
 
-
-<!-- VENDOR DASHBOARD -->
 
 <section id="vendor" class="panel">
 
@@ -675,8 +767,6 @@ footer{
 </section>
 
 
-<!-- DELIVERY DASHBOARD -->
-
 <section id="delivery" class="panel">
 
  <h2>Delivery Dashboard</h2>
@@ -700,8 +790,6 @@ footer{
 
 </section>
 
-
-<!-- ADMIN DASHBOARD -->
 
 <section id="admin" class="panel">
 
@@ -764,20 +852,36 @@ let approvedShops=[];
 /* GENERAL FUNCTIONS */
 
 function show(id){
- document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".panel").forEach(p=>{
+  p.classList.remove("active");
+ });
+
  document.getElementById(id)?.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+
+ window.scrollTo({top:0,behavior:"auto"});
+
 }
+
 
 function toast(m){
+
  const e=document.getElementById("toast");
+
  e.textContent=m;
  e.style.display="block";
+
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>e.style.display="none",4000);
+
+ window.toastTimer=setTimeout(()=>{
+  e.style.display="none";
+ },4000);
+
 }
 
+
 function esc(v){
+
  return String(v??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
@@ -785,32 +889,62 @@ function esc(v){
   '"':"&quot;",
   "'":"&#039;"
  }[c]));
+
 }
+
 
 function naira(v){
+
  return "₦"+Number(v||0).toLocaleString("en-NG");
+
 }
+
 
 function imageFallback(v){
+
  return v||"https://placehold.co/400x300?text=Daura+Vendors";
+
 }
+
 
 function available(p){
- return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0));
+
+ return Math.max(
+  0,
+  Number(p.stock||0)-Number(p.reserved_stock||0)
+ );
+
 }
+
 
 function accountType(){
- return myProfile?.role||currentUser?.user_metadata?.account_type||"customer";
+
+ return myProfile?.role||
+  currentUser?.user_metadata?.account_type||
+  "customer";
+
 }
+
 
 function whatsappNumber(raw){
+
  let n=String(raw||"").replace(/\D/g,"");
- if(n.startsWith("0"))n="234"+n.slice(1);
+
+ if(n.startsWith("0")){
+  n="234"+n.slice(1);
+ }
+
  return n;
+
 }
 
+
 function shopForProduct(p){
- return approvedShops.find(s=>s.id===p.shop_id)||{};
+
+ return approvedShops.find(s=>
+  String(s.id)===String(p.shop_id)
+ )||{};
+
 }
 
 
@@ -818,21 +952,30 @@ function shopForProduct(p){
 
 function orderWhatsApp(productId){
 
- const p=homeProducts.find(x=>String(x.id)===String(productId));
+ const p=homeProducts.find(x=>
+  String(x.id)===String(productId)
+ );
 
  if(!p){
+
   return toast("Product information not found. Please refresh the page.");
+
  }
 
  const shop=shopForProduct(p);
+
  const phone=whatsappNumber(shop.public_phone);
 
  if(!phone){
+
   return toast("This shop has not added a WhatsApp phone number yet.");
+
  }
 
  if(available(p)<=0){
+
   return toast("This product is out of stock.");
+
  }
 
  const message=`Hello ${shop.shop_name||"Vendor"}, I want to order this product from Daura Vendors Online Mall:
@@ -863,16 +1006,22 @@ async function registerUser(){
  const type=document.getElementById("regAccountType").value;
 
  if(!name||!email||!phone||!password){
+
   return toast("Please fill in all fields.");
+
  }
 
  if(password.length<6){
+
   return toast("Password must be at least 6 characters.");
+
  }
 
  const {data,error}=await sb.auth.signUp({
+
   email,
   password,
+
   options:{
    data:{
     full_name:name,
@@ -880,9 +1029,14 @@ async function registerUser(){
     account_type:type
    }
   }
+
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  if(data.user){
 
@@ -891,6 +1045,7 @@ async function registerUser(){
   if(data.session){
 
    currentUser=data.user;
+
    await ensureProfile();
 
    toast("Account created successfully.");
@@ -913,15 +1068,25 @@ async function verifyOTP(){
  const email=document.getElementById("regEmail").value.trim();
  const token=document.getElementById("otpCode").value.trim();
 
- if(!token)return toast("Enter the OTP code.");
+ if(!token){
+
+  return toast("Enter the OTP code.");
+
+ }
 
  const {data,error}=await sb.auth.verifyOtp({
+
   email,
   token,
   type:"signup"
+
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  currentUser=data.user;
 
@@ -938,14 +1103,24 @@ async function resendOTP(){
 
  const email=document.getElementById("regEmail").value.trim();
 
- if(!email)return toast("Enter your email first.");
+ if(!email){
+
+  return toast("Enter your email first.");
+
+ }
 
  const {error}=await sb.auth.resend({
+
   type:"signup",
   email
+
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Verification code requested. Check your email.");
 
@@ -965,18 +1140,27 @@ async function ensureProfile(){
   .eq("id",currentUser.id)
   .maybeSingle();
 
- if(error)console.log("Profile read:",error.message);
+ if(error){
+
+  console.log("Profile read:",error.message);
+
+ }
 
  if(data){
+
   myProfile=data;
+
   return;
+
  }
 
  const fallback={
+
   id:currentUser.id,
   full_name:meta.full_name||"",
   phone:meta.phone||"",
   role:meta.account_type||"customer"
+
  };
 
  const {data:created,error:createError}=await sb.from("profiles")
@@ -985,10 +1169,15 @@ async function ensureProfile(){
   .maybeSingle();
 
  if(createError){
+
   console.log("Profile create:",createError.message);
+
   myProfile=fallback;
+
  }else{
+
   myProfile=created||fallback;
+
  }
 
 }
@@ -1001,14 +1190,24 @@ async function loginUser(){
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
 
- if(!email||!password)return toast("Enter email and password.");
+ if(!email||!password){
+
+  return toast("Enter email and password.");
+
+ }
 
  const {data,error}=await sb.auth.signInWithPassword({
+
   email,
   password
+
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  currentUser=data.user;
 
@@ -1036,13 +1235,23 @@ async function forgotPassword(){
 
  const email=document.getElementById("resetEmail").value.trim();
 
- if(!email)return toast("Enter your email.");
+ if(!email){
+
+  return toast("Enter your email.");
+
+ }
 
  const {error}=await sb.auth.resetPasswordForEmail(email,{
+
   redirectTo:location.origin+location.pathname
+
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Password reset link sent to your email.");
 
@@ -1054,24 +1263,34 @@ async function updatePassword(){
  const password=document.getElementById("newPassword").value;
 
  if(password.length<6){
+
   return toast("Password must be at least 6 characters.");
+
  }
 
  const {error}=await sb.auth.updateUser({password});
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Password updated successfully.");
 
 }
 
 
+/* AFTER LOGIN */
+
 async function afterLogin(){
 
  if(!currentUser)return;
 
  await ensureProfile();
+
  await getMyShop();
+
  await loadAccount();
 
  const role=accountType();
@@ -1079,11 +1298,13 @@ async function afterLogin(){
  if(role==="vendor"){
 
   show("vendor");
+
   await loadVendor();
 
  }else if(role==="delivery"){
 
   show("delivery");
+
   await loadDelivery();
 
  }else{
@@ -1104,18 +1325,30 @@ async function loadAccount(){
  const box=document.getElementById("accountDetails");
 
  if(!currentUser){
+
   box.innerHTML="Please login to view your account.";
+
   return;
+
  }
 
  const meta=currentUser.user_metadata||{};
 
  box.innerHTML=`
+
   <p><b>Name:</b> ${esc(myProfile?.full_name||meta.full_name||"")}</p>
+
   <p><b>Email:</b> ${esc(currentUser.email)}</p>
+
   <p><b>Phone:</b> ${esc(myProfile?.phone||meta.phone||"")}</p>
+
   <p><b>Account Type:</b> ${esc(accountType())}</p>
-  ${accountType()==="vendor"&&!myShop?'<button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>':""}
+
+  ${accountType()==="vendor"&&!myShop
+   ?'<button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>'
+   :""
+  }
+
  `;
 
  await loadCustomerOrders();
@@ -1133,14 +1366,19 @@ async function uploadPublic(bucket,file){
  const path=currentUser.id+"/"+Date.now()+"."+ext;
 
  const {error}=await sb.storage.from(bucket).upload(
+
   path,
   file,
   {upsert:true}
+
  );
 
  if(error){
+
   toast(error.message);
+
   return null;
+
  }
 
  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
@@ -1152,10 +1390,16 @@ async function uploadPublic(bucket,file){
 
 async function saveShop(){
 
- if(!currentUser)return toast("Please login first.");
+ if(!currentUser){
+
+  return toast("Please login first.");
+
+ }
 
  if(accountType()!=="vendor"){
+
   return toast("Please register as a vendor first.");
+
  }
 
  const name=document.getElementById("shopName").value.trim();
@@ -1164,12 +1408,18 @@ async function saveShop(){
  const description=document.getElementById("shopDescription").value.trim();
 
  if(!name||!loc||!phone){
+
   return toast("Enter your business name, location and phone.");
+
  }
 
  await getMyShop();
 
- if(myShop)return toast("You already have a shop application.");
+ if(myShop){
+
+  return toast("You already have a shop application.");
+
+ }
 
  let logo_url=null;
 
@@ -1200,7 +1450,11 @@ async function saveShop(){
 
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Shop application submitted. Await admin approval.");
 
@@ -1216,8 +1470,11 @@ async function saveShop(){
 async function getMyShop(){
 
  if(!currentUser){
+
   myShop=null;
+
   return null;
+
  }
 
  const {data,error}=await sb.from("shops")
@@ -1227,9 +1484,13 @@ async function getMyShop(){
   .limit(1);
 
  if(error){
+
   console.log("My shop error:",error.message);
+
   myShop=null;
+
   return null;
+
  }
 
  myShop=data?.[0]||null;
@@ -1247,15 +1508,23 @@ async function loadVendor(){
  const content=document.getElementById("vendorContent");
 
  if(!currentUser){
+
   status.textContent="Please login first.";
+
   content.classList.add("hidden");
+
   return;
+
  }
 
  if(accountType()!=="vendor"){
+
   status.textContent="This dashboard is for vendor accounts only.";
+
   content.classList.add("hidden");
+
   return;
+
  }
 
  await getMyShop();
@@ -1273,9 +1542,22 @@ async function loadVendor(){
  if(myShop.status!=="approved"){
 
   status.innerHTML=`
+
    <h3>${esc(myShop.shop_name)}</h3>
-   <p>Status: <span class="badge ${myShop.status==="rejected"?"red":"yellow"}">${esc(myShop.status)}</span></p>
-   <p>${myShop.status==="rejected"?"Your application was rejected. Please contact the administrator.":"Your shop application is waiting for administrator approval."}</p>
+
+   <p>Status:
+    <span class="badge ${myShop.status==="rejected"?"red":"yellow"}">
+     ${esc(myShop.status)}
+    </span>
+   </p>
+
+   <p>
+    ${myShop.status==="rejected"
+     ?"Your application was rejected. Please contact the administrator."
+     :"Your shop application is waiting for administrator approval."
+    }
+   </p>
+
   `;
 
   content.classList.add("hidden");
@@ -1285,8 +1567,11 @@ async function loadVendor(){
  }
 
  status.innerHTML=`
+
   <h3>${esc(myShop.shop_name)}</h3>
+
   <span class="badge green">Approved Vendor</span>
+
  `;
 
  content.classList.remove("hidden");
@@ -1297,7 +1582,9 @@ async function loadVendor(){
  document.getElementById("editShopDescription").value=myShop.description||"";
 
  await loadMyProducts();
+
  await loadVendorOrders();
+
  await loadCommission();
 
 }
@@ -1305,7 +1592,11 @@ async function loadVendor(){
 
 async function updateShop(){
 
- if(!myShop)return toast("Shop not found.");
+ if(!myShop){
+
+  return toast("Shop not found.");
+
+ }
 
  const {error}=await sb.from("shops")
   .update({
@@ -1316,13 +1607,19 @@ async function updateShop(){
    description:document.getElementById("editShopDescription").value.trim()
 
   })
-  .eq("id",myShop.id);
+  .eq("id",myShop.id)
+  .eq("owner_id",currentUser.id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Shop information updated.");
 
  await getMyShop();
+
  await loadPublicData();
 
 }
@@ -1332,8 +1629,16 @@ async function updateShop(){
 
 async function addProduct(){
 
+ if(!currentUser){
+
+  return toast("Please login first.");
+
+ }
+
  if(!myShop||myShop.status!=="approved"){
+
   return toast("Your shop must be approved first.");
+
  }
 
  const name=document.getElementById("productName").value.trim();
@@ -1343,7 +1648,9 @@ async function addProduct(){
  const file=document.getElementById("productImage").files[0];
 
  if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0){
+
   return toast("Enter valid product details.");
+
  }
 
  let image_url=null;
@@ -1356,18 +1663,25 @@ async function addProduct(){
 
  }
 
-const {error}=await sb.from("products").insert({
+ const {error}=await sb.from("products").insert({
+
+  owner_id:currentUser.id,
   shop_id:myShop.id,
-name:name,
-product_name:name,
+  name:name,
+  product_name:name,
   description:description,
   price:price,
   stock:stock,
   image_url:image_url,
   status:"active"
-});
 
- if(error)return toast("Product upload error: "+error.message);
+ });
+
+ if(error){
+
+  return toast("Product upload error: "+error.message);
+
+ }
 
  toast("Product added successfully.");
 
@@ -1378,10 +1692,13 @@ product_name:name,
   "productStock",
   "productImage"
  ].forEach(id=>{
+
   document.getElementById(id).value="";
+
  });
 
  await loadMyProducts();
+
  await loadPublicData();
 
 }
@@ -1399,32 +1716,44 @@ async function loadMyProducts(){
  const box=document.getElementById("myProducts");
 
  if(error){
+
   box.innerHTML=esc(error.message);
+
   return;
+
  }
 
  if(!data?.length){
+
   box.innerHTML='<p class="empty">No products added yet.</p>';
+
   return;
+
  }
 
  box.innerHTML=data.map(p=>`
 
   <div class="order-box">
 
-   <b>${esc(p.product_name)}</b>
+   <b>${esc(p.product_name||p.name||"Product")}</b>
 
    <p>${esc(p.description||"")}</p>
 
    <p>${naira(p.price)} | Stock: ${Number(p.stock||0)}</p>
 
-   <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span>
+   <span class="badge ${p.status==="active"?"green":"red"}">
+    ${esc(p.status)}
+   </span>
 
    <div class="actions">
 
-    <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">Update Stock</button>
+    <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">
+     Update Stock
+    </button>
 
-    <button class="danger" onclick="deleteProduct('${p.id}')">Remove Product</button>
+    <button class="danger" onclick="deleteProduct('${p.id}')">
+     Remove Product
+    </button>
 
    </div>
 
@@ -1437,6 +1766,12 @@ async function loadMyProducts(){
 
 async function updateStock(id,old){
 
+ if(!myShop){
+
+  return toast("Shop not found.");
+
+ }
+
  const value=prompt("Enter new stock quantity:",old);
 
  if(value===null)return;
@@ -1444,7 +1779,9 @@ async function updateStock(id,old){
  const stock=Number(value);
 
  if(!Number.isInteger(stock)||stock<0){
+
   return toast("Enter a valid stock quantity.");
+
  }
 
  const {error}=await sb.from("products")
@@ -1452,17 +1789,24 @@ async function updateStock(id,old){
   .eq("id",id)
   .eq("shop_id",myShop.id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Stock updated.");
 
  await loadMyProducts();
+
  await loadPublicData();
 
 }
 
 
 async function deleteProduct(id){
+
+ if(!myShop)return;
 
  if(!confirm("Remove this product from the marketplace?"))return;
 
@@ -1471,11 +1815,16 @@ async function deleteProduct(id){
   .eq("id",id)
   .eq("shop_id",myShop.id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Product removed from marketplace.");
 
  await loadMyProducts();
+
  await loadPublicData();
 
 }
@@ -1489,6 +1838,7 @@ async function loadPublicData(){
  const homeShopsBox=document.getElementById("homeShops");
 
  homeBox.innerHTML='<p class="empty">Loading products...</p>';
+
  homeShopsBox.innerHTML='<p class="empty">Loading shops...</p>';
 
  const {data:shops,error:shopError}=await sb.from("shops")
@@ -1510,6 +1860,7 @@ async function loadPublicData(){
   approvedShops=(shops||[]).filter(s=>s.shop_name);
 
   renderHomeShops();
+
   renderShops();
 
  }
@@ -1529,13 +1880,16 @@ async function loadPublicData(){
 
  }
 
- const shopIds=new Set(approvedShops.map(s=>String(s.id)));
+ const shopIds=new Set(
+  approvedShops.map(s=>String(s.id))
+ );
 
  homeProducts=(products||[]).filter(p=>
   shopIds.has(String(p.shop_id))
  );
 
  renderHomeProducts();
+
  searchHomeProducts();
 
 }
@@ -1546,6 +1900,7 @@ async function loadPublicData(){
 function featuredProductCard(p){
 
  const shop=shopForProduct(p);
+
  const stock=available(p);
 
  return `
@@ -1555,7 +1910,7 @@ function featuredProductCard(p){
    <img
     class="featured-image"
     src="${esc(imageFallback(p.image_url))}"
-    alt="${esc(p.product_name)}"
+    alt="${esc(p.product_name||p.name||"Product")}"
     onerror="this.src='https://placehold.co/400x300?text=Product'"
    >
 
@@ -1563,7 +1918,9 @@ function featuredProductCard(p){
 
     <span class="featured-label">FEATURED PRODUCT</span>
 
-    <h3 class="featured-name">${esc(p.product_name)}</h3>
+    <h3 class="featured-name">
+     ${esc(p.product_name||p.name||"Product")}
+    </h3>
 
     <div class="featured-price">${naira(p.price)}</div>
 
@@ -1647,7 +2004,9 @@ function renderHomeShops(){
 async function loadShops(){
 
  if(!approvedShops.length){
+
   await loadPublicData();
+
  }
 
  renderShops();
@@ -1666,9 +2025,13 @@ function renderShops(){
   .toLowerCase();
 
  const filtered=approvedShops.filter(s=>
+
   !term||
+
   (s.shop_name||"").toLowerCase().includes(term)||
+
   (s.location||"").toLowerCase().includes(term)
+
  );
 
  box.innerHTML=filtered.length
@@ -1689,15 +2052,18 @@ function searchHomeProducts(){
  const box=document.getElementById("homeSearchResults");
 
  if(!term){
+
   box.innerHTML="";
+
   return;
+
  }
 
  const results=homeProducts.filter(p=>{
 
   const shop=shopForProduct(p);
 
-  return (p.product_name||"").toLowerCase().includes(term)||
+  return (p.product_name||p.name||"").toLowerCase().includes(term)||
    (p.description||"").toLowerCase().includes(term)||
    (shop.shop_name||"").toLowerCase().includes(term);
 
@@ -1799,30 +2165,24 @@ async function openShop(id){
 
  products.forEach(p=>{
 
-  const existing=homeProducts.findIndex(x=>String(x.id)===String(p.id));
+  const existing=homeProducts.findIndex(x=>
+   String(x.id)===String(p.id)
+  );
 
   if(existing>=0){
+
    homeProducts[existing]=p;
+
   }else{
+
    homeProducts.push(p);
+
   }
 
  });
 
- const shopProducts=products.map(p=>{
-
-  const shopIndex=approvedShops.findIndex(s=>String(s.id)===String(id));
-
-  if(shopIndex>=0){
-   return p;
-  }
-
-  return p;
-
- });
-
- document.getElementById("shopProducts").innerHTML=shopProducts.length
-  ?shopProducts.map(p=>featuredProductCard(p)).join("")
+ document.getElementById("shopProducts").innerHTML=products.length
+  ?products.map(p=>featuredProductCard(p)).join("")
   :'<p class="empty">This shop has no products yet.</p>';
 
 }
@@ -1842,8 +2202,11 @@ async function loadCustomerOrders(){
  const box=document.getElementById("customerOrders");
 
  if(error){
+
   box.innerHTML=esc(error.message);
+
   return;
+
  }
 
  box.innerHTML=data?.length
@@ -1935,7 +2298,11 @@ async function loadCommission(){
 
 async function submitCommission(){
 
- if(!currentUser)return toast("Login first.");
+ if(!currentUser){
+
+  return toast("Login first.");
+
+ }
 
  const amount=Number(document.getElementById("commissionAmount").value);
 
@@ -1944,7 +2311,9 @@ async function submitCommission(){
  const file=document.getElementById("commissionReceipt").files[0];
 
  if(amount<=0||!file){
+
   return toast("Enter amount and upload receipt.");
+
  }
 
  const receipt_url=await uploadPublic("payment-proofs",file);
@@ -1961,7 +2330,11 @@ async function submitCommission(){
 
  });
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Commission payment submitted.");
 
@@ -1975,11 +2348,13 @@ async function submitCommission(){
 async function loadDelivery(){
 
  const status=document.getElementById("deliveryStatus");
+
  const content=document.getElementById("deliveryContent");
 
  if(!currentUser){
 
   status.textContent="Please login first.";
+
   content.classList.add("hidden");
 
   return;
@@ -1989,6 +2364,7 @@ async function loadDelivery(){
  if(accountType()!=="delivery"){
 
   status.textContent="This dashboard is for delivery agent accounts only.";
+
   content.classList.add("hidden");
 
   return;
@@ -2013,7 +2389,9 @@ async function loadDelivery(){
  if(data){
 
   document.getElementById("deliveryName").value=data.full_name||"";
+
   document.getElementById("deliveryPhone").value=data.phone||"";
+
   document.getElementById("deliveryLocation").value=data.location||"";
 
   status.innerHTML=`
@@ -2050,10 +2428,16 @@ async function loadDelivery(){
 
 async function saveDelivery(){
 
- if(!currentUser)return toast("Please login first.");
+ if(!currentUser){
+
+  return toast("Please login first.");
+
+ }
 
  if(accountType()!=="delivery"){
+
   return toast("Please register as a delivery agent.");
+
  }
 
  const payload={
@@ -2071,13 +2455,19 @@ async function saveDelivery(){
  };
 
  if(!payload.full_name||!payload.phone||!payload.location){
+
   return toast("Fill in all delivery details.");
+
  }
 
  const {error}=await sb.from("delivery_men")
   .upsert(payload,{onConflict:"user_id"});
 
- if(error)return toast("Delivery registration error: "+error.message);
+ if(error){
+
+  return toast("Delivery registration error: "+error.message);
+
+ }
 
  toast("Delivery application submitted. Await admin approval.");
 
@@ -2113,11 +2503,13 @@ async function isAdmin(){
 async function loadAdmin(){
 
  const status=document.getElementById("adminStatus");
+
  const content=document.getElementById("adminContent");
 
  if(!currentUser){
 
   status.textContent="Please login first.";
+
   content.classList.add("hidden");
 
   return;
@@ -2127,6 +2519,7 @@ async function loadAdmin(){
  if(!await isAdmin()){
 
   status.textContent="Access denied. Administrator only.";
+
   content.classList.add("hidden");
 
   return;
@@ -2139,8 +2532,11 @@ async function loadAdmin(){
  content.classList.remove("hidden");
 
  await loadAdminShops();
+
  await loadAdminDeliveries();
+
  await loadAdminProducts();
+
  await loadAdminCommissions();
 
 }
@@ -2178,6 +2574,7 @@ async function loadAdminShops(){
  const shops=data||[];
 
  const pending=shops.filter(s=>s.status==="pending");
+
  const approved=shops.filter(s=>s.status==="approved");
 
  box.innerHTML=`
@@ -2222,9 +2619,13 @@ async function loadAdminShops(){
 
       ?`
 
-       <button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>
+       <button class="green" onclick="reviewShop('${s.id}','approved')">
+        Approve
+       </button>
 
-       <button class="danger" onclick="reviewShop('${s.id}','rejected')">Reject</button>
+       <button class="danger" onclick="reviewShop('${s.id}','rejected')">
+        Reject
+       </button>
 
       `
 
@@ -2255,7 +2656,11 @@ async function reviewShop(id,status){
    .update({status:"inactive"})
    .eq("shop_id",id);
 
-  if(e)return toast("Unable to disable products: "+e.message);
+  if(e){
+
+   return toast("Unable to disable products: "+e.message);
+
+  }
 
  }
 
@@ -2263,7 +2668,11 @@ async function reviewShop(id,status){
   .update({status})
   .eq("id",id);
 
- if(error)return toast("Unable to update shop: "+error.message);
+ if(error){
+
+  return toast("Unable to update shop: "+error.message);
+
+ }
 
  if(status==="approved"){
 
@@ -2272,7 +2681,9 @@ async function reviewShop(id,status){
    .eq("shop_id",id);
 
   if(e){
+
    toast("Shop approved, but products could not be restored: "+e.message);
+
   }
 
  }
@@ -2282,7 +2693,9 @@ async function reviewShop(id,status){
   :"Vendor rejected and hidden from shops.");
 
  await loadAdminShops();
+
  await loadAdminProducts();
+
  await loadPublicData();
 
 }
@@ -2324,9 +2737,13 @@ async function loadAdminDeliveries(){
 
     <div class="actions">
 
-     <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">Approve</button>
+     <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">
+      Approve
+     </button>
 
-     <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">Reject</button>
+     <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">
+      Reject
+     </button>
 
     </div>
 
@@ -2346,7 +2763,11 @@ async function reviewDelivery(id,status){
   .update({status})
   .eq("user_id",id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Delivery application updated.");
 
@@ -2375,7 +2796,9 @@ async function loadAdminProducts(){
 
  const products=data||[];
 
- const shopIds=[...new Set(products.map(p=>p.shop_id).filter(Boolean))];
+ const shopIds=[
+  ...new Set(products.map(p=>p.shop_id).filter(Boolean))
+ ];
 
  let shopMap={};
 
@@ -2386,7 +2809,9 @@ async function loadAdminProducts(){
    .in("id",shopIds);
 
   (shops||[]).forEach(s=>{
+
    shopMap[s.id]=s.shop_name;
+
   });
 
  }
@@ -2396,7 +2821,7 @@ async function loadAdminProducts(){
 
    <div class="order-box">
 
-    <b>${esc(p.product_name)}</b>
+    <b>${esc(p.product_name||p.name||"Product")}</b>
 
     <p>Shop: ${esc(shopMap[p.shop_id]||"")}</p>
 
@@ -2430,11 +2855,16 @@ async function adminDeleteProduct(id){
   .update({status:"inactive"})
   .eq("id",id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Product removed.");
 
  await loadAdminProducts();
+
  await loadPublicData();
 
 }
@@ -2476,9 +2906,13 @@ async function loadAdminCommissions(){
      :""
     }
 
-    <button class="green" onclick="reviewCommission('${p.id}','approved')">Approve</button>
+    <button class="green" onclick="reviewCommission('${p.id}','approved')">
+     Approve
+    </button>
 
-    <button class="danger" onclick="reviewCommission('${p.id}','rejected')">Reject</button>
+    <button class="danger" onclick="reviewCommission('${p.id}','rejected')">
+     Reject
+    </button>
 
    </div>
 
@@ -2502,13 +2936,149 @@ async function reviewCommission(id,status){
   })
   .eq("id",id);
 
- if(error)return toast(error.message);
+ if(error){
+
+  return toast(error.message);
+
+ }
 
  toast("Commission status updated.");
 
  await loadAdminCommissions();
 
 }
+
+
+/* BUTTON LOADING AND DOUBLE CLICK PROTECTION */
+
+(function(){
+
+ const actions=[
+
+  "registerUser",
+  "verifyOTP",
+  "resendOTP",
+  "loginUser",
+  "logout",
+  "forgotPassword",
+  "updatePassword",
+  "saveShop",
+  "addProduct",
+  "updateShop",
+  "updateStock",
+  "deleteProduct",
+  "loadVendor",
+  "loadDelivery",
+  "saveDelivery",
+  "loadAdmin",
+  "loadShops",
+  "openShop",
+  "submitCommission",
+  "reviewShop",
+  "reviewDelivery",
+  "adminDeleteProduct",
+  "reviewCommission",
+  "loadAccount"
+
+ ];
+
+ let clickedButton=null;
+
+ let clickedAt=0;
+
+ let executingButton=null;
+
+ document.addEventListener("click",function(event){
+
+  const button=event.target.closest("button");
+
+  if(!button)return;
+
+  clickedButton=button;
+
+  clickedAt=Date.now();
+
+ },true);
+
+ actions.forEach(function(name){
+
+  const original=window[name];
+
+  if(typeof original!=="function")return;
+
+  window[name]=async function(...args){
+
+   const button=executingButton||
+    (
+     clickedButton&&Date.now()-clickedAt<1500
+      ?clickedButton
+      :null
+    );
+
+   if(!button){
+
+    return await original.apply(this,args);
+
+   }
+
+   if(button.dataset.dvBusy==="true"){
+
+    if(executingButton===button){
+
+     return await original.apply(this,args);
+
+    }
+
+    return;
+
+   }
+
+   const oldHTML=button.innerHTML;
+
+   const previousExecutingButton=executingButton;
+
+   executingButton=button;
+
+   button.dataset.dvBusy="true";
+
+   button.disabled=true;
+
+   button.innerHTML=
+    '<span class="button-spinner"></span> Loading...';
+
+   try{
+
+    return await original.apply(this,args);
+
+   }catch(error){
+
+    console.error(name,error);
+
+    toast("Something went wrong. Please try again.");
+
+   }finally{
+
+    button.disabled=false;
+
+    button.dataset.dvBusy="false";
+
+    button.innerHTML=oldHTML;
+
+    executingButton=previousExecutingButton;
+
+    if(clickedButton===button){
+
+     clickedButton=null;
+
+    }
+
+   }
+
+  };
+
+ });
+
+})();
 
 
 /* START APPLICATION */
@@ -2518,7 +3088,9 @@ async function initialize(){
  const {data,error}=await sb.auth.getSession();
 
  if(error){
+
   console.log("Session error:",error.message);
+
  }
 
  if(data?.session){
@@ -2546,19 +3118,32 @@ sb.auth.onAuthStateChange((event,session)=>{
 initialize();
 
 </script>
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      await navigator.serviceWorker.register(
-        "/Daura-Vendors-Online-Mall/service-worker.js"
-      );
-      console.log("DV Mall PWA installed successfully.");
-    } catch (error) {
-      console.error("DV Mall PWA error:", error);
-    }
-  });
+
+if("serviceWorker" in navigator){
+
+ window.addEventListener("load",async()=>{
+
+  try{
+
+   await navigator.serviceWorker.register(
+    "/Daura-Vendors-Online-Mall/service-worker.js"
+   );
+
+   console.log("DV Mall PWA installed successfully.");
+
+  }catch(error){
+
+   console.error("DV Mall PWA error:",error);
+
+  }
+
+ });
+
 }
+
 </script>
+
 </body>
 </html>
