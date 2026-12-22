@@ -1727,17 +1727,17 @@ async function addProduct(){
   if(!image_url)return;
  }
 
- const {error}=await sb.from("products").insert({
+const {error}=await sb.from("products").insert({
   owner_id:currentUser.id,
   shop_id:myShop.id,
+  name:name,
   product_name:name,
   description:description,
-  price:price,
-  stock:stock,
+  price:Number(price),
+  stock:Number(stock),
   image_url:image_url,
   status:"active"
- });
-
+});
  if(error){
 
   console.error("Product upload:",error);
