@@ -540,6 +540,34 @@ footer{
  font-weight:bold;
 }
 
+.profile-section{
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:13px;
+ margin:14px 0;
+}
+
+.profile-section h3{
+ margin-bottom:12px;
+ color:var(--red);
+}
+
+.profile-section label{
+ display:block;
+ margin-top:8px;
+}
+
+.profile-logo-preview{
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ object-fit:cover;
+ border:1px solid var(--border);
+ display:block;
+ margin:8px 0;
+ background:#f7f7f7;
+}
+
 .bottom-nav{display:none}
 
 @media(max-width:600px){
@@ -777,8 +805,87 @@ footer{
 <section id="account" class="panel">
 
  <h2>My Account</h2>
- <div id="accountDetails">Please login to view your account.</div>
+
+ <div id="accountDetails">
+  Please login to view your account.
+ </div>
+
+ <div id="profileEditor" class="hidden">
+
+  <hr>
+
+  <h3>Edit Profile</h3>
+
+  <div class="profile-section">
+
+   <h3>Personal Information</h3>
+
+   <label>Full Name</label>
+   <input id="profileFullName" placeholder="Your full name">
+
+   <label>Phone Number</label>
+   <input id="profilePhone" type="tel" placeholder="Your phone number">
+
+   <label>Email Address</label>
+   <input id="profileEmail" type="email" disabled>
+
+   <label>Account Type</label>
+   <select id="profileAccountType">
+    <option value="customer">Customer</option>
+    <option value="vendor">Vendor</option>
+    <option value="delivery">Delivery Agent</option>
+   </select>
+
+   <p class="muted">
+    Changing your account type changes the dashboard available to your account.
+    Vendor shops and delivery applications may still require administrator approval.
+   </p>
+
+  </div>
+
+  <div id="profileShopEditor" class="profile-section hidden">
+
+   <h3>Shop Information</h3>
+
+   <label>Shop Name</label>
+   <input id="profileShopName" placeholder="Shop name">
+
+   <label>Shop Logo</label>
+   <img id="profileShopLogoPreview" class="profile-logo-preview" src="https://placehold.co/100x100?text=Shop" alt="Shop logo">
+   <input id="profileShopLogo" type="file" accept="image/*">
+
+   <label>Shop Address / Location</label>
+   <input id="profileShopLocation" placeholder="Shop address or location">
+
+   <label>WhatsApp Number</label>
+   <input id="profileShopPhone" type="tel" placeholder="08012345678">
+
+   <label>Shop Description / Bio</label>
+   <textarea id="profileShopDescription" placeholder="Tell customers about your business"></textarea>
+
+   <hr>
+
+   <h3>Bank Information</h3>
+
+   <label>Bank Name</label>
+   <input id="profileShopBank" placeholder="Bank name">
+
+   <label>Account Name</label>
+   <input id="profileShopAccountName" placeholder="Account name">
+
+   <label>Account Number</label>
+   <input id="profileShopAccountNumber" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
+
+  </div>
+
+  <button id="saveProfileButton" class="green" onclick="saveProfileChanges()">
+   Save Changes
+  </button>
+
+ </div>
+
  <hr>
+
  <h3>My Orders</h3>
  <div id="customerOrders"></div>
 
@@ -1476,36 +1583,289 @@ async function afterLogin(){
 }
 
 
-/* CUSTOMER ACCOUNT */
+/* CUSTOMER ACCOUNT AND PROFILE EDITOR */
 
 async function loadAccount(){
 
  const box=document.getElementById("accountDetails");
+ const editor=document.getElementById("profileEditor");
 
  if(!currentUser){
   box.innerHTML="Please login to view your account.";
+  editor.classList.add("hidden");
   return;
  }
 
+ await ensureProfile();
+ await getMyShop();
+
  const meta=currentUser.user_metadata||{};
+ const role=accountType();
 
  box.innerHTML=`
 
   <p><b>Name:</b> ${esc(myProfile?.full_name||meta.full_name||"")}</p>
   <p><b>Email:</b> ${esc(currentUser.email)}</p>
   <p><b>Phone:</b> ${esc(myProfile?.phone||meta.phone||"")}</p>
-  <p><b>Account Type:</b> ${esc(accountType())}</p>
+  <p><b>Account Type:</b> ${esc(role)}</p>
 
-  ${accountType()==="vendor"&&!myShop
+  ${role==="vendor"&&!myShop
    ?'<button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>'
    :""
   }
 
  `;
 
+ document.getElementById("profileFullName").value=
+  myProfile?.full_name||meta.full_name||"";
+
+ document.getElementById("profilePhone").value=
+  myProfile?.phone||meta.phone||"";
+
+ document.getElementById("profileEmail").value=
+  currentUser.email||"";
+
+ document.getElementById("profileAccountType").value=
+  ["customer","vendor","delivery"].includes(role)?role:"customer";
+
+ const shopEditor=document.getElementById("profileShopEditor");
+
+ if(role==="vendor"&&myShop){
+
+  shopEditor.classList.remove("hidden");
+
+  document.getElementById("profileShopName").value=myShop.shop_name||"";
+  document.getElementById("profileShopLocation").value=myShop.location||"";
+  document.getElementById("profileShopPhone").value=myShop.public_phone||"";
+  document.getElementById("profileShopDescription").value=myShop.description||"";
+  document.getElementById("profileShopBank").value=myShop.bank_name||"";
+  document.getElementById("profileShopAccountName").value=myShop.bank_account_name||"";
+  document.getElementById("profileShopAccountNumber").value=myShop.bank_account_number||"";
+
+  document.getElementById("profileShopLogoPreview").src=
+   imageFallback(myShop.logo_url);
+
+ }else{
+
+  shopEditor.classList.add("hidden");
+
+ }
+
+ editor.classList.remove("hidden");
+
  await loadCustomerOrders();
 
 }
+
+
+/* SAVE PROFILE CHANGES */
+
+async function saveProfileChanges(){
+
+ if(!currentUser)return toast("Please login first.");
+
+ const fullName=document.getElementById("profileFullName").value.trim();
+ const phone=document.getElementById("profilePhone").value.trim();
+ const newRole=document.getElementById("profileAccountType").value;
+
+ if(!fullName||!phone)return toast("Enter your full name and phone number.");
+
+ if(!["customer","vendor","delivery"].includes(newRole)){
+  return toast("Invalid account type.");
+ }
+
+ const oldRole=accountType();
+
+ const isVendorShop=myShop&&oldRole==="vendor";
+
+ let shopValues=null;
+ let logoFile=null;
+
+ if(isVendorShop){
+
+  shopValues={
+   shop_name:document.getElementById("profileShopName").value.trim(),
+   location:document.getElementById("profileShopLocation").value.trim(),
+   public_phone:document.getElementById("profileShopPhone").value.trim(),
+   description:document.getElementById("profileShopDescription").value.trim(),
+   bank_name:document.getElementById("profileShopBank").value.trim(),
+   bank_account_name:document.getElementById("profileShopAccountName").value.trim(),
+   bank_account_number:document.getElementById("profileShopAccountNumber").value.trim()
+  };
+
+  logoFile=document.getElementById("profileShopLogo").files[0];
+
+  if(!shopValues.shop_name||!shopValues.location||!shopValues.public_phone){
+   return toast("Enter your shop name, location and WhatsApp number.");
+  }
+
+  if(shopValues.bank_account_number&&
+     !/^\d{10}$/.test(shopValues.bank_account_number)){
+   return toast("Bank account number must contain exactly 10 digits.");
+  }
+
+ }
+
+ const button=document.getElementById("saveProfileButton");
+ const oldText=button.textContent;
+
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ try{
+
+  /*
+   * Update the user's profile.
+   */
+
+  const {data:updatedProfile,error:profileError}=await sb.from("profiles")
+   .update({
+    full_name:fullName,
+    phone:phone,
+    role:newRole
+   })
+   .eq("id",currentUser.id)
+   .select()
+   .maybeSingle();
+
+  if(profileError){
+   toast("Profile update error: "+profileError.message);
+   return;
+  }
+
+  /*
+   * Keep Supabase Auth metadata in sync.
+   */
+
+  const {data:authData,error:authError}=await sb.auth.updateUser({
+   data:{
+    full_name:fullName,
+    phone:phone,
+    account_type:newRole
+   }
+  });
+
+  if(authError){
+   toast("Profile saved, but account information sync failed: "+authError.message);
+   await ensureProfile();
+   await loadAccount();
+   return;
+  }
+
+  if(authData?.user){
+   currentUser=authData.user;
+  }
+
+  myProfile=updatedProfile||{
+   ...(myProfile||{}),
+   id:currentUser.id,
+   full_name:fullName,
+   phone:phone,
+   role:newRole
+  };
+
+  /*
+   * Update vendor shop information only when the user
+   * already owns a shop and is currently a vendor.
+   */
+
+  if(isVendorShop){
+
+   let logoUrl=myShop.logo_url||null;
+
+   if(logoFile){
+
+    logoUrl=await uploadPublic("shop-logos",logoFile);
+
+    if(!logoUrl){
+     toast("Profile saved, but shop logo upload failed.");
+     await loadAccount();
+     return;
+    }
+
+   }
+
+   const shopUpdate={
+    ...shopValues,
+    logo_url:logoUrl
+   };
+
+   const {error:shopError}=await sb.from("shops")
+    .update(shopUpdate)
+    .eq("id",myShop.id)
+    .eq("owner_id",currentUser.id);
+
+   if(shopError){
+    toast("Profile saved, but shop update failed: "+shopError.message);
+    await loadAccount();
+    return;
+   }
+
+  }
+
+  await ensureProfile();
+  await getMyShop();
+
+  document.getElementById("profileShopLogo").value="";
+
+  await loadAccount();
+
+  if(oldRole!==newRole){
+
+   toast("Profile saved. Your account type has changed.");
+
+   if(newRole==="vendor"){
+    show("vendor");
+    await loadVendor();
+   }else if(newRole==="delivery"){
+    show("delivery");
+    await loadDelivery();
+   }else{
+    show("account");
+   }
+
+  }else{
+
+   toast("Your profile has been updated successfully.");
+
+  }
+
+  await loadPublicData();
+
+ }catch(error){
+
+  console.error("Save profile error:",error);
+  toast("Unable to save profile. Please try again.");
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent=oldText;
+
+ }
+
+}
+
+
+/* SHOP LOGO PREVIEW */
+
+document.getElementById("profileShopLogo").addEventListener("change",function(){
+
+ const file=this.files?.[0];
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  toast("Please select an image file.");
+  this.value="";
+  return;
+ }
+
+ const preview=document.getElementById("profileShopLogoPreview");
+
+ preview.src=URL.createObjectURL(file);
+
+});
 
 
 /* STORAGE */
@@ -2830,7 +3190,7 @@ async function reviewCommission(id,status){
   "loadDelivery","saveDelivery","loadAdmin","loadShops",
   "openShop","submitCommission","reviewShop","reviewDelivery",
   "adminDeleteProduct","reviewCommission","loadAccount",
-  "deleteShop"
+  "deleteShop","saveProfileChanges"
  ];
 
  let clickedButton=null;
