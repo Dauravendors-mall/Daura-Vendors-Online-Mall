@@ -30,60 +30,122 @@
 html{
  width:100%;
  max-width:100%;
- overflow-x:hidden;
+ overflow-x:clip;
  overscroll-behavior-x:none;
+ scroll-behavior:auto;
 }
 
 body{
  margin:0;
  width:100%;
  max-width:100%;
- overflow-x:hidden;
+ min-height:100vh;
+ overflow-x:clip;
  overscroll-behavior-x:none;
  font-family:Arial,sans-serif;
- background:var(--light);
+ background:#fff;
  color:var(--dark);
+ -webkit-text-size-adjust:100%;
 }
 
 header{
  background:#fff;
- padding:12px 4%;
+ padding:10px 12px;
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ width:100%;
+ box-shadow:0 2px 8px #0001;
+}
+
+.header-top{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
- box-shadow:0 2px 8px #0001;
- position:sticky;
- top:0;
- z-index:100;
+ gap:8px;
 }
 
 .brand{
  display:flex;
  align-items:center;
- gap:10px;
+ gap:8px;
  font-weight:bold;
  color:var(--red);
- font-size:18px;
+ font-size:16px;
+ min-width:0;
 }
 
 .brand img{
- width:45px;
- height:45px;
+ width:38px;
+ height:38px;
  object-fit:contain;
+ flex-shrink:0;
+}
+
+.brand span{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+
+.header-search{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ border:2px solid #222;
+ border-radius:30px;
+ padding:3px 5px 3px 14px;
+ background:#fff;
+ width:100%;
+ min-height:47px;
+}
+
+.header-search input{
+ border:0;
+ outline:none;
+ box-shadow:none;
+ margin:0;
+ padding:8px 0;
+ flex:1;
+ min-width:0;
+ font-size:16px;
+ background:transparent;
+}
+
+.header-search button{
+ width:43px;
+ height:39px;
+ border-radius:25px;
+ padding:0;
+ font-size:20px;
+ flex-shrink:0;
 }
 
 nav{
  display:flex;
+ align-items:center;
  gap:7px;
- flex-wrap:wrap;
+ overflow-x:auto;
+ white-space:nowrap;
+ scrollbar-width:none;
+ padding-bottom:2px;
+}
+
+nav::-webkit-scrollbar{display:none}
+
+nav button{
+ flex-shrink:0;
+ padding:8px 12px;
+ font-size:12px;
 }
 
 button,.btn{
  border:0;
- padding:10px 14px;
- border-radius:7px;
+ padding:11px 14px;
+ border-radius:8px;
  cursor:pointer;
  background:var(--red);
  color:#fff;
@@ -94,9 +156,7 @@ button,.btn{
  transition:transform .12s ease,background-color .12s ease,opacity .12s ease;
 }
 
-button:hover,.btn:hover{
- opacity:.85;
-}
+button:hover,.btn:hover{opacity:.9}
 
 button:active,.btn:active{
  transform:scale(.96);
@@ -127,37 +187,39 @@ button:disabled{
  animation:dvSpin .7s linear infinite;
 }
 
-@keyframes dvSpin{
- to{transform:rotate(360deg)}
-}
+@keyframes dvSpin{to{transform:rotate(360deg)}}
 
 main{
  width:100%;
  max-width:1150px;
  margin:auto;
- padding:18px;
+ padding:12px;
+ padding-bottom:90px;
+ min-width:0;
 }
 
 .panel{
  display:none;
  background:#fff;
- padding:20px;
+ padding:16px;
  border-radius:12px;
- margin-bottom:20px;
- box-shadow:0 2px 10px #0000000a;
+ margin-bottom:15px;
+ box-shadow:0 2px 10px #00000008;
  min-width:0;
+ width:100%;
 }
 
 .panel.active{display:block}
 
 h1,h2,h3{margin-top:0}
-h2{color:var(--red)}
+h1{font-size:23px}
+h2{color:var(--red);font-size:21px}
 
 input,textarea,select{
  width:100%;
  padding:12px;
  border:1px solid var(--border);
- border-radius:7px;
+ border-radius:8px;
  margin:6px 0 13px;
  font-size:16px;
  background:#fff;
@@ -184,8 +246,8 @@ label{
 
 .grid{
  display:grid;
- grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
- gap:15px;
+ grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+ gap:12px;
 }
 
 .card{
@@ -205,19 +267,13 @@ label{
  background:#eee;
 }
 
-.shop-logo{
- width:80px;
- height:80px;
- object-fit:cover;
- border-radius:50%;
- border:1px solid var(--border);
- background:#fff;
-}
+/* SHOP GRID */
 
 #homeShops,#shopsList{
  display:grid;
- grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
- gap:15px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px 8px;
+ width:100%;
 }
 
 .shop-card{
@@ -225,17 +281,44 @@ label{
  flex-direction:column;
  align-items:center;
  text-align:center;
- gap:10px;
- padding:18px;
- border:1px solid var(--border);
- border-radius:12px;
+ gap:7px;
+ padding:10px 4px;
+ border:0;
+ border-radius:10px;
  background:#fff;
  min-width:0;
+ overflow:hidden;
+}
+
+.shop-logo{
+ width:clamp(65px,19vw,105px);
+ height:clamp(65px,19vw,105px);
+ object-fit:cover;
+ border-radius:50%;
+ border:1px solid #eee;
+ background:#f7f7f7;
+ flex-shrink:0;
+}
+
+.shop-card h3{
+ margin:2px 0;
+ font-size:13px;
+ line-height:1.3;
+ width:100%;
  overflow-wrap:anywhere;
 }
 
-.shop-card h3{margin:0}
-.shop-card button{width:100%}
+.shop-card p{
+ margin:0;
+ font-size:11px;
+ line-height:1.3;
+}
+
+.shop-card button{
+ width:100%;
+ padding:8px 3px;
+ font-size:11px;
+}
 
 .price{
  font-weight:bold;
@@ -288,7 +371,7 @@ hr{
 
 #toast{
  position:fixed;
- bottom:20px;
+ bottom:85px;
  left:50%;
  transform:translateX(-50%);
  background:#222;
@@ -324,25 +407,72 @@ footer{
  overflow-wrap:anywhere;
 }
 
+/* SEARCH RESULTS */
+
+#globalSearchResults{
+ display:none;
+ position:fixed;
+ top:120px;
+ left:0;
+ right:0;
+ bottom:65px;
+ z-index:950;
+ background:#fff;
+ overflow-y:auto;
+ overflow-x:hidden;
+ padding:15px;
+}
+
+#globalSearchResults.active{display:block}
+
+.search-result-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.search-result-item img{
+ width:60px;
+ height:60px;
+ object-fit:cover;
+ border-radius:8px;
+}
+
+.search-result-item div{min-width:0;flex:1}
+
+.search-result-item h4{
+ margin:0 0 5px;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.search-result-item p{
+ margin:0;
+ color:var(--red);
+ font-weight:bold;
+}
+
 /* FEATURED PRODUCTS */
 
 .featured-intro{
  color:#777;
- font-size:16px;
+ font-size:14px;
  margin:12px 0 18px;
 }
 
 .featured-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:15px;
+ gap:12px;
  align-items:stretch;
 }
 
 .featured-card{
  background:#fff;
  border:1px solid #eee;
- border-radius:15px;
+ border-radius:12px;
  overflow:hidden;
  box-shadow:0 2px 7px #0000000b;
  display:flex;
@@ -352,13 +482,13 @@ footer{
 
 .featured-image{
  width:100%;
- height:190px;
+ height:170px;
  object-fit:cover;
  background:#f2f2f2;
 }
 
 .featured-content{
- padding:13px;
+ padding:10px;
  display:flex;
  flex-direction:column;
  flex:1;
@@ -370,125 +500,161 @@ footer{
  align-self:flex-start;
  background:#fff0f2;
  color:#b71925;
- padding:9px 13px;
+ padding:7px 9px;
  border-radius:25px;
- font-size:12px;
+ font-size:10px;
  font-weight:bold;
  margin-bottom:5px;
 }
 
 .featured-name{
- font-size:19px;
+ font-size:15px;
  font-weight:bold;
- margin:0 0 9px;
- line-height:1.25;
+ margin:0 0 8px;
+ line-height:1.3;
  overflow-wrap:anywhere;
 }
 
 .featured-price{
  color:#c51b27;
- font-size:22px;
+ font-size:19px;
  font-weight:bold;
- margin:8px 0 13px;
+ margin:7px 0 10px;
 }
 
 .featured-description{
  color:#666;
- font-size:15px;
- line-height:1.55;
- margin:0 0 12px;
+ font-size:12px;
+ line-height:1.45;
+ margin:0 0 10px;
  overflow-wrap:anywhere;
 }
 
 .featured-seller{
  color:#666;
- font-size:14px;
- line-height:1.5;
+ font-size:12px;
+ line-height:1.4;
  margin-top:auto;
- margin-bottom:12px;
+ margin-bottom:10px;
 }
-
-.featured-seller b{color:#555}
 
 .featured-order{
  width:100%;
- padding:15px 8px;
+ padding:12px 5px;
  border-radius:9px;
  background:#d71920;
  color:#fff;
- font-size:15px;
- font-weight:normal;
+ font-size:13px;
+ font-weight:bold;
+}
+
+/* MOBILE BOTTOM NAVIGATION */
+
+.bottom-nav{
+ display:none;
 }
 
 @media(max-width:600px){
 
  header{
-  position:relative;
-  padding:10px;
+  padding:8px 10px;
+  gap:8px;
  }
 
- .brand{
-  font-size:16px;
- }
+ .header-top{min-height:35px}
 
- .brand img{
-  width:40px;
-  height:40px;
- }
+ .brand{font-size:14px}
+ .brand img{width:34px;height:34px}
 
  nav{
-  width:100%;
-  justify-content:center;
+  gap:5px;
  }
 
  nav button{
   font-size:11px;
-  padding:8px;
- }
-
- main{padding:10px}
-
- .panel{padding:14px}
-
- .search-box{flex-direction:column}
-
- .featured-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
- }
-
- .featured-image{height:145px}
-
- .featured-content{padding:10px}
-
- .featured-name{font-size:16px}
-
- .featured-price{font-size:19px}
-
- .featured-description{font-size:13px}
-
- .featured-seller{font-size:12px}
-
- .featured-label{
-  font-size:10px;
   padding:7px 9px;
  }
 
- .featured-order{
-  font-size:13px;
-  padding:12px 5px;
+ main{
+  padding:9px;
+  padding-bottom:90px;
  }
+
+ .panel{
+  padding:12px;
+  border-radius:8px;
+ }
+
+ .search-box{flex-direction:row}
+
+ .featured-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+
+ .featured-image{height:135px}
+ .featured-content{padding:8px}
+ .featured-name{font-size:14px}
+ .featured-price{font-size:17px}
+ .featured-description{font-size:12px}
+ .featured-seller{font-size:11px}
 
  #homeShops,#shopsList{
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px 5px;
  }
 
+ .bottom-nav{
+  display:flex;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:2000;
+  height:65px;
+  background:#fff;
+  border-top:1px solid #eee;
+  justify-content:space-around;
+  align-items:center;
+  padding-bottom:env(safe-area-inset-bottom);
+ }
+
+ .bottom-nav button{
+  background:transparent;
+  color:#444;
+  border-radius:0;
+  padding:5px 3px;
+  font-size:10px;
+  font-weight:normal;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+ }
+
+ .bottom-nav button:active{
+  color:var(--red);
+  transform:scale(.95);
+ }
+
+ .bottom-nav .nav-icon{
+  font-size:21px;
+  line-height:22px;
+ }
+
+ .bottom-nav .active-nav{color:var(--red);font-weight:bold}
+
+ #globalSearchResults{
+  top:115px;
+  bottom:65px;
+ }
+
+ footer{margin-bottom:65px}
 }
 
 @media(prefers-reduced-motion:reduce){
- button,.btn{
-  transition:none;
- }
+ *{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
@@ -496,9 +662,17 @@ footer{
 <body>
 
 <header>
- <div class="brand">
-  <img src="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png" alt="Logo">
-  <span>DAURA VENDORS MALL</span>
+
+ <div class="header-top">
+  <div class="brand">
+   <img src="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png" alt="Logo">
+   <span>DAURA VENDORS MALL</span>
+  </div>
+ </div>
+
+ <div class="header-search">
+  <input id="globalSearch" placeholder="Search products, shops, fashion..." onfocus="openSearch()" oninput="runGlobalSearch()">
+  <button onclick="runGlobalSearch()">⌕</button>
  </div>
 
  <nav>
@@ -512,7 +686,14 @@ footer{
   <button onclick="show('admin');loadAdmin()">Admin</button>
   <button class="secondary" onclick="logout()">Logout</button>
  </nav>
+
 </header>
+
+<div id="globalSearchResults">
+ <button class="secondary" onclick="closeSearch()">← Back</button>
+ <h3>Search Results</h3>
+ <div id="globalSearchContent"></div>
+</div>
 
 <main>
 
@@ -522,20 +703,13 @@ footer{
 
  <p>Shop from trusted vendors in Daura. Discover products from different shops in one place.</p>
 
- <div class="search-box">
-  <input id="homeSearch" placeholder="Search products, shops, shoes, cakes, abaya..." oninput="searchHomeProducts()">
-  <button onclick="searchHomeProducts()">Search</button>
- </div>
-
  <div id="homeSearchResults"></div>
 
  <hr>
 
  <h2>Featured Products</h2>
 
- <p class="featured-intro">
-  Discover selected products from our trusted vendors.
- </p>
+ <p class="featured-intro">Discover selected products from our trusted vendors.</p>
 
  <div id="homeProducts" class="featured-grid">
   <p class="empty">Loading products...</p>
@@ -592,13 +766,10 @@ footer{
 <section id="login" class="panel">
 
  <h2>Login</h2>
-
  <label>Email</label>
  <input id="loginEmail" type="email" placeholder="Email address">
-
  <label>Password</label>
  <input id="loginPassword" type="password" placeholder="Password">
-
  <button onclick="loginUser()">Login</button>
  <button class="secondary" onclick="show('reset')">Forgot Password?</button>
 
@@ -608,17 +779,11 @@ footer{
 <section id="reset" class="panel">
 
  <h2>Reset Password</h2>
-
  <input id="resetEmail" type="email" placeholder="Enter your email">
-
  <button onclick="forgotPassword()">Send Reset Link</button>
-
  <hr>
-
  <h3>Set New Password</h3>
-
  <input id="newPassword" type="password" placeholder="New password">
-
  <button onclick="updatePassword()">Update Password</button>
 
 </section>
@@ -627,13 +792,9 @@ footer{
 <section id="account" class="panel">
 
  <h2>My Account</h2>
-
  <div id="accountDetails">Please login to view your account.</div>
-
  <hr>
-
  <h3>My Orders</h3>
-
  <div id="customerOrders"></div>
 
 </section>
@@ -642,7 +803,6 @@ footer{
 <section id="shopRegister" class="panel">
 
  <h2>Register Your Shop</h2>
-
  <p>Fill in your shop details to apply for vendor approval.</p>
 
  <label>Business Name</label>
@@ -676,7 +836,7 @@ footer{
 
 <section id="shops" class="panel">
 
- <h2>Our Shops</h2>
+ <h2>Shop by Category</h2>
 
  <p>Discover shops from trusted vendors. Visit any shop to see its products.</p>
 
@@ -710,13 +870,11 @@ footer{
 <section id="vendor" class="panel">
 
  <h2>Vendor Dashboard</h2>
-
  <div id="vendorStatus"></div>
 
  <div id="vendorContent" class="hidden">
 
   <hr>
-
   <h3>Add New Product</h3>
 
   <label>Product Name</label>
@@ -737,22 +895,18 @@ footer{
   <button onclick="addProduct()">Add Product</button>
 
   <hr>
-
   <h3>My Products</h3>
   <div id="myProducts"></div>
 
   <hr>
-
   <h3>Orders Received</h3>
   <div id="vendorOrders"></div>
 
   <hr>
-
   <h3>Commission Payments</h3>
   <div id="vendorCommission"></div>
 
   <hr>
-
   <h3>Update Shop Information</h3>
 
   <input id="editShopName" placeholder="Shop name">
@@ -770,11 +924,9 @@ footer{
 <section id="delivery" class="panel">
 
  <h2>Delivery Dashboard</h2>
-
  <div id="deliveryStatus"></div>
 
  <div id="deliveryContent" class="hidden">
-
   <label>Full Name</label>
   <input id="deliveryName" placeholder="Full name">
 
@@ -785,7 +937,6 @@ footer{
   <input id="deliveryLocation" placeholder="Your location">
 
   <button onclick="saveDelivery()">Submit Delivery Application</button>
-
  </div>
 
 </section>
@@ -794,28 +945,23 @@ footer{
 <section id="admin" class="panel">
 
  <h2>Administrator Dashboard</h2>
-
  <div id="adminStatus">Checking access...</div>
 
  <div id="adminContent" class="hidden">
 
   <hr>
-
   <h3>Vendor Applications</h3>
   <div id="adminShops"></div>
 
   <hr>
-
   <h3>Delivery Applications</h3>
   <div id="adminDeliveries"></div>
 
   <hr>
-
   <h3>Products</h3>
   <div id="adminProducts"></div>
 
   <hr>
-
   <h3>Commission Payments</h3>
   <div id="adminCommissions"></div>
 
@@ -824,6 +970,30 @@ footer{
 </section>
 
 </main>
+
+
+<div class="bottom-nav">
+ <button class="active-nav" onclick="show('home')">
+  <span class="nav-icon">⌂</span>
+  Home
+ </button>
+ <button onclick="show('shops');loadShops()">
+  <span class="nav-icon">▦</span>
+  Shops
+ </button>
+ <button onclick="show('account');loadAccount()">
+  <span class="nav-icon">♙</span>
+  Account
+ </button>
+ <button onclick="show('vendor');loadVendor()">
+  <span class="nav-icon">▤</span>
+  Vendor
+ </button>
+ <button onclick="show('login')">
+  <span class="nav-icon">⇥</span>
+  Login
+ </button>
+</div>
 
 
 <footer>
@@ -849,9 +1019,11 @@ let homeProducts=[];
 let approvedShops=[];
 
 
-/* GENERAL FUNCTIONS */
+/* GENERAL */
 
 function show(id){
+
+ closeSearch();
 
  document.querySelectorAll(".panel").forEach(p=>{
   p.classList.remove("active");
@@ -859,7 +1031,11 @@ function show(id){
 
  document.getElementById(id)?.classList.add("active");
 
- window.scrollTo({top:0,behavior:"auto"});
+ window.scrollTo(0,0);
+
+ document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.classList.remove("active-nav");
+ });
 
 }
 
@@ -867,7 +1043,6 @@ function show(id){
 function toast(m){
 
  const e=document.getElementById("toast");
-
  e.textContent=m;
  e.style.display="block";
 
@@ -909,10 +1084,7 @@ function imageFallback(v){
 
 function available(p){
 
- return Math.max(
-  0,
-  Number(p.stock||0)-Number(p.reserved_stock||0)
- );
+ return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0));
 
 }
 
@@ -930,9 +1102,7 @@ function whatsappNumber(raw){
 
  let n=String(raw||"").replace(/\D/g,"");
 
- if(n.startsWith("0")){
-  n="234"+n.slice(1);
- }
+ if(n.startsWith("0"))n="234"+n.slice(1);
 
  return n;
 
@@ -941,9 +1111,108 @@ function whatsappNumber(raw){
 
 function shopForProduct(p){
 
- return approvedShops.find(s=>
-  String(s.id)===String(p.shop_id)
- )||{};
+ return approvedShops.find(s=>String(s.id)===String(p.shop_id))||{};
+
+}
+
+
+/* SEARCH EXPERIENCE */
+
+function openSearch(){
+
+ const box=document.getElementById("globalSearchResults");
+
+ box.classList.add("active");
+
+ runGlobalSearch();
+
+}
+
+
+function closeSearch(){
+
+ document.getElementById("globalSearchResults").classList.remove("active");
+
+ document.activeElement?.blur?.();
+
+}
+
+
+function runGlobalSearch(){
+
+ const term=document.getElementById("globalSearch").value.trim().toLowerCase();
+
+ const box=document.getElementById("globalSearchContent");
+
+ if(!term){
+
+  box.innerHTML='<p class="empty">Search for products or shops.</p>';
+
+  return;
+
+ }
+
+ const products=homeProducts.filter(p=>{
+
+  const shop=shopForProduct(p);
+
+  return (p.product_name||p.name||"").toLowerCase().includes(term)||
+   (p.description||"").toLowerCase().includes(term)||
+   (shop.shop_name||"").toLowerCase().includes(term);
+
+ });
+
+ const shops=approvedShops.filter(s=>
+  (s.shop_name||"").toLowerCase().includes(term)||
+  (s.location||"").toLowerCase().includes(term)
+ );
+
+ box.innerHTML=`
+
+  <h4>Shops (${shops.length})</h4>
+
+  ${shops.map(s=>`
+
+   <div class="search-result-item" onclick="closeSearch();openShop('${s.id}')">
+
+    <img src="${esc(imageFallback(s.logo_url))}" alt="Shop">
+
+    <div>
+     <h4>${esc(s.shop_name)}</h4>
+     <p class="muted">${esc(s.location||"")}</p>
+    </div>
+
+   </div>
+
+  `).join("")}
+
+  <hr>
+
+  <h4>Products (${products.length})</h4>
+
+  ${products.map(p=>`
+
+   <div class="search-result-item">
+
+    <img src="${esc(imageFallback(p.image_url))}" alt="Product">
+
+    <div>
+     <h4>${esc(p.product_name||p.name||"Product")}</h4>
+     <p>${naira(p.price)}</p>
+     <small>${esc(shopForProduct(p).shop_name||"")}</small>
+    </div>
+
+    <button onclick="closeSearch();orderWhatsApp('${p.id}')">Order</button>
+
+   </div>
+
+  `).join("")}
+
+  ${!products.length&&!shops.length
+   ?'<p class="empty">No matching results found.</p>'
+   :""}
+
+ `;
 
 }
 
@@ -952,45 +1221,27 @@ function shopForProduct(p){
 
 function orderWhatsApp(productId){
 
- const p=homeProducts.find(x=>
-  String(x.id)===String(productId)
- );
+ const p=homeProducts.find(x=>String(x.id)===String(productId));
 
- if(!p){
-
-  return toast("Product information not found. Please refresh the page.");
-
- }
+ if(!p)return toast("Product information not found. Please refresh.");
 
  const shop=shopForProduct(p);
-
  const phone=whatsappNumber(shop.public_phone);
 
- if(!phone){
+ if(!phone)return toast("This shop has not added a WhatsApp phone number yet.");
 
-  return toast("This shop has not added a WhatsApp phone number yet.");
-
- }
-
- if(available(p)<=0){
-
-  return toast("This product is out of stock.");
-
- }
+ if(available(p)<=0)return toast("This product is out of stock.");
 
  const message=`Hello ${shop.shop_name||"Vendor"}, I want to order this product from Daura Vendors Online Mall:
 
-Product: ${p.product_name}
+Product: ${p.product_name||p.name}
 Price: ${naira(p.price)}
 Available stock: ${available(p)}
 Shop: ${shop.shop_name||""}
 
 Please confirm availability and delivery details.`;
 
- window.open(
-  "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
-  "_blank"
- );
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 
 }
 
@@ -1005,23 +1256,13 @@ async function registerUser(){
  const password=document.getElementById("regPassword").value;
  const type=document.getElementById("regAccountType").value;
 
- if(!name||!email||!phone||!password){
+ if(!name||!email||!phone||!password)return toast("Please fill in all fields.");
 
-  return toast("Please fill in all fields.");
-
- }
-
- if(password.length<6){
-
-  return toast("Password must be at least 6 characters.");
-
- }
+ if(password.length<6)return toast("Password must be at least 6 characters.");
 
  const {data,error}=await sb.auth.signUp({
-
   email,
   password,
-
   options:{
    data:{
     full_name:name,
@@ -1029,14 +1270,9 @@ async function registerUser(){
     account_type:type
    }
   }
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  if(data.user){
 
@@ -1068,25 +1304,15 @@ async function verifyOTP(){
  const email=document.getElementById("regEmail").value.trim();
  const token=document.getElementById("otpCode").value.trim();
 
- if(!token){
-
-  return toast("Enter the OTP code.");
-
- }
+ if(!token)return toast("Enter the OTP code.");
 
  const {data,error}=await sb.auth.verifyOtp({
-
   email,
   token,
   type:"signup"
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  currentUser=data.user;
 
@@ -1103,24 +1329,14 @@ async function resendOTP(){
 
  const email=document.getElementById("regEmail").value.trim();
 
- if(!email){
-
-  return toast("Enter your email first.");
-
- }
+ if(!email)return toast("Enter your email first.");
 
  const {error}=await sb.auth.resend({
-
   type:"signup",
   email
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Verification code requested. Check your email.");
 
@@ -1140,27 +1356,18 @@ async function ensureProfile(){
   .eq("id",currentUser.id)
   .maybeSingle();
 
- if(error){
-
-  console.log("Profile read:",error.message);
-
- }
+ if(error)console.log("Profile read:",error.message);
 
  if(data){
-
   myProfile=data;
-
   return;
-
  }
 
  const fallback={
-
   id:currentUser.id,
   full_name:meta.full_name||"",
   phone:meta.phone||"",
   role:meta.account_type||"customer"
-
  };
 
  const {data:created,error:createError}=await sb.from("profiles")
@@ -1169,45 +1376,27 @@ async function ensureProfile(){
   .maybeSingle();
 
  if(createError){
-
   console.log("Profile create:",createError.message);
-
   myProfile=fallback;
-
  }else{
-
   myProfile=created||fallback;
-
  }
 
 }
 
 
-/* LOGIN AND LOGOUT */
+/* LOGIN */
 
 async function loginUser(){
 
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
 
- if(!email||!password){
+ if(!email||!password)return toast("Enter email and password.");
 
-  return toast("Enter email and password.");
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
 
- }
-
- const {data,error}=await sb.auth.signInWithPassword({
-
-  email,
-  password
-
- });
-
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  currentUser=data.user;
 
@@ -1235,23 +1424,13 @@ async function forgotPassword(){
 
  const email=document.getElementById("resetEmail").value.trim();
 
- if(!email){
-
-  return toast("Enter your email.");
-
- }
+ if(!email)return toast("Enter your email.");
 
  const {error}=await sb.auth.resetPasswordForEmail(email,{
-
   redirectTo:location.origin+location.pathname
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Password reset link sent to your email.");
 
@@ -1262,19 +1441,11 @@ async function updatePassword(){
 
  const password=document.getElementById("newPassword").value;
 
- if(password.length<6){
-
-  return toast("Password must be at least 6 characters.");
-
- }
+ if(password.length<6)return toast("Password must be at least 6 characters.");
 
  const {error}=await sb.auth.updateUser({password});
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Password updated successfully.");
 
@@ -1288,29 +1459,19 @@ async function afterLogin(){
  if(!currentUser)return;
 
  await ensureProfile();
-
  await getMyShop();
-
  await loadAccount();
 
  const role=accountType();
 
  if(role==="vendor"){
-
   show("vendor");
-
   await loadVendor();
-
  }else if(role==="delivery"){
-
   show("delivery");
-
   await loadDelivery();
-
  }else{
-
   show("account");
-
  }
 
  toast("Welcome!");
@@ -1325,11 +1486,8 @@ async function loadAccount(){
  const box=document.getElementById("accountDetails");
 
  if(!currentUser){
-
   box.innerHTML="Please login to view your account.";
-
   return;
-
  }
 
  const meta=currentUser.user_metadata||{};
@@ -1337,11 +1495,8 @@ async function loadAccount(){
  box.innerHTML=`
 
   <p><b>Name:</b> ${esc(myProfile?.full_name||meta.full_name||"")}</p>
-
   <p><b>Email:</b> ${esc(currentUser.email)}</p>
-
   <p><b>Phone:</b> ${esc(myProfile?.phone||meta.phone||"")}</p>
-
   <p><b>Account Type:</b> ${esc(accountType())}</p>
 
   ${accountType()==="vendor"&&!myShop
@@ -1360,25 +1515,15 @@ async function loadAccount(){
 
 async function uploadPublic(bucket,file){
 
- const ext=(file.name.split(".").pop()||"jpg")
-  .replace(/[^a-zA-Z0-9]/g,"");
+ const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
 
  const path=currentUser.id+"/"+Date.now()+"."+ext;
 
- const {error}=await sb.storage.from(bucket).upload(
-
-  path,
-  file,
-  {upsert:true}
-
- );
+ const {error}=await sb.storage.from(bucket).upload(path,file,{upsert:true});
 
  if(error){
-
   toast(error.message);
-
   return null;
-
  }
 
  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
@@ -1390,78 +1535,49 @@ async function uploadPublic(bucket,file){
 
 async function saveShop(){
 
- if(!currentUser){
+ if(!currentUser)return toast("Please login first.");
 
-  return toast("Please login first.");
-
- }
-
- if(accountType()!=="vendor"){
-
-  return toast("Please register as a vendor first.");
-
- }
+ if(accountType()!=="vendor")return toast("Please register as a vendor first.");
 
  const name=document.getElementById("shopName").value.trim();
  const loc=document.getElementById("shopLocation").value.trim();
  const phone=document.getElementById("shopPhone").value.trim();
  const description=document.getElementById("shopDescription").value.trim();
 
- if(!name||!loc||!phone){
-
-  return toast("Enter your business name, location and phone.");
-
- }
+ if(!name||!loc||!phone)return toast("Enter your business name, location and phone.");
 
  await getMyShop();
 
- if(myShop){
-
-  return toast("You already have a shop application.");
-
- }
+ if(myShop)return toast("You already have a shop application.");
 
  let logo_url=null;
 
  const file=document.getElementById("shopLogo").files[0];
 
  if(file){
-
   logo_url=await uploadPublic("shop-logos",file);
-
   if(!logo_url)return;
-
  }
 
  const {error}=await sb.from("shops").insert({
-
   owner_id:currentUser.id,
   shop_name:name,
   location:loc,
   public_phone:phone,
   description,
-
   bank_name:document.getElementById("shopBank").value.trim(),
   bank_account_name:document.getElementById("shopAccountName").value.trim(),
   bank_account_number:document.getElementById("shopAccountNumber").value.trim(),
-
   logo_url,
   status:"pending"
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Shop application submitted. Await admin approval.");
 
  await getMyShop();
-
  show("vendor");
-
  await loadVendor();
 
 }
@@ -1470,11 +1586,8 @@ async function saveShop(){
 async function getMyShop(){
 
  if(!currentUser){
-
   myShop=null;
-
   return null;
-
  }
 
  const {data,error}=await sb.from("shops")
@@ -1484,13 +1597,9 @@ async function getMyShop(){
   .limit(1);
 
  if(error){
-
   console.log("My shop error:",error.message);
-
   myShop=null;
-
   return null;
-
  }
 
  myShop=data?.[0]||null;
@@ -1508,35 +1617,23 @@ async function loadVendor(){
  const content=document.getElementById("vendorContent");
 
  if(!currentUser){
-
   status.textContent="Please login first.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  if(accountType()!=="vendor"){
-
   status.textContent="This dashboard is for vendor accounts only.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  await getMyShop();
 
  if(!myShop){
-
   status.innerHTML='<p>You have not registered a shop yet.</p><button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>';
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  if(myShop.status!=="approved"){
@@ -1551,17 +1648,14 @@ async function loadVendor(){
     </span>
    </p>
 
-   <p>
-    ${myShop.status==="rejected"
-     ?"Your application was rejected. Please contact the administrator."
-     :"Your shop application is waiting for administrator approval."
-    }
-   </p>
+   <p>${myShop.status==="rejected"
+    ?"Your application was rejected. Please contact the administrator."
+    :"Your shop application is waiting for administrator approval."
+   }</p>
 
   `;
 
   content.classList.add("hidden");
-
   return;
 
  }
@@ -1569,7 +1663,6 @@ async function loadVendor(){
  status.innerHTML=`
 
   <h3>${esc(myShop.shop_name)}</h3>
-
   <span class="badge green">Approved Vendor</span>
 
  `;
@@ -1582,9 +1675,7 @@ async function loadVendor(){
  document.getElementById("editShopDescription").value=myShop.description||"";
 
  await loadMyProducts();
-
  await loadVendorOrders();
-
  await loadCommission();
 
 }
@@ -1592,34 +1683,23 @@ async function loadVendor(){
 
 async function updateShop(){
 
- if(!myShop){
-
-  return toast("Shop not found.");
-
- }
+ if(!myShop)return toast("Shop not found.");
 
  const {error}=await sb.from("shops")
   .update({
-
    shop_name:document.getElementById("editShopName").value.trim(),
    location:document.getElementById("editShopLocation").value.trim(),
    public_phone:document.getElementById("editShopPhone").value.trim(),
    description:document.getElementById("editShopDescription").value.trim()
-
   })
   .eq("id",myShop.id)
   .eq("owner_id",currentUser.id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Shop information updated.");
 
  await getMyShop();
-
  await loadPublicData();
 
 }
@@ -1629,17 +1709,9 @@ async function updateShop(){
 
 async function addProduct(){
 
- if(!currentUser){
+ if(!currentUser)return toast("Please login first.");
 
-  return toast("Please login first.");
-
- }
-
- if(!myShop||myShop.status!=="approved"){
-
-  return toast("Your shop must be approved first.");
-
- }
+ if(!myShop||myShop.status!=="approved")return toast("Your shop must be approved first.");
 
  const name=document.getElementById("productName").value.trim();
  const description=document.getElementById("productDescription").value.trim();
@@ -1648,23 +1720,17 @@ async function addProduct(){
  const file=document.getElementById("productImage").files[0];
 
  if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0){
-
   return toast("Enter valid product details.");
-
  }
 
  let image_url=null;
 
  if(file){
-
   image_url=await uploadPublic("Product-images",file);
-
   if(!image_url)return;
-
  }
 
  const {error}=await sb.from("products").insert({
-
   owner_id:currentUser.id,
   shop_id:myShop.id,
   name:name,
@@ -1674,31 +1740,17 @@ async function addProduct(){
   stock:stock,
   image_url:image_url,
   status:"active"
-
  });
 
- if(error){
-
-  return toast("Product upload error: "+error.message);
-
- }
+ if(error)return toast("Product upload error: "+error.message);
 
  toast("Product added successfully.");
 
- [
-  "productName",
-  "productDescription",
-  "productPrice",
-  "productStock",
-  "productImage"
- ].forEach(id=>{
-
+ ["productName","productDescription","productPrice","productStock","productImage"].forEach(id=>{
   document.getElementById(id).value="";
-
  });
 
  await loadMyProducts();
-
  await loadPublicData();
 
 }
@@ -1716,19 +1768,13 @@ async function loadMyProducts(){
  const box=document.getElementById("myProducts");
 
  if(error){
-
   box.innerHTML=esc(error.message);
-
   return;
-
  }
 
  if(!data?.length){
-
   box.innerHTML='<p class="empty">No products added yet.</p>';
-
   return;
-
  }
 
  box.innerHTML=data.map(p=>`
@@ -1736,24 +1782,16 @@ async function loadMyProducts(){
   <div class="order-box">
 
    <b>${esc(p.product_name||p.name||"Product")}</b>
-
    <p>${esc(p.description||"")}</p>
-
    <p>${naira(p.price)} | Stock: ${Number(p.stock||0)}</p>
 
-   <span class="badge ${p.status==="active"?"green":"red"}">
-    ${esc(p.status)}
-   </span>
+   <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span>
 
    <div class="actions">
 
-    <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">
-     Update Stock
-    </button>
+    <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">Update Stock</button>
 
-    <button class="danger" onclick="deleteProduct('${p.id}')">
-     Remove Product
-    </button>
+    <button class="danger" onclick="deleteProduct('${p.id}')">Remove Product</button>
 
    </div>
 
@@ -1766,11 +1804,7 @@ async function loadMyProducts(){
 
 async function updateStock(id,old){
 
- if(!myShop){
-
-  return toast("Shop not found.");
-
- }
+ if(!myShop)return toast("Shop not found.");
 
  const value=prompt("Enter new stock quantity:",old);
 
@@ -1778,27 +1812,18 @@ async function updateStock(id,old){
 
  const stock=Number(value);
 
- if(!Number.isInteger(stock)||stock<0){
-
-  return toast("Enter a valid stock quantity.");
-
- }
+ if(!Number.isInteger(stock)||stock<0)return toast("Enter a valid stock quantity.");
 
  const {error}=await sb.from("products")
   .update({stock})
   .eq("id",id)
   .eq("shop_id",myShop.id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Stock updated.");
 
  await loadMyProducts();
-
  await loadPublicData();
 
 }
@@ -1815,22 +1840,17 @@ async function deleteProduct(id){
   .eq("id",id)
   .eq("shop_id",myShop.id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Product removed from marketplace.");
 
  await loadMyProducts();
-
  await loadPublicData();
 
 }
 
 
-/* LOAD PUBLIC SHOPS AND PRODUCTS */
+/* PUBLIC DATA */
 
 async function loadPublicData(){
 
@@ -1838,7 +1858,6 @@ async function loadPublicData(){
  const homeShopsBox=document.getElementById("homeShops");
 
  homeBox.innerHTML='<p class="empty">Loading products...</p>';
-
  homeShopsBox.innerHTML='<p class="empty">Loading shops...</p>';
 
  const {data:shops,error:shopError}=await sb.from("shops")
@@ -1852,15 +1871,13 @@ async function loadPublicData(){
 
   homeShopsBox.innerHTML="Unable to load shops: "+esc(shopError.message);
 
-  document.getElementById("shopsList").innerHTML=
-   "Unable to load shops: "+esc(shopError.message);
+  document.getElementById("shopsList").innerHTML="Unable to load shops: "+esc(shopError.message);
 
  }else{
 
   approvedShops=(shops||[]).filter(s=>s.shop_name);
 
   renderHomeShops();
-
   renderShops();
 
  }
@@ -1873,70 +1890,51 @@ async function loadPublicData(){
  if(productError){
 
   homeProducts=[];
-
   homeBox.innerHTML="Unable to load products: "+esc(productError.message);
 
   return;
 
  }
 
- const shopIds=new Set(
-  approvedShops.map(s=>String(s.id))
- );
+ const shopIds=new Set(approvedShops.map(s=>String(s.id)));
 
- homeProducts=(products||[]).filter(p=>
-  shopIds.has(String(p.shop_id))
- );
+ homeProducts=(products||[]).filter(p=>shopIds.has(String(p.shop_id)));
 
  renderHomeProducts();
-
  searchHomeProducts();
 
 }
 
 
-/* FEATURED PRODUCT CARD */
-
 function featuredProductCard(p){
 
  const shop=shopForProduct(p);
-
  const stock=available(p);
 
  return `
 
   <div class="featured-card">
 
-   <img
-    class="featured-image"
+   <img class="featured-image"
     src="${esc(imageFallback(p.image_url))}"
     alt="${esc(p.product_name||p.name||"Product")}"
-    onerror="this.src='https://placehold.co/400x300?text=Product'"
-   >
+    onerror="this.src='https://placehold.co/400x300?text=Product'">
 
    <div class="featured-content">
 
-    <span class="featured-label">FEATURED PRODUCT</span>
+    <span class="featured-label">DAURA VENDORS</span>
 
-    <h3 class="featured-name">
-     ${esc(p.product_name||p.name||"Product")}
-    </h3>
+    <h3 class="featured-name">${esc(p.product_name||p.name||"Product")}</h3>
 
     <div class="featured-price">${naira(p.price)}</div>
 
-    <p class="featured-description">
-     ${esc(p.description||"")}
-    </p>
+    <p class="featured-description">${esc(p.description||"")}</p>
 
-    <p class="featured-seller">
-     Sold by: <b>${esc(shop.shop_name||"Daura Vendor")}</b>
-    </p>
+    <p class="featured-seller">Sold by: <b>${esc(shop.shop_name||"Daura Vendor")}</b></p>
 
-    <button
-     class="featured-order"
+    <button class="featured-order"
      onclick="orderWhatsApp('${p.id}')"
-     ${stock<=0?"disabled":""}
-    >
+     ${stock<=0?"disabled":""}>
      ${stock<=0?"Out of Stock":"View & Order"}
     </button>
 
@@ -1960,7 +1958,7 @@ function renderHomeProducts(){
 }
 
 
-/* HOME SHOPS */
+/* SHOP CARDS */
 
 function shopCard(s){
 
@@ -1968,14 +1966,15 @@ function shopCard(s){
 
   <div class="shop-card">
 
-   <img
-    class="shop-logo"
+   <img class="shop-logo"
     src="${esc(imageFallback(s.logo_url))}"
     alt="${esc(s.shop_name)}"
     onerror="this.src='https://placehold.co/100x100?text=Shop'"
-   >
+    onclick="openShop('${s.id}')">
 
-   <h3>${esc(s.shop_name)}</h3>
+   <h3 onclick="openShop('${s.id}')" style="cursor:pointer">
+    ${esc(s.shop_name)}
+   </h3>
 
    <p class="muted">${esc(s.location||"")}</p>
 
@@ -1993,21 +1992,15 @@ function renderHomeShops(){
  const box=document.getElementById("homeShops");
 
  box.innerHTML=approvedShops.length
-  ?approvedShops.slice(0,6).map(shopCard).join("")
+  ?approvedShops.slice(0,12).map(shopCard).join("")
   :'<p class="empty">No approved shops yet.</p>';
 
 }
 
 
-/* SHOPS PAGE */
-
 async function loadShops(){
 
- if(!approvedShops.length){
-
-  await loadPublicData();
-
- }
+ if(!approvedShops.length)await loadPublicData();
 
  renderShops();
 
@@ -2020,18 +2013,12 @@ function renderShops(){
 
  if(!box)return;
 
- const term=(document.getElementById("shopsSearch")?.value||"")
-  .trim()
-  .toLowerCase();
+ const term=(document.getElementById("shopsSearch")?.value||"").trim().toLowerCase();
 
  const filtered=approvedShops.filter(s=>
-
   !term||
-
   (s.shop_name||"").toLowerCase().includes(term)||
-
   (s.location||"").toLowerCase().includes(term)
-
  );
 
  box.innerHTML=filtered.length
@@ -2041,22 +2028,15 @@ function renderShops(){
 }
 
 
-/* HOME SEARCH */
-
 function searchHomeProducts(){
 
- const term=(document.getElementById("homeSearch")?.value||"")
-  .trim()
-  .toLowerCase();
+ const term=(document.getElementById("globalSearch")?.value||"").trim().toLowerCase();
 
  const box=document.getElementById("homeSearchResults");
 
  if(!term){
-
   box.innerHTML="";
-
   return;
-
  }
 
  const results=homeProducts.filter(p=>{
@@ -2074,12 +2054,10 @@ function searchHomeProducts(){
   <h3>Search Results (${results.length})</h3>
 
   <div class="featured-grid">
-
    ${results.length
     ?results.map(featuredProductCard).join("")
     :'<p class="empty">No matching products found.</p>'
    }
-
   </div>
 
  `;
@@ -2093,11 +2071,8 @@ async function openShop(id){
 
  show("shopView");
 
- document.getElementById("shopDetails").innerHTML=
-  '<p class="empty">Loading shop...</p>';
-
- document.getElementById("shopProducts").innerHTML=
-  '<p class="empty">Loading products...</p>';
+ document.getElementById("shopDetails").innerHTML='<p class="empty">Loading shop...</p>';
+ document.getElementById("shopProducts").innerHTML='<p class="empty">Loading products...</p>';
 
  const {data:shop,error}=await sb.from("shops")
   .select("*")
@@ -2106,41 +2081,27 @@ async function openShop(id){
   .maybeSingle();
 
  if(error){
-
   document.getElementById("shopDetails").innerHTML=esc(error.message);
-
   return;
-
  }
 
  if(!shop){
-
-  document.getElementById("shopDetails").innerHTML=
-   '<p class="empty">Shop not found or not approved.</p>';
-
+  document.getElementById("shopDetails").innerHTML='<p class="empty">Shop not found or not approved.</p>';
   return;
-
  }
 
  document.getElementById("shopDetails").innerHTML=`
 
   <div class="shop-card">
 
-   <img
-    class="shop-logo"
+   <img class="shop-logo"
     src="${esc(imageFallback(shop.logo_url))}"
-    onerror="this.src='https://placehold.co/100x100?text=Shop'"
-   >
+    onerror="this.src='https://placehold.co/100x100?text=Shop'">
 
    <h2>${esc(shop.shop_name)}</h2>
-
    <p>${esc(shop.location||"")}</p>
-
    <p>${esc(shop.description||"")}</p>
-
-   <p class="muted">
-    WhatsApp: ${esc(shop.public_phone||"Not provided")}
-   </p>
+   <p class="muted">WhatsApp: ${esc(shop.public_phone||"Not provided")}</p>
 
   </div>
 
@@ -2153,31 +2114,18 @@ async function openShop(id){
   .order("created_at",{ascending:false});
 
  if(productError){
-
-  document.getElementById("shopProducts").innerHTML=
-   esc(productError.message);
-
+  document.getElementById("shopProducts").innerHTML=esc(productError.message);
   return;
-
  }
 
  const products=data||[];
 
  products.forEach(p=>{
 
-  const existing=homeProducts.findIndex(x=>
-   String(x.id)===String(p.id)
-  );
+  const existing=homeProducts.findIndex(x=>String(x.id)===String(p.id));
 
-  if(existing>=0){
-
-   homeProducts[existing]=p;
-
-  }else{
-
-   homeProducts.push(p);
-
-  }
+  if(existing>=0)homeProducts[existing]=p;
+  else homeProducts.push(p);
 
  });
 
@@ -2202,11 +2150,8 @@ async function loadCustomerOrders(){
  const box=document.getElementById("customerOrders");
 
  if(error){
-
   box.innerHTML=esc(error.message);
-
   return;
-
  }
 
  box.innerHTML=data?.length
@@ -2215,11 +2160,8 @@ async function loadCustomerOrders(){
    <div class="order-box">
 
     <b>Order ID: ${esc(o.id)}</b>
-
     <p>Total: ${naira(o.total_amount||o.total||0)}</p>
-
     <p>Status: ${esc(o.status||"Pending")}</p>
-
     <p>Payment: ${esc(o.payment_status||"Pending")}</p>
 
    </div>
@@ -2230,19 +2172,15 @@ async function loadCustomerOrders(){
 }
 
 
-/* VENDOR ORDERS */
-
 async function loadVendorOrders(){
 
- const box=document.getElementById("vendorOrders");
-
- box.innerHTML=
+ document.getElementById("vendorOrders").innerHTML=
   '<p class="empty">New product orders are handled directly through WhatsApp messages to your shop.</p>';
 
 }
 
 
-/* COMMISSION PAYMENTS */
+/* COMMISSION */
 
 async function loadCommission(){
 
@@ -2256,22 +2194,16 @@ async function loadCommission(){
  const box=document.getElementById("vendorCommission");
 
  if(error){
-
   box.innerHTML=esc(error.message);
-
   return;
-
  }
 
  box.innerHTML=data?.length
   ?data.map(p=>`
 
    <div class="order-box">
-
     <b>${naira(p.amount)}</b>
-
     <p>Status: ${esc(p.status)}</p>
-
    </div>
 
   `).join("")
@@ -2280,15 +2212,10 @@ async function loadCommission(){
  box.innerHTML+=`
 
   <hr>
-
   <h4>Submit Commission Payment</h4>
-
   <input id="commissionAmount" type="number" placeholder="Amount paid">
-
   <input id="commissionReference" placeholder="Payment reference">
-
   <input id="commissionReceipt" type="file" accept="image/*,.pdf">
-
   <button onclick="submitCommission()">Submit Payment</button>
 
  `;
@@ -2298,43 +2225,27 @@ async function loadCommission(){
 
 async function submitCommission(){
 
- if(!currentUser){
-
-  return toast("Login first.");
-
- }
+ if(!currentUser)return toast("Login first.");
 
  const amount=Number(document.getElementById("commissionAmount").value);
-
  const reference=document.getElementById("commissionReference").value.trim();
-
  const file=document.getElementById("commissionReceipt").files[0];
 
- if(amount<=0||!file){
-
-  return toast("Enter amount and upload receipt.");
-
- }
+ if(amount<=0||!file)return toast("Enter amount and upload receipt.");
 
  const receipt_url=await uploadPublic("payment-proofs",file);
 
  if(!receipt_url)return;
 
  const {error}=await sb.from("commission_payments").insert({
-
   vendor_id:currentUser.id,
   amount,
   receipt_url,
   payment_reference:reference,
   status:"pending"
-
  });
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Commission payment submitted.");
 
@@ -2343,32 +2254,23 @@ async function submitCommission(){
 }
 
 
-/* DELIVERY AGENT */
+/* DELIVERY */
 
 async function loadDelivery(){
 
  const status=document.getElementById("deliveryStatus");
-
  const content=document.getElementById("deliveryContent");
 
  if(!currentUser){
-
   status.textContent="Please login first.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  if(accountType()!=="delivery"){
-
   status.textContent="This dashboard is for delivery agent accounts only.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  const {data,error}=await sb.from("delivery_men")
@@ -2377,40 +2279,31 @@ async function loadDelivery(){
   .maybeSingle();
 
  if(error){
-
   status.innerHTML="Unable to load delivery details: "+esc(error.message);
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  if(data){
 
   document.getElementById("deliveryName").value=data.full_name||"";
-
   document.getElementById("deliveryPhone").value=data.phone||"";
-
   document.getElementById("deliveryLocation").value=data.location||"";
 
   status.innerHTML=`
 
    <p>Application status:
-
     <span class="badge ${
      data.status==="approved"?"green":
      data.status==="rejected"?"red":"yellow"
     }">${esc(data.status||"pending")}</span>
-
    </p>
 
-   <p>${
-    data.status==="approved"
-     ?"Your delivery account has been approved."
-     :data.status==="rejected"
-      ?"Your application was rejected. Contact the administrator."
-      :"Your application is waiting for administrator approval."
+   <p>${data.status==="approved"
+    ?"Your delivery account has been approved."
+    :data.status==="rejected"
+     ?"Your application was rejected. Contact the administrator."
+     :"Your application is waiting for administrator approval."
    }</p>
 
   `;
@@ -2428,46 +2321,24 @@ async function loadDelivery(){
 
 async function saveDelivery(){
 
- if(!currentUser){
+ if(!currentUser)return toast("Please login first.");
 
-  return toast("Please login first.");
-
- }
-
- if(accountType()!=="delivery"){
-
-  return toast("Please register as a delivery agent.");
-
- }
+ if(accountType()!=="delivery")return toast("Please register as a delivery agent.");
 
  const payload={
-
   user_id:currentUser.id,
-
   full_name:document.getElementById("deliveryName").value.trim(),
-
   phone:document.getElementById("deliveryPhone").value.trim(),
-
   location:document.getElementById("deliveryLocation").value.trim(),
-
   status:"pending"
-
  };
 
- if(!payload.full_name||!payload.phone||!payload.location){
-
-  return toast("Fill in all delivery details.");
-
- }
+ if(!payload.full_name||!payload.phone||!payload.location)return toast("Fill in all delivery details.");
 
  const {error}=await sb.from("delivery_men")
   .upsert(payload,{onConflict:"user_id"});
 
- if(error){
-
-  return toast("Delivery registration error: "+error.message);
-
- }
+ if(error)return toast("Delivery registration error: "+error.message);
 
  toast("Delivery application submitted. Await admin approval.");
 
@@ -2488,11 +2359,8 @@ async function isAdmin(){
   .maybeSingle();
 
  if(error){
-
   console.error("Admin check:",error.message);
-
   return false;
-
  }
 
  return !!data;
@@ -2503,40 +2371,27 @@ async function isAdmin(){
 async function loadAdmin(){
 
  const status=document.getElementById("adminStatus");
-
  const content=document.getElementById("adminContent");
 
  if(!currentUser){
-
   status.textContent="Please login first.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
  if(!await isAdmin()){
-
   status.textContent="Access denied. Administrator only.";
-
   content.classList.add("hidden");
-
   return;
-
  }
 
- status.innerHTML=
-  '<span class="badge green">Administrator Access Granted</span>';
+ status.innerHTML='<span class="badge green">Administrator Access Granted</span>';
 
  content.classList.remove("hidden");
 
  await loadAdminShops();
-
  await loadAdminDeliveries();
-
  await loadAdminProducts();
-
  await loadAdminCommissions();
 
 }
@@ -2558,11 +2413,8 @@ async function loadAdminShops(){
   box.innerHTML=`
 
    <div class="notice">
-
     Unable to load vendor applications: ${esc(error.message)}
-
     <p>Check shops SELECT permission in Supabase.</p>
-
    </div>
 
   `;
@@ -2574,17 +2426,13 @@ async function loadAdminShops(){
  const shops=data||[];
 
  const pending=shops.filter(s=>s.status==="pending");
-
  const approved=shops.filter(s=>s.status==="approved");
 
  box.innerHTML=`
 
   <div class="notice">
-
    Pending applications: <b>${pending.length}</b><br>
-
    Approved shops: <b>${approved.length}</b>
-
   </div>
 
   ${shops.length?shops.map(s=>`
@@ -2593,21 +2441,15 @@ async function loadAdminShops(){
 
     <div class="shop-card">
 
-     <img
-      class="shop-logo"
+     <img class="shop-logo"
       src="${esc(imageFallback(s.logo_url))}"
-      onerror="this.src='https://placehold.co/100x100?text=Shop'"
-     >
+      onerror="this.src='https://placehold.co/100x100?text=Shop'">
 
      <b>${esc(s.shop_name)}</b>
-
      <p>${esc(s.location||"")}</p>
-
      <p>${esc(s.public_phone||"")}</p>
 
-     <span class="badge ${s.status==="approved"?"green":"yellow"}">
-      ${esc(s.status)}
-     </span>
+     <span class="badge ${s.status==="approved"?"green":"yellow"}">${esc(s.status)}</span>
 
     </div>
 
@@ -2616,21 +2458,11 @@ async function loadAdminShops(){
     <div class="actions">
 
      ${s.status==="pending"
-
       ?`
-
-       <button class="green" onclick="reviewShop('${s.id}','approved')">
-        Approve
-       </button>
-
-       <button class="danger" onclick="reviewShop('${s.id}','rejected')">
-        Reject
-       </button>
-
+       <button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>
+       <button class="danger" onclick="reviewShop('${s.id}','rejected')">Reject</button>
       `
-
       :"<span class='badge green'>Already approved</span>"
-
      }
 
     </div>
@@ -2656,11 +2488,7 @@ async function reviewShop(id,status){
    .update({status:"inactive"})
    .eq("shop_id",id);
 
-  if(e){
-
-   return toast("Unable to disable products: "+e.message);
-
-  }
+  if(e)return toast("Unable to disable products: "+e.message);
 
  }
 
@@ -2668,11 +2496,7 @@ async function reviewShop(id,status){
   .update({status})
   .eq("id",id);
 
- if(error){
-
-  return toast("Unable to update shop: "+error.message);
-
- }
+ if(error)return toast("Unable to update shop: "+error.message);
 
  if(status==="approved"){
 
@@ -2680,11 +2504,7 @@ async function reviewShop(id,status){
    .update({status:"active"})
    .eq("shop_id",id);
 
-  if(e){
-
-   toast("Shop approved, but products could not be restored: "+e.message);
-
-  }
+  if(e)toast("Shop approved, but products could not be restored: "+e.message);
 
  }
 
@@ -2693,9 +2513,7 @@ async function reviewShop(id,status){
   :"Vendor rejected and hidden from shops.");
 
  await loadAdminShops();
-
  await loadAdminProducts();
-
  await loadPublicData();
 
 }
@@ -2712,11 +2530,8 @@ async function loadAdminDeliveries(){
   .order("user_id",{ascending:false});
 
  if(error){
-
   box.innerHTML="Unable to load delivery applications: "+esc(error.message);
-
   return;
-
  }
 
  box.innerHTML=data?.length
@@ -2725,9 +2540,7 @@ async function loadAdminDeliveries(){
    <div class="order-box">
 
     <b>${esc(d.full_name)}</b>
-
     <p>Phone: ${esc(d.phone)}</p>
-
     <p>Location: ${esc(d.location)}</p>
 
     <span class="badge ${
@@ -2737,13 +2550,8 @@ async function loadAdminDeliveries(){
 
     <div class="actions">
 
-     <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">
-      Approve
-     </button>
-
-     <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">
-      Reject
-     </button>
+     <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">Approve</button>
+     <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">Reject</button>
 
     </div>
 
@@ -2763,11 +2571,7 @@ async function reviewDelivery(id,status){
   .update({status})
   .eq("user_id",id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Delivery application updated.");
 
@@ -2787,18 +2591,13 @@ async function loadAdminProducts(){
   .order("created_at",{ascending:false});
 
  if(error){
-
   box.innerHTML=esc(error.message);
-
   return;
-
  }
 
  const products=data||[];
 
- const shopIds=[
-  ...new Set(products.map(p=>p.shop_id).filter(Boolean))
- ];
+ const shopIds=[...new Set(products.map(p=>p.shop_id).filter(Boolean))];
 
  let shopMap={};
 
@@ -2809,9 +2608,7 @@ async function loadAdminProducts(){
    .in("id",shopIds);
 
   (shops||[]).forEach(s=>{
-
    shopMap[s.id]=s.shop_name;
-
   });
 
  }
@@ -2822,22 +2619,15 @@ async function loadAdminProducts(){
    <div class="order-box">
 
     <b>${esc(p.product_name||p.name||"Product")}</b>
-
     <p>Shop: ${esc(shopMap[p.shop_id]||"")}</p>
-
     <p>Price: ${naira(p.price)}</p>
-
     <p>Stock: ${Number(p.stock||0)}</p>
 
     <p>Status:
-     <span class="badge ${p.status==="active"?"green":"red"}">
-      ${esc(p.status)}
-     </span>
+     <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span>
     </p>
 
-    <button class="danger" onclick="adminDeleteProduct('${p.id}')">
-     Remove Product
-    </button>
+    <button class="danger" onclick="adminDeleteProduct('${p.id}')">Remove Product</button>
 
    </div>
 
@@ -2855,16 +2645,11 @@ async function adminDeleteProduct(id){
   .update({status:"inactive"})
   .eq("id",id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Product removed.");
 
  await loadAdminProducts();
-
  await loadPublicData();
 
 }
@@ -2881,11 +2666,8 @@ async function loadAdminCommissions(){
  const box=document.getElementById("adminCommissions");
 
  if(error){
-
   box.innerHTML=esc(error.message);
-
   return;
-
  }
 
  box.innerHTML=data?.length
@@ -2894,11 +2676,8 @@ async function loadAdminCommissions(){
    <div class="order-box">
 
     <b>Vendor: ${esc(p.vendor_id)}</b>
-
     <p>Amount: ${naira(p.amount)}</p>
-
     <p>Reference: ${esc(p.payment_reference||"")}</p>
-
     <p>Status: ${esc(p.status)}</p>
 
     ${p.receipt_url
@@ -2906,13 +2685,8 @@ async function loadAdminCommissions(){
      :""
     }
 
-    <button class="green" onclick="reviewCommission('${p.id}','approved')">
-     Approve
-    </button>
-
-    <button class="danger" onclick="reviewCommission('${p.id}','rejected')">
-     Reject
-    </button>
+    <button class="green" onclick="reviewCommission('${p.id}','approved')">Approve</button>
+    <button class="danger" onclick="reviewCommission('${p.id}','rejected')">Reject</button>
 
    </div>
 
@@ -2928,19 +2702,13 @@ async function reviewCommission(id,status){
 
  const {error}=await sb.from("commission_payments")
   .update({
-
    status,
    reviewed_at:new Date().toISOString(),
    reviewed_by:currentUser.id
-
   })
   .eq("id",id);
 
- if(error){
-
-  return toast(error.message);
-
- }
+ if(error)return toast(error.message);
 
  toast("Commission status updated.");
 
@@ -2954,38 +2722,16 @@ async function reviewCommission(id,status){
 (function(){
 
  const actions=[
-
-  "registerUser",
-  "verifyOTP",
-  "resendOTP",
-  "loginUser",
-  "logout",
-  "forgotPassword",
-  "updatePassword",
-  "saveShop",
-  "addProduct",
-  "updateShop",
-  "updateStock",
-  "deleteProduct",
-  "loadVendor",
-  "loadDelivery",
-  "saveDelivery",
-  "loadAdmin",
-  "loadShops",
-  "openShop",
-  "submitCommission",
-  "reviewShop",
-  "reviewDelivery",
-  "adminDeleteProduct",
-  "reviewCommission",
-  "loadAccount"
-
+  "registerUser","verifyOTP","resendOTP","loginUser","logout",
+  "forgotPassword","updatePassword","saveShop","addProduct",
+  "updateShop","updateStock","deleteProduct","loadVendor",
+  "loadDelivery","saveDelivery","loadAdmin","loadShops",
+  "openShop","submitCommission","reviewShop","reviewDelivery",
+  "adminDeleteProduct","reviewCommission","loadAccount"
  ];
 
  let clickedButton=null;
-
  let clickedAt=0;
-
  let executingButton=null;
 
  document.addEventListener("click",function(event){
@@ -2995,7 +2741,6 @@ async function reviewCommission(id,status){
   if(!button)return;
 
   clickedButton=button;
-
   clickedAt=Date.now();
 
  },true);
@@ -3009,42 +2754,25 @@ async function reviewCommission(id,status){
   window[name]=async function(...args){
 
    const button=executingButton||
-    (
-     clickedButton&&Date.now()-clickedAt<1500
-      ?clickedButton
-      :null
-    );
+    (clickedButton&&Date.now()-clickedAt<1500?clickedButton:null);
 
-   if(!button){
-
-    return await original.apply(this,args);
-
-   }
+   if(!button)return await original.apply(this,args);
 
    if(button.dataset.dvBusy==="true"){
 
-    if(executingButton===button){
-
-     return await original.apply(this,args);
-
-    }
+    if(executingButton===button)return await original.apply(this,args);
 
     return;
 
    }
 
    const oldHTML=button.innerHTML;
-
    const previousExecutingButton=executingButton;
 
    executingButton=button;
-
    button.dataset.dvBusy="true";
-
    button.disabled=true;
-
-   button.innerHTML=
-    '<span class="button-spinner"></span> Loading...';
+   button.innerHTML='<span class="button-spinner"></span> Loading...';
 
    try{
 
@@ -3053,24 +2781,17 @@ async function reviewCommission(id,status){
    }catch(error){
 
     console.error(name,error);
-
     toast("Something went wrong. Please try again.");
 
    }finally{
 
     button.disabled=false;
-
-    button.dataset.dvBusy="false";
-
+    delete button.dataset.dvBusy;
     button.innerHTML=oldHTML;
 
     executingButton=previousExecutingButton;
 
-    if(clickedButton===button){
-
-     clickedButton=null;
-
-    }
+    if(clickedButton===button)clickedButton=null;
 
    }
 
@@ -3081,24 +2802,19 @@ async function reviewCommission(id,status){
 })();
 
 
-/* START APPLICATION */
+/* INITIALIZE */
 
 async function initialize(){
 
  const {data,error}=await sb.auth.getSession();
 
- if(error){
-
-  console.log("Session error:",error.message);
-
- }
+ if(error)console.log("Session error:",error.message);
 
  if(data?.session){
 
   currentUser=data.session.user;
 
   await ensureProfile();
-
   await getMyShop();
 
  }
@@ -3118,6 +2834,7 @@ sb.auth.onAuthStateChange((event,session)=>{
 initialize();
 
 </script>
+
 
 <script>
 
