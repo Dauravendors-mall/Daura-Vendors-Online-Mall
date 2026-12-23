@@ -7,679 +7,145 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Daura Vendors Online Mall</title>
-
 <link rel="manifest" href="/Daura-Vendors-Online-Mall/manifest.json">
 <link rel="icon" href="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
- --red:#d71920;
- --dark:#222;
- --light:#f7f7f7;
- --green:#168a45;
- --gray:#777;
- --border:#e5e5e5;
-}
-
+:root{--red:#d71920;--dark:#222;--light:#f7f7f7;--green:#168a45;--gray:#777;--border:#e5e5e5}
 *{box-sizing:border-box}
-
-html{
- width:100%;
- max-width:100%;
- overflow-x:clip;
- overscroll-behavior-x:none;
- scroll-behavior:auto;
-}
-
-body{
- margin:0;
- width:100%;
- max-width:100%;
- min-height:100vh;
- overflow-x:clip;
- overscroll-behavior-x:none;
- font-family:Arial,sans-serif;
- background:#fff;
- color:var(--dark);
- -webkit-text-size-adjust:100%;
-}
-
-header{
- background:#fff;
- padding:10px 12px;
- display:flex;
- flex-direction:column;
- gap:9px;
- position:sticky;
- top:0;
- z-index:1000;
- width:100%;
- box-shadow:0 2px 8px #0001;
-}
-
-.header-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
-}
-
-.brand{
- display:flex;
- align-items:center;
- gap:8px;
- font-weight:bold;
- color:var(--red);
- font-size:16px;
- min-width:0;
-}
-
-.brand img{
- width:38px;
- height:38px;
- object-fit:contain;
- flex-shrink:0;
-}
-
-.brand span{
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
-}
-
-.header-search{
- display:flex;
- align-items:center;
- gap:5px;
- border:2px solid #222;
- border-radius:30px;
- padding:3px 5px 3px 14px;
- background:#fff;
- width:100%;
- min-height:47px;
-}
-
-.header-search input{
- border:0;
- outline:none;
- box-shadow:none;
- margin:0;
- padding:8px 0;
- flex:1;
- min-width:0;
- font-size:16px;
- background:transparent;
-}
-
-.header-search button{
- width:43px;
- height:39px;
- border-radius:25px;
- padding:0;
- font-size:20px;
- flex-shrink:0;
-}
-
-nav{
- display:flex;
- align-items:center;
- gap:7px;
- overflow-x:auto;
- white-space:nowrap;
- scrollbar-width:none;
- padding-bottom:2px;
-}
-
-nav::-webkit-scrollbar{display:none}
-
-nav button{
- flex-shrink:0;
- padding:8px 12px;
- font-size:12px;
-}
-
-button,.btn{
- border:0;
- padding:11px 14px;
- border-radius:8px;
- cursor:pointer;
- background:var(--red);
- color:#fff;
- font-weight:bold;
- font-size:13px;
- -webkit-tap-highlight-color:transparent;
- touch-action:manipulation;
- transition:transform .12s ease,background-color .12s ease,opacity .12s ease;
-}
-
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;scroll-behavior:auto}
+body{margin:0;width:100%;max-width:100%;min-height:100vh;overflow-x:clip;overscroll-behavior-x:none;font-family:Arial,sans-serif;background:#fff;color:var(--dark);-webkit-text-size-adjust:100%}
+header{background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:9px;position:sticky;top:0;z-index:1000;width:100%;box-shadow:0 2px 8px #0001}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:bold;color:var(--red);font-size:16px;min-width:0}
+.brand img{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-menu-wrap{position:relative;margin-left:auto}
+#menuToggle{min-width:95px;padding:10px 14px}
+.menu-panel{position:absolute;right:0;top:calc(100% + 9px);width:210px;max-width:85vw;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 8px 25px #0002;padding:8px;z-index:3000}
+.menu-panel button{display:block;width:100%;text-align:left;margin:3px 0;padding:12px;border-radius:8px;background:#fff;color:#222;font-size:14px}
+.menu-panel button:hover{background:#fff0f0;color:var(--red)}
+.menu-panel button.menu-logout{background:#333;color:#fff}
+.header-search{display:flex;align-items:center;gap:5px;border:2px solid #222;border-radius:30px;padding:3px 5px 3px 14px;background:#fff;width:100%;min-height:47px}
+.header-search input{border:0;outline:none;box-shadow:none;margin:0;padding:8px 0;flex:1;min-width:0;font-size:16px;background:transparent}
+.header-search button{width:43px;height:39px;border-radius:25px;padding:0;font-size:20px;flex-shrink:0}
+button,.btn{border:0;padding:11px 14px;border-radius:8px;cursor:pointer;background:var(--red);color:#fff;font-weight:bold;font-size:13px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease,background-color .12s ease,opacity .12s ease}
 button:hover,.btn:hover{opacity:.9}
-
-button:active,.btn:active{
- transform:scale(.96);
- background:#fff;
- color:var(--red);
-}
-
+button:active,.btn:active{transform:scale(.96);background:#fff;color:var(--red)}
 button.secondary{background:#333}
 button.green{background:var(--green)}
 button.gray{background:#777}
 button.danger{background:#b00020}
-
-button:disabled{
- opacity:.65;
- cursor:wait;
- transform:none;
-}
-
-.button-spinner{
- display:inline-block;
- width:13px;
- height:13px;
- border:2px solid currentColor;
- border-right-color:transparent;
- border-radius:50%;
- vertical-align:middle;
- margin-right:6px;
- animation:dvSpin .7s linear infinite;
-}
-
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.button-spinner{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:middle;margin-right:6px;animation:dvSpin .7s linear infinite}
 @keyframes dvSpin{to{transform:rotate(360deg)}}
-
-main{
- width:100%;
- max-width:1150px;
- margin:auto;
- padding:12px;
- padding-bottom:90px;
- min-width:0;
-}
-
-.panel{
- display:none;
- background:#fff;
- padding:16px;
- border-radius:12px;
- margin-bottom:15px;
- box-shadow:0 2px 10px #00000008;
- min-width:0;
- width:100%;
-}
-
+main{width:100%;max-width:1150px;margin:auto;padding:12px;padding-bottom:90px;min-width:0}
+.panel{display:none;background:#fff;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 10px #00000008;min-width:0;width:100%}
 .panel.active{display:block}
-
 h1,h2,h3{margin-top:0}
 h1{font-size:23px}
 h2{color:var(--red);font-size:21px}
-
-input,textarea,select{
- width:100%;
- padding:12px;
- border:1px solid var(--border);
- border-radius:8px;
- margin:6px 0 13px;
- font-size:16px;
- background:#fff;
- max-width:100%;
-}
-
-textarea{
- min-height:80px;
- resize:vertical;
-}
-
-label{
- font-weight:bold;
- font-size:13px;
-}
-
-.search-box{
- display:flex;
- gap:8px;
- margin:12px 0;
-}
-
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:6px 0 13px;font-size:16px;background:#fff;max-width:100%}
+textarea{min-height:80px;resize:vertical}
+label{font-weight:bold;font-size:13px}
+.search-box{display:flex;gap:8px;margin:12px 0}
 .search-box input{margin:0}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
- gap:12px;
-}
-
-.card{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- overflow:hidden;
- padding:12px;
- min-width:0;
-}
-
-.card img.product-image{
- width:100%;
- height:150px;
- object-fit:cover;
- border-radius:7px;
- background:#eee;
-}
-
-#homeShops,#shopsList{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px 8px;
- width:100%;
-}
-
-.shop-card{
- display:flex;
- flex-direction:column;
- align-items:center;
- text-align:center;
- gap:7px;
- padding:10px 4px;
- border:0;
- border-radius:10px;
- background:#fff;
- min-width:0;
- overflow:hidden;
-}
-
-.shop-logo{
- width:clamp(65px,19vw,105px);
- height:clamp(65px,19vw,105px);
- object-fit:cover;
- border-radius:50%;
- border:1px solid #eee;
- background:#f7f7f7;
- flex-shrink:0;
-}
-
-.shop-card h3{
- margin:2px 0;
- font-size:13px;
- line-height:1.3;
- width:100%;
- overflow-wrap:anywhere;
-}
-
-.shop-card p{
- margin:0;
- font-size:11px;
- line-height:1.3;
-}
-
-.shop-card button{
- width:100%;
- padding:8px 3px;
- font-size:11px;
-}
-
-.price{
- font-weight:bold;
- color:var(--red);
- font-size:20px;
-}
-
-.muted{
- color:var(--gray);
- font-size:13px;
-}
-
-.badge{
- display:inline-block;
- background:#eee;
- padding:5px 8px;
- border-radius:20px;
- font-size:11px;
-}
-
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;padding:12px;min-width:0}
+.card img.product-image{width:100%;height:150px;object-fit:cover;border-radius:7px;background:#eee}
+#homeShops,#shopsList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 8px;width:100%}
+.shop-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:10px 4px;border:0;border-radius:10px;background:#fff;min-width:0;overflow:hidden}
+.shop-logo{width:clamp(65px,19vw,105px);height:clamp(65px,19vw,105px);object-fit:cover;border-radius:50%;border:1px solid #eee;background:#f7f7f7;flex-shrink:0}
+.shop-card h3{margin:2px 0;font-size:13px;line-height:1.3;width:100%;overflow-wrap:anywhere}
+.shop-card p{margin:0;font-size:11px;line-height:1.3}
+.shop-card button{width:100%;padding:8px 3px;font-size:11px}
+.price{font-weight:bold;color:var(--red);font-size:20px}
+.muted{color:var(--gray);font-size:13px}
+.badge{display:inline-block;background:#eee;padding:5px 8px;border-radius:20px;font-size:11px}
 .badge.green{background:#e1f5e8;color:#087b35}
 .badge.red{background:#ffe4e4;color:#b00020}
 .badge.yellow{background:#fff0c2;color:#805900}
-
-.actions{
- display:flex;
- gap:7px;
- flex-wrap:wrap;
- margin-top:10px;
-}
-
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .actions button{flex:1}
-
-hr{
- border:0;
- border-top:1px solid var(--border);
- margin:18px 0;
-}
-
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 .hidden{display:none!important}
-
-.notice{
- background:#fff5dc;
- border:1px solid #f0d48b;
- padding:12px;
- border-radius:8px;
- margin:12px 0;
- font-size:13px;
-}
-
-#toast{
- position:fixed;
- bottom:85px;
- left:50%;
- transform:translateX(-50%);
- background:#222;
- color:#fff;
- padding:12px 18px;
- border-radius:8px;
- z-index:9999;
- display:none;
- max-width:90%;
- text-align:center;
-}
-
-footer{
- background:#222;
- color:#fff;
- text-align:center;
- padding:25px 10px;
- margin-top:30px;
- font-size:13px;
-}
-
-.empty{
- text-align:center;
- padding:25px;
- color:var(--gray);
-}
-
-.order-box{
- border:1px solid var(--border);
- border-radius:9px;
- padding:13px;
- margin:12px 0;
- overflow-wrap:anywhere;
-}
-
-#globalSearchResults{
- display:none;
- position:fixed;
- top:120px;
- left:0;
- right:0;
- bottom:65px;
- z-index:950;
- background:#fff;
- overflow-y:auto;
- overflow-x:hidden;
- padding:15px;
-}
-
+.notice{background:#fff5dc;border:1px solid #f0d48b;padding:12px;border-radius:8px;margin:12px 0;font-size:13px}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:8px;z-index:9999;display:none;max-width:90%;text-align:center}
+footer{background:#222;color:#fff;text-align:center;padding:25px 10px;margin-top:30px;font-size:13px}
+.empty{text-align:center;padding:25px;color:var(--gray)}
+.order-box{border:1px solid var(--border);border-radius:9px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
+#globalSearchResults{display:none;position:fixed;top:120px;left:0;right:0;bottom:65px;z-index:950;background:#fff;overflow-y:auto;overflow-x:hidden;padding:15px}
 #globalSearchResults.active{display:block}
-
-.search-result-item{
- display:flex;
- align-items:center;
- gap:12px;
- padding:10px 0;
- border-bottom:1px solid var(--border);
-}
-
-.search-result-item img{
- width:60px;
- height:60px;
- object-fit:cover;
- border-radius:8px;
-}
-
+.search-result-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.search-result-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
 .search-result-item div{min-width:0;flex:1}
-
-.search-result-item h4{
- margin:0 0 5px;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
-.search-result-item p{
- margin:0;
- color:var(--red);
- font-weight:bold;
-}
-
-.featured-intro{
- color:#777;
- font-size:14px;
- margin:12px 0 18px;
-}
-
-.featured-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
- align-items:stretch;
-}
-
-.featured-card{
- background:#fff;
- border:1px solid #eee;
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 2px 7px #0000000b;
- display:flex;
- flex-direction:column;
- min-width:0;
-}
-
-.featured-image{
- width:100%;
- height:170px;
- object-fit:cover;
- background:#f2f2f2;
-}
-
-.featured-content{
- padding:10px;
- display:flex;
- flex-direction:column;
- flex:1;
- min-width:0;
-}
-
-.featured-label{
- display:inline-block;
- align-self:flex-start;
- background:#fff0f2;
- color:#b71925;
- padding:7px 9px;
- border-radius:25px;
- font-size:10px;
- font-weight:bold;
- margin-bottom:5px;
-}
-
-.featured-name{
- font-size:15px;
- font-weight:bold;
- margin:0 0 8px;
- line-height:1.3;
- overflow-wrap:anywhere;
-}
-
-.featured-price{
- color:#c51b27;
- font-size:19px;
- font-weight:bold;
- margin:7px 0 10px;
-}
-
-.featured-description{
- color:#666;
- font-size:12px;
- line-height:1.45;
- margin:0 0 10px;
- overflow-wrap:anywhere;
-}
-
-.featured-seller{
- color:#666;
- font-size:12px;
- line-height:1.4;
- margin-top:auto;
- margin-bottom:10px;
-}
-
-.featured-order{
- width:100%;
- padding:12px 5px;
- border-radius:9px;
- background:#d71920;
- color:#fff;
- font-size:13px;
- font-weight:bold;
-}
-
-.profile-section{
- border:1px solid var(--border);
- border-radius:10px;
- padding:13px;
- margin:14px 0;
-}
-
-.profile-section h3{
- margin-bottom:12px;
- color:var(--red);
-}
-
-.profile-section label{
- display:block;
- margin-top:8px;
-}
-
-.profile-logo-preview{
- width:90px;
- height:90px;
- border-radius:50%;
- object-fit:cover;
- border:1px solid var(--border);
- display:block;
- margin:8px 0;
- background:#f7f7f7;
-}
-
+.search-result-item h4{margin:0 0 5px;font-size:14px;overflow-wrap:anywhere}
+.search-result-item p{margin:0;color:var(--red);font-weight:bold}
+.featured-intro{color:#777;font-size:14px;margin:12px 0 18px}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.featured-card{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;box-shadow:0 2px 7px #0000000b;display:flex;flex-direction:column;min-width:0}
+.featured-image{width:100%;height:170px;object-fit:cover;background:#f2f2f2}
+.featured-content{padding:10px;display:flex;flex-direction:column;flex:1;min-width:0}
+.featured-label{display:inline-block;align-self:flex-start;background:#fff0f2;color:#b71925;padding:7px 9px;border-radius:25px;font-size:10px;font-weight:bold;margin-bottom:5px}
+.featured-name{font-size:15px;font-weight:bold;margin:0 0 8px;line-height:1.3;overflow-wrap:anywhere}
+.featured-price{color:#c51b27;font-size:19px;font-weight:bold;margin:7px 0 10px}
+.featured-description{color:#666;font-size:12px;line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}
+.featured-seller{color:#666;font-size:12px;line-height:1.4;margin-top:auto;margin-bottom:10px}
+.featured-order{width:100%;padding:12px 5px;border-radius:9px;background:#d71920;color:#fff;font-size:13px;font-weight:bold}
+.profile-section{border:1px solid var(--border);border-radius:10px;padding:13px;margin:14px 0}
+.profile-section h3{margin-bottom:12px;color:var(--red)}
+.profile-section label{display:block;margin-top:8px}
+.profile-logo-preview{width:90px;height:90px;border-radius:50%;object-fit:cover;border:1px solid var(--border);display:block;margin:8px 0;background:#f7f7f7}
 .bottom-nav{display:none}
-
 @media(max-width:600px){
-
- header{
-  padding:8px 10px;
-  gap:8px;
- }
-
+ header{padding:8px 10px;gap:8px}
  .header-top{min-height:35px}
  .brand{font-size:14px}
  .brand img{width:34px;height:34px}
-
- nav{gap:5px}
-
- nav button{
-  font-size:11px;
-  padding:7px 9px;
- }
-
- main{
-  padding:9px;
-  padding-bottom:90px;
- }
-
- .panel{
-  padding:12px;
-  border-radius:8px;
- }
-
+ main{padding:9px;padding-bottom:90px}
+ .panel{padding:12px;border-radius:8px}
  .search-box{flex-direction:row}
-
- .featured-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
- }
-
+ .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .featured-image{height:135px}
  .featured-content{padding:8px}
  .featured-name{font-size:14px}
  .featured-price{font-size:17px}
  .featured-description{font-size:12px}
  .featured-seller{font-size:11px}
-
- #homeShops,#shopsList{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px 5px;
- }
-
- .bottom-nav{
-  display:flex;
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  z-index:2000;
-  height:65px;
-  background:#fff;
-  border-top:1px solid #eee;
-  justify-content:space-around;
-  align-items:center;
-  padding-bottom:env(safe-area-inset-bottom);
- }
-
- .bottom-nav button{
-  background:transparent;
-  color:#444;
-  border-radius:0;
-  padding:5px 3px;
-  font-size:10px;
-  font-weight:normal;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:3px;
-  min-width:0;
- }
-
- .bottom-nav button:active{
-  color:var(--red);
-  transform:scale(.95);
- }
-
- .bottom-nav .nav-icon{
-  font-size:21px;
-  line-height:22px;
- }
-
+ #homeShops,#shopsList{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 5px}
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:2000;height:65px;background:#fff;border-top:1px solid #eee;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+ .bottom-nav button{background:transparent;color:#444;border-radius:0;padding:5px 3px;font-size:10px;font-weight:normal;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+ .bottom-nav button:active{color:var(--red);transform:scale(.95)}
+ .bottom-nav .nav-icon{font-size:21px;line-height:22px}
  .bottom-nav .active-nav{color:var(--red);font-weight:bold}
-
- #globalSearchResults{
-  top:115px;
-  bottom:65px;
- }
-
+ #globalSearchResults{top:115px;bottom:65px}
  footer{margin-bottom:65px}
 }
-
-@media(prefers-reduced-motion:reduce){
- *{scroll-behavior:auto!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 
 <body>
-
 <header>
-
  <div class="header-top">
   <div class="brand">
    <img src="https://raw.githubusercontent.com/Dauravendors-mall/Daura-Vendors-Online-Mall/main/CC43F2B0-833C-4E19-9E1F-F53523E50319.png" alt="Logo">
    <span>DAURA VENDORS MALL</span>
+  </div>
+
+  <div class="header-menu-wrap">
+   <button id="menuToggle" class="secondary" onclick="toggleMenu()">☰ Menu</button>
+   <div id="menuPanel" class="menu-panel hidden">
+    <button onclick="menuGo('home')">⌂ Home</button>
+    <button id="menuSignup" onclick="menuGo('register')">Sign Up</button>
+    <button id="menuLogin" onclick="menuGo('login')">Login</button>
+    <button id="menuProfile" onclick="menuGo('account')">Profile</button>
+    <button id="menuVendor" onclick="menuGo('vendor')">Vendor Dashboard</button>
+    <button id="menuDelivery" onclick="menuGo('delivery')">Delivery Dashboard</button>
+    <button id="menuAdmin" onclick="menuGo('admin')">Admin</button>
+    <button id="menuLogout" class="menu-logout" onclick="logout()">Logout</button>
+   </div>
   </div>
  </div>
 
@@ -687,19 +153,6 @@ footer{
   <input id="globalSearch" placeholder="Search products, shops, fashion..." onfocus="openSearch()" oninput="runGlobalSearch()">
   <button onclick="runGlobalSearch()">⌕</button>
  </div>
-
- <nav>
-  <button onclick="show('home')">Home</button>
-  <button onclick="show('shops');loadShops()">Shops</button>
-  <button onclick="show('register')">Sign Up</button>
-  <button onclick="show('login')">Login</button>
-  <button onclick="show('account');loadAccount()">My Account</button>
-  <button onclick="show('vendor');loadVendor()">Vendor</button>
-  <button onclick="show('delivery');loadDelivery()">Delivery</button>
-  <button onclick="show('admin');loadAdmin()">Admin</button>
-  <button class="secondary" onclick="logout()">Logout</button>
- </nav>
-
 </header>
 
 <div id="globalSearchResults">
@@ -709,75 +162,46 @@ footer{
 </div>
 
 <main>
-
 <section id="home" class="panel active">
-
  <h1>Welcome to Daura Vendors Online Mall</h1>
-
  <p>Shop from trusted vendors in Daura. Discover products from different shops in one place.</p>
-
  <div id="homeSearchResults"></div>
-
  <hr>
-
  <h2>Featured Products</h2>
-
  <p class="featured-intro">Discover selected products from our trusted vendors.</p>
-
- <div id="homeProducts" class="featured-grid">
-  <p class="empty">Loading products...</p>
- </div>
-
+ <div id="homeProducts" class="featured-grid"><p class="empty">Loading products...</p></div>
  <hr>
-
  <h2>Explore Shops</h2>
-
- <div id="homeShops">
-  <p class="empty">Loading shops...</p>
- </div>
-
+ <div id="homeShops"><p class="empty">Loading shops...</p></div>
 </section>
 
-
 <section id="register" class="panel">
-
  <h2>Create Account</h2>
-
  <label>Select Account Type</label>
  <select id="regAccountType">
   <option value="customer">Customer</option>
   <option value="vendor">Vendor</option>
   <option value="delivery">Delivery Agent</option>
  </select>
-
  <label>Full Name</label>
  <input id="regName" placeholder="Enter your full name">
-
  <label>Email Address</label>
  <input id="regEmail" type="email" placeholder="Enter your email">
-
  <label>Phone Number</label>
  <input id="regPhone" placeholder="Phone number">
-
  <label>Password</label>
  <input id="regPassword" type="password" placeholder="Create password">
-
  <button onclick="registerUser()">Create Account</button>
-
  <div id="otpBox" class="hidden">
-  <hr>
-  <h3>Verify Your Email</h3>
+  <hr><h3>Verify Your Email</h3>
   <p>Enter the OTP sent to your email address.</p>
   <input id="otpCode" placeholder="Enter verification code">
   <button onclick="verifyOTP()">Verify Account</button>
   <button class="secondary" onclick="resendOTP()">Resend OTP</button>
  </div>
-
 </section>
 
-
 <section id="login" class="panel">
-
  <h2>Login</h2>
  <label>Email</label>
  <input id="loginEmail" type="email" placeholder="Email address">
@@ -785,334 +209,157 @@ footer{
  <input id="loginPassword" type="password" placeholder="Password">
  <button onclick="loginUser()">Login</button>
  <button class="secondary" onclick="show('reset')">Forgot Password?</button>
-
 </section>
 
-
 <section id="reset" class="panel">
-
  <h2>Reset Password</h2>
  <input id="resetEmail" type="email" placeholder="Enter your email">
  <button onclick="forgotPassword()">Send Reset Link</button>
- <hr>
- <h3>Set New Password</h3>
+ <hr><h3>Set New Password</h3>
  <input id="newPassword" type="password" placeholder="New password">
  <button onclick="updatePassword()">Update Password</button>
-
 </section>
 
-
 <section id="account" class="panel">
-
  <h2>My Account</h2>
-
- <div id="accountDetails">
-  Please login to view your account.
- </div>
-
+ <div id="accountDetails">Please login to view your account.</div>
  <div id="profileEditor" class="hidden">
-
-  <hr>
-
-  <h3>Edit Profile</h3>
-
+  <hr><h3>Edit Profile</h3>
   <div class="profile-section">
-
    <h3>Personal Information</h3>
-
    <label>Full Name</label>
    <input id="profileFullName" placeholder="Your full name">
-
    <label>Phone Number</label>
    <input id="profilePhone" type="tel" placeholder="Your phone number">
-
    <label>Email Address</label>
    <input id="profileEmail" type="email" disabled>
-
-   <label>Account Type</label>
-   <select id="profileAccountType">
-    <option value="customer">Customer</option>
-    <option value="vendor">Vendor</option>
-    <option value="delivery">Delivery Agent</option>
-   </select>
-
-   <p class="muted">
-    Changing your account type changes the dashboard available to your account.
-    Vendor shops and delivery applications may still require administrator approval.
-   </p>
-
   </div>
 
   <div id="profileShopEditor" class="profile-section hidden">
-
    <h3>Shop Information</h3>
-
    <label>Shop Name</label>
    <input id="profileShopName" placeholder="Shop name">
-
    <label>Shop Logo</label>
    <img id="profileShopLogoPreview" class="profile-logo-preview" src="https://placehold.co/100x100?text=Shop" alt="Shop logo">
    <input id="profileShopLogo" type="file" accept="image/*">
-
    <label>Shop Address / Location</label>
    <input id="profileShopLocation" placeholder="Shop address or location">
-
    <label>WhatsApp Number</label>
    <input id="profileShopPhone" type="tel" placeholder="08012345678">
-
    <label>Shop Description / Bio</label>
    <textarea id="profileShopDescription" placeholder="Tell customers about your business"></textarea>
-
-   <hr>
-
-   <h3>Bank Information</h3>
-
+   <hr><h3>Bank Information</h3>
    <label>Bank Name</label>
    <input id="profileShopBank" placeholder="Bank name">
-
    <label>Account Name</label>
    <input id="profileShopAccountName" placeholder="Account name">
-
    <label>Account Number</label>
    <input id="profileShopAccountNumber" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
-
   </div>
-
-  <button id="saveProfileButton" class="green" onclick="saveProfileChanges()">
-   Save Changes
-  </button>
-
+  <button id="saveProfileButton" class="green" onclick="saveProfileChanges()">Save Changes</button>
  </div>
-
- <hr>
-
- <h3>My Orders</h3>
+ <hr><h3>My Orders</h3>
  <div id="customerOrders"></div>
-
 </section>
-
 
 <section id="shopRegister" class="panel">
-
  <h2>Register Your Shop</h2>
  <p>Fill in your shop details to apply for vendor approval.</p>
-
- <label>Business Name</label>
- <input id="shopName" placeholder="Business name">
-
- <label>Business Location</label>
- <input id="shopLocation" placeholder="Location">
-
- <label>WhatsApp Phone Number</label>
- <input id="shopPhone" placeholder="e.g. 08012345678 or 2348012345678">
-
- <label>Shop Description</label>
- <textarea id="shopDescription" placeholder="Describe your business"></textarea>
-
- <label>Shop Logo</label>
- <input id="shopLogo" type="file" accept="image/*">
-
- <label>Bank Name</label>
- <input id="shopBank" placeholder="Bank name">
-
- <label>Account Name</label>
- <input id="shopAccountName" placeholder="Account name">
-
- <label>Account Number</label>
- <input id="shopAccountNumber" placeholder="Account number">
-
+ <label>Business Name</label><input id="shopName" placeholder="Business name">
+ <label>Business Location</label><input id="shopLocation" placeholder="Location">
+ <label>WhatsApp Phone Number</label><input id="shopPhone" placeholder="e.g. 08012345678 or 2348012345678">
+ <label>Shop Description</label><textarea id="shopDescription" placeholder="Describe your business"></textarea>
+ <label>Shop Logo</label><input id="shopLogo" type="file" accept="image/*">
+ <label>Bank Name</label><input id="shopBank" placeholder="Bank name">
+ <label>Account Name</label><input id="shopAccountName" placeholder="Account name">
+ <label>Account Number</label><input id="shopAccountNumber" placeholder="Account number">
  <button onclick="saveShop()">Submit Shop Registration</button>
-
 </section>
 
-
 <section id="shops" class="panel">
-
  <h2>Shop by Category</h2>
-
  <p>Discover shops from trusted vendors. Visit any shop to see its products.</p>
-
  <div class="search-box">
   <input id="shopsSearch" placeholder="Search shops by name or location..." oninput="renderShops()">
   <button onclick="renderShops()">Search</button>
  </div>
-
- <div id="shopsList">
-  <p class="empty">Loading shops...</p>
- </div>
-
+ <div id="shopsList"><p class="empty">Loading shops...</p></div>
 </section>
-
 
 <section id="shopView" class="panel">
-
  <button class="secondary" onclick="show('shops');loadShops()">← Back to Shops</button>
-
  <div id="shopDetails"></div>
-
- <hr>
-
- <h3>Products Available in This Shop</h3>
-
+ <hr><h3>Products Available in This Shop</h3>
  <div id="shopProducts" class="featured-grid"></div>
-
 </section>
 
-
 <section id="vendor" class="panel">
-
  <h2>Vendor Dashboard</h2>
  <div id="vendorStatus"></div>
-
  <div id="vendorContent" class="hidden">
-
-  <hr>
-  <h3>Add New Product</h3>
-
-  <label>Product Name</label>
-  <input id="productName" placeholder="Product name">
-
-  <label>Description</label>
-  <textarea id="productDescription" placeholder="Product description"></textarea>
-
-  <label>Price (₦)</label>
-  <input id="productPrice" type="number" min="0">
-
-  <label>Available Stock</label>
-  <input id="productStock" type="number" min="0">
-
-  <label>Product Image</label>
-  <input id="productImage" type="file" accept="image/*">
-
+  <hr><h3>Add New Product</h3>
+  <label>Product Name</label><input id="productName" placeholder="Product name">
+  <label>Description</label><textarea id="productDescription" placeholder="Product description"></textarea>
+  <label>Price (₦)</label><input id="productPrice" type="number" min="0">
+  <label>Available Stock</label><input id="productStock" type="number" min="0">
+  <label>Product Image</label><input id="productImage" type="file" accept="image/*">
   <button onclick="addProduct()">Add Product</button>
-
-  <hr>
-  <h3>My Products</h3>
-  <div id="myProducts"></div>
-
-  <hr>
-  <h3>Orders Received</h3>
-  <div id="vendorOrders"></div>
-
-  <hr>
-  <h3>Commission Payments</h3>
-  <div id="vendorCommission"></div>
-
-  <hr>
-  <h3>Update Shop Information</h3>
-
+  <hr><h3>My Products</h3><div id="myProducts"></div>
+  <hr><h3>Orders Received</h3><div id="vendorOrders"></div>
+  <hr><h3>Commission Payments</h3><div id="vendorCommission"></div>
+  <hr><h3>Update Shop Information</h3>
   <input id="editShopName" placeholder="Shop name">
   <input id="editShopLocation" placeholder="Location">
   <input id="editShopPhone" placeholder="WhatsApp phone number">
   <textarea id="editShopDescription" placeholder="Shop description"></textarea>
-
   <button onclick="updateShop()">Update Shop</button>
-
  </div>
-
 </section>
-
 
 <section id="delivery" class="panel">
-
  <h2>Delivery Dashboard</h2>
  <div id="deliveryStatus"></div>
-
  <div id="deliveryContent" class="hidden">
-  <label>Full Name</label>
-  <input id="deliveryName" placeholder="Full name">
-
-  <label>Phone Number</label>
-  <input id="deliveryPhone" placeholder="Phone number">
-
-  <label>Location</label>
-  <input id="deliveryLocation" placeholder="Your location">
-
+  <label>Full Name</label><input id="deliveryName" placeholder="Full name">
+  <label>Phone Number</label><input id="deliveryPhone" placeholder="Phone number">
+  <label>Location</label><input id="deliveryLocation" placeholder="Your location">
   <button onclick="saveDelivery()">Submit Delivery Application</button>
  </div>
-
 </section>
-
 
 <section id="admin" class="panel">
-
  <h2>Administrator Dashboard</h2>
  <div id="adminStatus">Checking access...</div>
-
  <div id="adminContent" class="hidden">
-
-  <hr>
-  <h3>Manage Shops & Vendor Applications</h3>
-
-  <div class="notice">
-   You can search, approve, reject and permanently delete shops from this section.
-  </div>
-
-  <input
-   id="adminShopSearch"
-   placeholder="Search shop by name, location or phone..."
-   oninput="renderAdminShops()"
-  >
-
+  <hr><h3>Manage Shops & Vendor Applications</h3>
+  <div class="notice">You can search, approve, reject and permanently delete shops from this section.</div>
+  <input id="adminShopSearch" placeholder="Search shop by name, location or phone..." oninput="renderAdminShops()">
   <div id="adminShops"></div>
-
-  <hr>
-  <h3>Delivery Applications</h3>
-  <div id="adminDeliveries"></div>
-
-  <hr>
-  <h3>Products</h3>
-  <div id="adminProducts"></div>
-
-  <hr>
-  <h3>Commission Payments</h3>
-  <div id="adminCommissions"></div>
-
+  <hr><h3>Delivery Applications</h3><div id="adminDeliveries"></div>
+  <hr><h3>Products</h3><div id="adminProducts"></div>
+  <hr><h3>Commission Payments</h3><div id="adminCommissions"></div>
  </div>
-
 </section>
-
 </main>
 
-
 <div class="bottom-nav">
- <button class="active-nav" onclick="show('home')">
-  <span class="nav-icon">⌂</span>
-  Home
- </button>
- <button onclick="show('shops');loadShops()">
-  <span class="nav-icon">▦</span>
-  Shops
- </button>
- <button onclick="show('account');loadAccount()">
-  <span class="nav-icon">♙</span>
-  Account
- </button>
- <button onclick="show('vendor');loadVendor()">
-  <span class="nav-icon">▤</span>
-  Vendor
- </button>
- <button onclick="show('login')">
-  <span class="nav-icon">⇥</span>
-  Login
- </button>
+ <button class="active-nav" onclick="show('home')"><span class="nav-icon">⌂</span>Home</button>
+ <button onclick="show('shops');loadShops()"><span class="nav-icon">▦</span>Shops</button>
+ <button onclick="show('account');loadAccount()"><span class="nav-icon">♙</span>Account</button>
+ <button onclick="show('vendor');loadVendor()"><span class="nav-icon">▤</span>Vendor</button>
+ <button onclick="show('login')"><span class="nav-icon">⇥</span>Login</button>
 </div>
-
 
 <footer>
  <h3>DAURA VENDORS ONLINE MALL</h3>
  <p>Supporting local businesses. Connecting vendors and customers.</p>
  <p>© 2026 Daura Vendors Online Mall. All rights reserved.</p>
 </footer>
-
 <div id="toast"></div>
 
-
 <script>
-
 const SUPABASE_URL="https://ftxpnduywabaqtrjoytd.supabase.co";
 const SUPABASE_KEY="sb_publishable_KOtmxpTPxwatfZ5J4qutkg_OpzkKFFs";
-
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
@@ -1122,238 +369,145 @@ let homeProducts=[];
 let approvedShops=[];
 let adminShopsCache=[];
 
+/* MENU */
+
+function toggleMenu(){
+ document.getElementById("menuPanel").classList.toggle("hidden");
+}
+
+function closeMenu(){
+ document.getElementById("menuPanel").classList.add("hidden");
+}
+
+function menuGo(id){
+ closeMenu();
+ show(id);
+ if(id==="account")loadAccount();
+ if(id==="vendor")loadVendor();
+ if(id==="delivery")loadDelivery();
+ if(id==="admin")loadAdmin();
+}
+
+async function refreshMenu(){
+ const ids=["menuSignup","menuLogin","menuProfile","menuVendor","menuDelivery","menuAdmin","menuLogout"];
+ ids.forEach(id=>document.getElementById(id)?.classList.add("hidden"));
+
+ if(!currentUser){
+  document.getElementById("menuSignup").classList.remove("hidden");
+  document.getElementById("menuLogin").classList.remove("hidden");
+  return;
+ }
+
+ document.getElementById("menuProfile").classList.remove("hidden");
+ document.getElementById("menuLogout").classList.remove("hidden");
+
+ const role=accountType();
+
+ if(role==="vendor")document.getElementById("menuVendor").classList.remove("hidden");
+ if(role==="delivery")document.getElementById("menuDelivery").classList.remove("hidden");
+
+ const admin=await isAdmin();
+ if(admin)document.getElementById("menuAdmin").classList.remove("hidden");
+}
 
 /* GENERAL */
 
 function show(id){
-
  closeSearch();
-
- document.querySelectorAll(".panel").forEach(p=>{
-  p.classList.remove("active");
- });
-
+ closeMenu();
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
  document.getElementById(id)?.classList.add("active");
-
  window.scrollTo(0,0);
-
- document.querySelectorAll(".bottom-nav button").forEach(b=>{
-  b.classList.remove("active-nav");
- });
-
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active-nav"));
 }
 
-
 function toast(m){
-
  const e=document.getElementById("toast");
  e.textContent=m;
  e.style.display="block";
-
  clearTimeout(window.toastTimer);
-
- window.toastTimer=setTimeout(()=>{
-  e.style.display="none";
- },4000);
-
+ window.toastTimer=setTimeout(()=>{e.style.display="none"},4000);
 }
-
 
 function esc(v){
-
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[c]));
-
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
 
+function naira(v){return "₦"+Number(v||0).toLocaleString("en-NG")}
+function imageFallback(v){return v||"https://placehold.co/400x300?text=Daura+Vendors"}
+function available(p){return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0))}
 
-function naira(v){
-
- return "₦"+Number(v||0).toLocaleString("en-NG");
-
-}
-
-
-function imageFallback(v){
-
- return v||"https://placehold.co/400x300?text=Daura+Vendors";
-
-}
-
-
-function available(p){
-
- return Math.max(0,Number(p.stock||0)-Number(p.reserved_stock||0));
-
-}
-
-
-function accountType(){
-
- return myProfile?.role||
-  currentUser?.user_metadata?.account_type||
-  "customer";
-
-}
-
+/* Role is read from the database profile, not editable Auth metadata */
+function accountType(){return myProfile?.role||"customer"}
 
 function whatsappNumber(raw){
-
  let n=String(raw||"").replace(/\D/g,"");
-
  if(n.startsWith("0"))n="234"+n.slice(1);
-
  return n;
-
 }
-
 
 function shopForProduct(p){
-
  return approvedShops.find(s=>String(s.id)===String(p.shop_id))||{};
-
 }
 
-
-/* SEARCH EXPERIENCE */
+/* SEARCH */
 
 function openSearch(){
-
- const box=document.getElementById("globalSearchResults");
-
- box.classList.add("active");
-
+ document.getElementById("globalSearchResults").classList.add("active");
  runGlobalSearch();
-
 }
-
 
 function closeSearch(){
-
  document.getElementById("globalSearchResults").classList.remove("active");
-
  document.activeElement?.blur?.();
-
 }
 
-
 function runGlobalSearch(){
-
  const term=document.getElementById("globalSearch").value.trim().toLowerCase();
-
  const box=document.getElementById("globalSearchContent");
-
- if(!term){
-
-  box.innerHTML='<p class="empty">Search for products or shops.</p>';
-
-  return;
-
- }
+ if(!term){box.innerHTML='<p class="empty">Search for products or shops.</p>';return}
 
  const products=homeProducts.filter(p=>{
-
   const shop=shopForProduct(p);
-
   return (p.product_name||"").toLowerCase().includes(term)||
    (p.description||"").toLowerCase().includes(term)||
    (shop.shop_name||"").toLowerCase().includes(term);
-
  });
-
- const shops=approvedShops.filter(s=>
-  (s.shop_name||"").toLowerCase().includes(term)||
-  (s.location||"").toLowerCase().includes(term)
- );
+ const shops=approvedShops.filter(s=>(s.shop_name||"").toLowerCase().includes(term)||(s.location||"").toLowerCase().includes(term));
 
  box.innerHTML=`
-
   <h4>Shops (${shops.length})</h4>
-
   ${shops.map(s=>`
-
    <div class="search-result-item" onclick="closeSearch();openShop('${s.id}')">
-
     <img src="${esc(imageFallback(s.logo_url))}" alt="Shop">
-
-    <div>
-     <h4>${esc(s.shop_name)}</h4>
-     <p class="muted">${esc(s.location||"")}</p>
-    </div>
-
-   </div>
-
-  `).join("")}
-
-  <hr>
-
-  <h4>Products (${products.length})</h4>
-
+    <div><h4>${esc(s.shop_name)}</h4><p class="muted">${esc(s.location||"")}</p></div>
+   </div>`).join("")}
+  <hr><h4>Products (${products.length})</h4>
   ${products.map(p=>`
-
    <div class="search-result-item">
-
     <img src="${esc(imageFallback(p.image_url))}" alt="Product">
-
-    <div>
-     <h4>${esc(p.product_name||"Product")}</h4>
-     <p>${naira(p.price)}</p>
-     <small>${esc(shopForProduct(p).shop_name||"")}</small>
-    </div>
-
+    <div><h4>${esc(p.product_name||"Product")}</h4><p>${naira(p.price)}</p><small>${esc(shopForProduct(p).shop_name||"")}</small></div>
     <button onclick="closeSearch();orderWhatsApp('${p.id}')">Order</button>
-
-   </div>
-
-  `).join("")}
-
-  ${!products.length&&!shops.length
-   ?'<p class="empty">No matching results found.</p>'
-   :""}
-
- `;
-
+   </div>`).join("")}
+  ${!products.length&&!shops.length?'<p class="empty">No matching results found.</p>':""}`;
 }
 
-
-/* WHATSAPP ORDER */
+/* WHATSAPP */
 
 function orderWhatsApp(productId){
-
  const p=homeProducts.find(x=>String(x.id)===String(productId));
-
  if(!p)return toast("Product information not found. Please refresh.");
-
  const shop=shopForProduct(p);
  const phone=whatsappNumber(shop.public_phone);
-
  if(!phone)return toast("This shop has not added a WhatsApp phone number yet.");
-
  if(available(p)<=0)return toast("This product is out of stock.");
-
- const message=`Hello ${shop.shop_name||"Vendor"}, I want to order this product from Daura Vendors Online Mall:
-
-Product: ${p.product_name}
-Price: ${naira(p.price)}
-Available stock: ${available(p)}
-Shop: ${shop.shop_name||""}
-
-Please confirm availability and delivery details.`;
-
+ const message=`Hello ${shop.shop_name||"Vendor"}, I want to order this product from Daura Vendors Online Mall:\n\nProduct: ${p.product_name}\nPrice: ${naira(p.price)}\nAvailable stock: ${available(p)}\nShop: ${shop.shop_name||""}\n\nPlease confirm availability and delivery details.`;
  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-
 }
-
 
 /* REGISTRATION */
 
 async function registerUser(){
-
  const name=document.getElementById("regName").value.trim();
  const email=document.getElementById("regEmail").value.trim();
  const phone=document.getElementById("regPhone").value.trim();
@@ -1361,111 +515,55 @@ async function registerUser(){
  const type=document.getElementById("regAccountType").value;
 
  if(!name||!email||!phone||!password)return toast("Please fill in all fields.");
-
  if(password.length<6)return toast("Password must be at least 6 characters.");
 
  const {data,error}=await sb.auth.signUp({
-  email,
-  password,
-  options:{
-   data:{
-    full_name:name,
-    phone,
-    account_type:type
-   }
-  }
+  email,password,
+  options:{data:{full_name:name,phone,account_type:type}}
  });
-
  if(error)return toast(error.message);
 
  if(data.user){
-
   document.getElementById("otpBox").classList.remove("hidden");
-
   if(data.session){
-
    currentUser=data.user;
-
    await ensureProfile();
-
-   toast("Account created successfully.");
-
    await afterLogin();
-
+   toast("Account created successfully.");
   }else{
-
    toast("Check your email for the verification code.");
-
   }
-
  }
-
 }
-
 
 async function verifyOTP(){
-
  const email=document.getElementById("regEmail").value.trim();
  const token=document.getElementById("otpCode").value.trim();
-
  if(!token)return toast("Enter the OTP code.");
-
- const {data,error}=await sb.auth.verifyOtp({
-  email,
-  token,
-  type:"signup"
- });
-
+ const {data,error}=await sb.auth.verifyOtp({email,token,type:"signup"});
  if(error)return toast(error.message);
-
  currentUser=data.user;
-
  await ensureProfile();
-
- toast("Email verified successfully.");
-
  await afterLogin();
-
+ toast("Email verified successfully.");
 }
-
 
 async function resendOTP(){
-
  const email=document.getElementById("regEmail").value.trim();
-
  if(!email)return toast("Enter your email first.");
-
- const {error}=await sb.auth.resend({
-  type:"signup",
-  email
- });
-
+ const {error}=await sb.auth.resend({type:"signup",email});
  if(error)return toast(error.message);
-
  toast("Verification code requested. Check your email.");
-
 }
-
 
 /* PROFILE */
 
 async function ensureProfile(){
-
  if(!currentUser)return;
-
  const meta=currentUser.user_metadata||{};
-
- const {data,error}=await sb.from("profiles")
-  .select("*")
-  .eq("id",currentUser.id)
-  .maybeSingle();
-
+ const {data,error}=await sb.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
  if(error)console.log("Profile read:",error.message);
-
- if(data){
-  myProfile=data;
-  return;
- }
+ if(data){myProfile=data;return}
 
  const fallback={
   id:currentUser.id,
@@ -1474,122 +572,74 @@ async function ensureProfile(){
   role:meta.account_type||"customer"
  };
 
- const {data:created,error:createError}=await sb.from("profiles")
-  .insert(fallback)
-  .select()
-  .maybeSingle();
-
+ const {data:created,error:createError}=await sb.from("profiles").insert(fallback).select().maybeSingle();
  if(createError){
   console.log("Profile create:",createError.message);
   myProfile=fallback;
  }else{
   myProfile=created||fallback;
  }
-
 }
-
 
 /* LOGIN */
 
 async function loginUser(){
-
  const email=document.getElementById("loginEmail").value.trim();
  const password=document.getElementById("loginPassword").value;
-
  if(!email||!password)return toast("Enter email and password.");
-
  const {data,error}=await sb.auth.signInWithPassword({email,password});
-
  if(error)return toast(error.message);
-
  currentUser=data.user;
-
  await afterLogin();
-
 }
 
-
 async function logout(){
-
  await sb.auth.signOut();
-
  currentUser=null;
  myShop=null;
  myProfile=null;
-
+ closeMenu();
+ await refreshMenu();
  toast("Logged out successfully.");
-
  show("home");
-
 }
-
 
 async function forgotPassword(){
-
  const email=document.getElementById("resetEmail").value.trim();
-
  if(!email)return toast("Enter your email.");
-
- const {error}=await sb.auth.resetPasswordForEmail(email,{
-  redirectTo:location.origin+location.pathname
- });
-
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
  if(error)return toast(error.message);
-
  toast("Password reset link sent to your email.");
-
 }
-
 
 async function updatePassword(){
-
  const password=document.getElementById("newPassword").value;
-
  if(password.length<6)return toast("Password must be at least 6 characters.");
-
  const {error}=await sb.auth.updateUser({password});
-
  if(error)return toast(error.message);
-
  toast("Password updated successfully.");
-
 }
-
 
 /* AFTER LOGIN */
 
 async function afterLogin(){
-
  if(!currentUser)return;
-
  await ensureProfile();
  await getMyShop();
+ await refreshMenu();
  await loadAccount();
-
  const role=accountType();
-
- if(role==="vendor"){
-  show("vendor");
-  await loadVendor();
- }else if(role==="delivery"){
-  show("delivery");
-  await loadDelivery();
- }else{
-  show("account");
- }
-
+ if(role==="vendor"){show("vendor");await loadVendor()}
+ else if(role==="delivery"){show("delivery");await loadDelivery()}
+ else{show("account")}
  toast("Welcome!");
-
 }
 
-
-/* CUSTOMER ACCOUNT AND PROFILE EDITOR */
+/* ACCOUNT */
 
 async function loadAccount(){
-
  const box=document.getElementById("accountDetails");
  const editor=document.getElementById("profileEditor");
-
  if(!currentUser){
   box.innerHTML="Please login to view your account.";
   editor.classList.add("hidden");
@@ -1603,37 +653,20 @@ async function loadAccount(){
  const role=accountType();
 
  box.innerHTML=`
-
   <p><b>Name:</b> ${esc(myProfile?.full_name||meta.full_name||"")}</p>
   <p><b>Email:</b> ${esc(currentUser.email)}</p>
   <p><b>Phone:</b> ${esc(myProfile?.phone||meta.phone||"")}</p>
   <p><b>Account Type:</b> ${esc(role)}</p>
-
-  ${role==="vendor"&&!myShop
-   ?'<button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>'
-   :""
-  }
-
+  ${role==="vendor"&&!myShop?'<button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>':""}
  `;
 
- document.getElementById("profileFullName").value=
-  myProfile?.full_name||meta.full_name||"";
-
- document.getElementById("profilePhone").value=
-  myProfile?.phone||meta.phone||"";
-
- document.getElementById("profileEmail").value=
-  currentUser.email||"";
-
- document.getElementById("profileAccountType").value=
-  ["customer","vendor","delivery"].includes(role)?role:"customer";
+ document.getElementById("profileFullName").value=myProfile?.full_name||meta.full_name||"";
+ document.getElementById("profilePhone").value=myProfile?.phone||meta.phone||"";
+ document.getElementById("profileEmail").value=currentUser.email||"";
 
  const shopEditor=document.getElementById("profileShopEditor");
-
  if(role==="vendor"&&myShop){
-
   shopEditor.classList.remove("hidden");
-
   document.getElementById("profileShopName").value=myShop.shop_name||"";
   document.getElementById("profileShopLocation").value=myShop.location||"";
   document.getElementById("profileShopPhone").value=myShop.public_phone||"";
@@ -1641,48 +674,28 @@ async function loadAccount(){
   document.getElementById("profileShopBank").value=myShop.bank_name||"";
   document.getElementById("profileShopAccountName").value=myShop.bank_account_name||"";
   document.getElementById("profileShopAccountNumber").value=myShop.bank_account_number||"";
-
-  document.getElementById("profileShopLogoPreview").src=
-   imageFallback(myShop.logo_url);
-
+  document.getElementById("profileShopLogoPreview").src=imageFallback(myShop.logo_url);
  }else{
-
   shopEditor.classList.add("hidden");
-
  }
-
  editor.classList.remove("hidden");
-
  await loadCustomerOrders();
-
 }
 
-
-/* SAVE PROFILE CHANGES */
+/* SAVE PROFILE — ROLE CANNOT BE CHANGED HERE */
 
 async function saveProfileChanges(){
-
  if(!currentUser)return toast("Please login first.");
 
  const fullName=document.getElementById("profileFullName").value.trim();
  const phone=document.getElementById("profilePhone").value.trim();
- const newRole=document.getElementById("profileAccountType").value;
-
  if(!fullName||!phone)return toast("Enter your full name and phone number.");
 
- if(!["customer","vendor","delivery"].includes(newRole)){
-  return toast("Invalid account type.");
- }
-
- const oldRole=accountType();
-
- const isVendorShop=myShop&&oldRole==="vendor";
-
+ const isVendorShop=myShop&&accountType()==="vendor";
  let shopValues=null;
  let logoFile=null;
 
  if(isVendorShop){
-
   shopValues={
    shop_name:document.getElementById("profileShopName").value.trim(),
    location:document.getElementById("profileShopLocation").value.trim(),
@@ -1692,57 +705,27 @@ async function saveProfileChanges(){
    bank_account_name:document.getElementById("profileShopAccountName").value.trim(),
    bank_account_number:document.getElementById("profileShopAccountNumber").value.trim()
   };
-
   logoFile=document.getElementById("profileShopLogo").files[0];
-
-  if(!shopValues.shop_name||!shopValues.location||!shopValues.public_phone){
-   return toast("Enter your shop name, location and WhatsApp number.");
-  }
-
-  if(shopValues.bank_account_number&&
-     !/^\d{10}$/.test(shopValues.bank_account_number)){
-   return toast("Bank account number must contain exactly 10 digits.");
-  }
-
+  if(!shopValues.shop_name||!shopValues.location||!shopValues.public_phone)return toast("Enter your shop name, location and WhatsApp number.");
+  if(shopValues.bank_account_number&&!/^\d{10}$/.test(shopValues.bank_account_number))return toast("Bank account number must contain exactly 10 digits.");
  }
 
  const button=document.getElementById("saveProfileButton");
  const oldText=button.textContent;
-
  button.disabled=true;
  button.textContent="Saving...";
 
  try{
-
-  /*
-   * Update the user's profile.
-   */
-
   const {data:updatedProfile,error:profileError}=await sb.from("profiles")
-   .update({
-    full_name:fullName,
-    phone:phone,
-    role:newRole
-   })
+   .update({full_name:fullName,phone:phone})
    .eq("id",currentUser.id)
    .select()
    .maybeSingle();
 
-  if(profileError){
-   toast("Profile update error: "+profileError.message);
-   return;
-  }
-
-  /*
-   * Keep Supabase Auth metadata in sync.
-   */
+  if(profileError){toast("Profile update error: "+profileError.message);return}
 
   const {data:authData,error:authError}=await sb.auth.updateUser({
-   data:{
-    full_name:fullName,
-    phone:phone,
-    account_type:newRole
-   }
+   data:{full_name:fullName,phone:phone}
   });
 
   if(authError){
@@ -1752,148 +735,64 @@ async function saveProfileChanges(){
    return;
   }
 
-  if(authData?.user){
-   currentUser=authData.user;
-  }
+  if(authData?.user)currentUser=authData.user;
 
-  myProfile=updatedProfile||{
-   ...(myProfile||{}),
-   id:currentUser.id,
-   full_name:fullName,
-   phone:phone,
-   role:newRole
-  };
-
-  /*
-   * Update vendor shop information only when the user
-   * already owns a shop and is currently a vendor.
-   */
+  myProfile=updatedProfile||{...(myProfile||{}),id:currentUser.id,full_name:fullName,phone:phone};
 
   if(isVendorShop){
-
    let logoUrl=myShop.logo_url||null;
-
    if(logoFile){
-
     logoUrl=await uploadPublic("shop-logos",logoFile);
-
-    if(!logoUrl){
-     toast("Profile saved, but shop logo upload failed.");
-     await loadAccount();
-     return;
-    }
-
+    if(!logoUrl){toast("Profile saved, but shop logo upload failed.");await loadAccount();return}
    }
-
-   const shopUpdate={
-    ...shopValues,
-    logo_url:logoUrl
-   };
-
    const {error:shopError}=await sb.from("shops")
-    .update(shopUpdate)
+    .update({...shopValues,logo_url:logoUrl})
     .eq("id",myShop.id)
     .eq("owner_id",currentUser.id);
 
-   if(shopError){
-    toast("Profile saved, but shop update failed: "+shopError.message);
-    await loadAccount();
-    return;
-   }
-
+   if(shopError){toast("Profile saved, but shop update failed: "+shopError.message);await loadAccount();return}
   }
 
   await ensureProfile();
   await getMyShop();
-
   document.getElementById("profileShopLogo").value="";
-
   await loadAccount();
-
-  if(oldRole!==newRole){
-
-   toast("Profile saved. Your account type has changed.");
-
-   if(newRole==="vendor"){
-    show("vendor");
-    await loadVendor();
-   }else if(newRole==="delivery"){
-    show("delivery");
-    await loadDelivery();
-   }else{
-    show("account");
-   }
-
-  }else{
-
-   toast("Your profile has been updated successfully.");
-
-  }
-
   await loadPublicData();
+  await refreshMenu();
+  toast("Your profile has been updated successfully.");
 
  }catch(error){
-
   console.error("Save profile error:",error);
   toast("Unable to save profile. Please try again.");
-
  }finally{
-
   button.disabled=false;
   button.textContent=oldText;
-
  }
-
 }
-
 
 /* SHOP LOGO PREVIEW */
 
 document.getElementById("profileShopLogo").addEventListener("change",function(){
-
  const file=this.files?.[0];
-
  if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  toast("Please select an image file.");
-  this.value="";
-  return;
- }
-
- const preview=document.getElementById("profileShopLogoPreview");
-
- preview.src=URL.createObjectURL(file);
-
+ if(!file.type.startsWith("image/")){toast("Please select an image file.");this.value="";return}
+ document.getElementById("profileShopLogoPreview").src=URL.createObjectURL(file);
 });
-
 
 /* STORAGE */
 
 async function uploadPublic(bucket,file){
-
  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");
-
  const path=currentUser.id+"/"+Date.now()+"."+ext;
-
  const {error}=await sb.storage.from(bucket).upload(path,file,{upsert:true});
-
- if(error){
-  toast(error.message);
-  return null;
- }
-
+ if(error){toast(error.message);return null}
  return sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
-
 }
-
 
 /* SHOP REGISTRATION */
 
 async function saveShop(){
-
  if(!currentUser)return toast("Please login first.");
-
  if(accountType()!=="vendor")return toast("Please register as a vendor first.");
 
  const name=document.getElementById("shopName").value.trim();
@@ -1902,172 +801,84 @@ async function saveShop(){
  const description=document.getElementById("shopDescription").value.trim();
 
  if(!name||!loc||!phone)return toast("Enter your business name, location and phone.");
-
  await getMyShop();
-
  if(myShop)return toast("You already have a shop application.");
 
  let logo_url=null;
-
  const file=document.getElementById("shopLogo").files[0];
-
- if(file){
-  logo_url=await uploadPublic("shop-logos",file);
-  if(!logo_url)return;
- }
+ if(file){logo_url=await uploadPublic("shop-logos",file);if(!logo_url)return}
 
  const {error}=await sb.from("shops").insert({
-  owner_id:currentUser.id,
-  shop_name:name,
-  location:loc,
-  public_phone:phone,
-  description,
+  owner_id:currentUser.id,shop_name:name,location:loc,public_phone:phone,description,
   bank_name:document.getElementById("shopBank").value.trim(),
   bank_account_name:document.getElementById("shopAccountName").value.trim(),
   bank_account_number:document.getElementById("shopAccountNumber").value.trim(),
-  logo_url,
-  status:"pending"
+  logo_url,status:"pending"
  });
-
  if(error)return toast(error.message);
 
  toast("Shop application submitted. Await admin approval.");
-
  await getMyShop();
  show("vendor");
  await loadVendor();
-
 }
-
 
 async function getMyShop(){
-
- if(!currentUser){
-  myShop=null;
-  return null;
- }
-
- const {data,error}=await sb.from("shops")
-  .select("*")
-  .eq("owner_id",currentUser.id)
-  .order("created_at",{ascending:false})
-  .limit(1);
-
- if(error){
-  console.log("My shop error:",error.message);
-  myShop=null;
-  return null;
- }
-
+ if(!currentUser){myShop=null;return null}
+ const {data,error}=await sb.from("shops").select("*").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(1);
+ if(error){console.log("My shop error:",error.message);myShop=null;return null}
  myShop=data?.[0]||null;
-
  return myShop;
-
 }
 
-
-/* VENDOR DASHBOARD */
+/* VENDOR */
 
 async function loadVendor(){
-
  const status=document.getElementById("vendorStatus");
  const content=document.getElementById("vendorContent");
-
- if(!currentUser){
-  status.textContent="Please login first.";
-  content.classList.add("hidden");
-  return;
- }
-
- if(accountType()!=="vendor"){
-  status.textContent="This dashboard is for vendor accounts only.";
-  content.classList.add("hidden");
-  return;
- }
+ if(!currentUser){status.textContent="Please login first.";content.classList.add("hidden");return}
+ if(accountType()!=="vendor"){status.textContent="This dashboard is for vendor accounts only.";content.classList.add("hidden");return}
 
  await getMyShop();
-
  if(!myShop){
   status.innerHTML='<p>You have not registered a shop yet.</p><button onclick="show(&quot;shopRegister&quot;)">Register Your Shop</button>';
-  content.classList.add("hidden");
-  return;
+  content.classList.add("hidden");return;
  }
 
  if(myShop.status!=="approved"){
-
-  status.innerHTML=`
-
-   <h3>${esc(myShop.shop_name)}</h3>
-
-   <p>Status:
-    <span class="badge ${myShop.status==="rejected"?"red":"yellow"}">
-     ${esc(myShop.status)}
-    </span>
-   </p>
-
-   <p>${myShop.status==="rejected"
-    ?"Your application was rejected. Please contact the administrator."
-    :"Your shop application is waiting for administrator approval."
-   }</p>
-
-  `;
-
-  content.classList.add("hidden");
-  return;
-
+  status.innerHTML=`<h3>${esc(myShop.shop_name)}</h3><p>Status: <span class="badge ${myShop.status==="rejected"?"red":"yellow"}">${esc(myShop.status)}</span></p><p>${myShop.status==="rejected"?"Your application was rejected. Please contact the administrator.":"Your shop application is waiting for administrator approval."}</p>`;
+  content.classList.add("hidden");return;
  }
 
- status.innerHTML=`
-
-  <h3>${esc(myShop.shop_name)}</h3>
-  <span class="badge green">Approved Vendor</span>
-
- `;
-
+ status.innerHTML=`<h3>${esc(myShop.shop_name)}</h3><span class="badge green">Approved Vendor</span>`;
  content.classList.remove("hidden");
-
  document.getElementById("editShopName").value=myShop.shop_name||"";
  document.getElementById("editShopLocation").value=myShop.location||"";
  document.getElementById("editShopPhone").value=myShop.public_phone||"";
  document.getElementById("editShopDescription").value=myShop.description||"";
-
  await loadMyProducts();
  await loadVendorOrders();
  await loadCommission();
-
 }
-
 
 async function updateShop(){
-
  if(!myShop)return toast("Shop not found.");
-
- const {error}=await sb.from("shops")
-  .update({
-   shop_name:document.getElementById("editShopName").value.trim(),
-   location:document.getElementById("editShopLocation").value.trim(),
-   public_phone:document.getElementById("editShopPhone").value.trim(),
-   description:document.getElementById("editShopDescription").value.trim()
-  })
-  .eq("id",myShop.id)
-  .eq("owner_id",currentUser.id);
-
+ const {error}=await sb.from("shops").update({
+  shop_name:document.getElementById("editShopName").value.trim(),
+  location:document.getElementById("editShopLocation").value.trim(),
+  public_phone:document.getElementById("editShopPhone").value.trim(),
+  description:document.getElementById("editShopDescription").value.trim()
+ }).eq("id",myShop.id).eq("owner_id",currentUser.id);
  if(error)return toast(error.message);
-
  toast("Shop information updated.");
-
  await getMyShop();
  await loadPublicData();
-
 }
 
-
-/* PRODUCT REGISTRATION */
+/* PRODUCTS */
 
 async function addProduct(){
-
  if(!currentUser)return toast("Please login first.");
-
  if(!myShop||myShop.status!=="approved")return toast("Your shop must be approved first.");
 
  const name=document.getElementById("productName").value.trim();
@@ -2076,18 +887,12 @@ async function addProduct(){
  const stock=Number(document.getElementById("productStock").value);
  const file=document.getElementById("productImage").files[0];
 
- if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0){
-  return toast("Enter valid product details.");
- }
+ if(!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0)return toast("Enter valid product details.");
 
  let image_url=null;
+ if(file){image_url=await uploadPublic("Product-images",file);if(!image_url)return}
 
- if(file){
-  image_url=await uploadPublic("Product-images",file);
-  if(!image_url)return;
- }
-
-const {error}=await sb.from("products").insert({
+ const {error}=await sb.from("products").insert({
   owner_id:currentUser.id,
   shop_id:myShop.id,
   name:name,
@@ -2097,600 +902,251 @@ const {error}=await sb.from("products").insert({
   stock:Number(stock),
   image_url:image_url,
   status:"active"
-});
+ });
+
  if(error){
-
   console.error("Product upload:",error);
-
-  if(error.message?.toLowerCase().includes("schema cache")){
-   return toast("Product database schema needs refreshing. Please contact administrator.");
-  }
-
+  if(error.message?.toLowerCase().includes("schema cache"))return toast("Product database schema needs refreshing. Please contact administrator.");
   return toast("Product upload error: "+error.message);
-
  }
 
  toast("Product added successfully.");
-
- ["productName","productDescription","productPrice","productStock","productImage"].forEach(id=>{
-  document.getElementById(id).value="";
- });
-
+ ["productName","productDescription","productPrice","productStock","productImage"].forEach(id=>document.getElementById(id).value="");
  await loadMyProducts();
  await loadPublicData();
-
 }
 
-
 async function loadMyProducts(){
-
  if(!myShop)return;
-
- const {data,error}=await sb.from("products")
-  .select("*")
-  .eq("shop_id",myShop.id)
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await sb.from("products").select("*").eq("shop_id",myShop.id).order("created_at",{ascending:false});
  const box=document.getElementById("myProducts");
-
- if(error){
-  box.innerHTML=esc(error.message);
-  return;
- }
-
- if(!data?.length){
-  box.innerHTML='<p class="empty">No products added yet.</p>';
-  return;
- }
-
+ if(error){box.innerHTML=esc(error.message);return}
+ if(!data?.length){box.innerHTML='<p class="empty">No products added yet.</p>';return}
  box.innerHTML=data.map(p=>`
-
   <div class="order-box">
-
    <b>${esc(p.product_name||"Product")}</b>
    <p>${esc(p.description||"")}</p>
    <p>${naira(p.price)} | Stock: ${Number(p.stock||0)}</p>
-
    <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span>
-
    <div class="actions">
-
     <button onclick="updateStock('${p.id}',${Number(p.stock||0)})">Update Stock</button>
-
     <button class="danger" onclick="deleteProduct('${p.id}')">Remove Product</button>
-
    </div>
-
-  </div>
-
- `).join("");
-
+  </div>`).join("");
 }
-
 
 async function updateStock(id,old){
-
  if(!myShop)return toast("Shop not found.");
-
  const value=prompt("Enter new stock quantity:",old);
-
  if(value===null)return;
-
  const stock=Number(value);
-
  if(!Number.isInteger(stock)||stock<0)return toast("Enter a valid stock quantity.");
-
- const {error}=await sb.from("products")
-  .update({stock})
-  .eq("id",id)
-  .eq("shop_id",myShop.id);
-
+ const {error}=await sb.from("products").update({stock}).eq("id",id).eq("shop_id",myShop.id);
  if(error)return toast(error.message);
-
  toast("Stock updated.");
-
  await loadMyProducts();
  await loadPublicData();
-
 }
-
 
 async function deleteProduct(id){
-
  if(!myShop)return;
-
  if(!confirm("Remove this product from the marketplace?"))return;
-
- const {error}=await sb.from("products")
-  .update({status:"inactive"})
-  .eq("id",id)
-  .eq("shop_id",myShop.id);
-
+ const {error}=await sb.from("products").update({status:"inactive"}).eq("id",id).eq("shop_id",myShop.id);
  if(error)return toast(error.message);
-
  toast("Product removed from marketplace.");
-
  await loadMyProducts();
  await loadPublicData();
-
 }
-
 
 /* PUBLIC DATA */
 
 async function loadPublicData(){
-
  const homeBox=document.getElementById("homeProducts");
  const homeShopsBox=document.getElementById("homeShops");
-
  homeBox.innerHTML='<p class="empty">Loading products...</p>';
  homeShopsBox.innerHTML='<p class="empty">Loading shops...</p>';
 
- const {data:shops,error:shopError}=await sb.from("shops")
-  .select("*")
-  .eq("status","approved")
-  .order("shop_name");
-
+ const {data:shops,error:shopError}=await sb.from("shops").select("*").eq("status","approved").order("shop_name");
  if(shopError){
-
   approvedShops=[];
-
   homeShopsBox.innerHTML="Unable to load shops: "+esc(shopError.message);
-
   document.getElementById("shopsList").innerHTML="Unable to load shops: "+esc(shopError.message);
-
  }else{
-
   approvedShops=(shops||[]).filter(s=>s.shop_name);
-
   renderHomeShops();
   renderShops();
-
  }
 
- const {data:products,error:productError}=await sb.from("products")
-  .select("*")
-  .eq("status","active")
-  .order("created_at",{ascending:false});
-
- if(productError){
-
-  homeProducts=[];
-  homeBox.innerHTML="Unable to load products: "+esc(productError.message);
-
-  return;
-
- }
-
+ const {data:products,error:productError}=await sb.from("products").select("*").eq("status","active").order("created_at",{ascending:false});
+ if(productError){homeProducts=[];homeBox.innerHTML="Unable to load products: "+esc(productError.message);return}
  const shopIds=new Set(approvedShops.map(s=>String(s.id)));
-
  homeProducts=(products||[]).filter(p=>shopIds.has(String(p.shop_id)));
-
  renderHomeProducts();
  searchHomeProducts();
-
 }
-
 
 function featuredProductCard(p){
-
  const shop=shopForProduct(p);
  const stock=available(p);
-
  return `
-
   <div class="featured-card">
-
-   <img class="featured-image"
-    src="${esc(imageFallback(p.image_url))}"
-    alt="${esc(p.product_name||"Product")}"
-    onerror="this.src='https://placehold.co/400x300?text=Product'">
-
+   <img class="featured-image" src="${esc(imageFallback(p.image_url))}" alt="${esc(p.product_name||"Product")}" onerror="this.src='https://placehold.co/400x300?text=Product'">
    <div class="featured-content">
-
     <span class="featured-label">DAURA VENDORS</span>
-
     <h3 class="featured-name">${esc(p.product_name||"Product")}</h3>
-
     <div class="featured-price">${naira(p.price)}</div>
-
     <p class="featured-description">${esc(p.description||"")}</p>
-
     <p class="featured-seller">Sold by: <b>${esc(shop.shop_name||"Daura Vendor")}</b></p>
-
-    <button class="featured-order"
-     onclick="orderWhatsApp('${p.id}')"
-     ${stock<=0?"disabled":""}>
-     ${stock<=0?"Out of Stock":"View & Order"}
-    </button>
-
+    <button class="featured-order" onclick="orderWhatsApp('${p.id}')" ${stock<=0?"disabled":""}>${stock<=0?"Out of Stock":"View & Order"}</button>
    </div>
-
-  </div>
-
- `;
-
+  </div>`;
 }
-
 
 function renderHomeProducts(){
-
  const box=document.getElementById("homeProducts");
-
- box.innerHTML=homeProducts.length
-  ?homeProducts.slice(0,30).map(featuredProductCard).join("")
-  :'<p class="empty">No products available at the moment.</p>';
-
+ box.innerHTML=homeProducts.length?homeProducts.slice(0,30).map(featuredProductCard).join(""):'<p class="empty">No products available at the moment.</p>';
 }
-
-
-/* SHOP CARDS */
 
 function shopCard(s){
-
  return `
-
   <div class="shop-card">
-
-   <img class="shop-logo"
-    src="${esc(imageFallback(s.logo_url))}"
-    alt="${esc(s.shop_name)}"
-    onerror="this.src='https://placehold.co/100x100?text=Shop'"
-    onclick="openShop('${s.id}')">
-
-   <h3 onclick="openShop('${s.id}')" style="cursor:pointer">
-    ${esc(s.shop_name)}
-   </h3>
-
+   <img class="shop-logo" src="${esc(imageFallback(s.logo_url))}" alt="${esc(s.shop_name)}" onerror="this.src='https://placehold.co/100x100?text=Shop'" onclick="openShop('${s.id}')">
+   <h3 onclick="openShop('${s.id}')" style="cursor:pointer">${esc(s.shop_name)}</h3>
    <p class="muted">${esc(s.location||"")}</p>
-
    <button onclick="openShop('${s.id}')">Visit Shop</button>
-
-  </div>
-
- `;
-
+  </div>`;
 }
-
 
 function renderHomeShops(){
-
  const box=document.getElementById("homeShops");
-
- box.innerHTML=approvedShops.length
-  ?approvedShops.slice(0,12).map(shopCard).join("")
-  :'<p class="empty">No approved shops yet.</p>';
-
+ box.innerHTML=approvedShops.length?approvedShops.slice(0,12).map(shopCard).join(""):'<p class="empty">No approved shops yet.</p>';
 }
-
 
 async function loadShops(){
-
  if(!approvedShops.length)await loadPublicData();
-
  renderShops();
-
 }
-
 
 function renderShops(){
-
  const box=document.getElementById("shopsList");
-
  if(!box)return;
-
  const term=(document.getElementById("shopsSearch")?.value||"").trim().toLowerCase();
-
- const filtered=approvedShops.filter(s=>
-  !term||
-  (s.shop_name||"").toLowerCase().includes(term)||
-  (s.location||"").toLowerCase().includes(term)
- );
-
- box.innerHTML=filtered.length
-  ?filtered.map(shopCard).join("")
-  :'<p class="empty">No matching shops found.</p>';
-
+ const filtered=approvedShops.filter(s=>!term||(s.shop_name||"").toLowerCase().includes(term)||(s.location||"").toLowerCase().includes(term));
+ box.innerHTML=filtered.length?filtered.map(shopCard).join(""):'<p class="empty">No matching shops found.</p>';
 }
-
 
 function searchHomeProducts(){
-
  const term=(document.getElementById("globalSearch")?.value||"").trim().toLowerCase();
-
  const box=document.getElementById("homeSearchResults");
-
- if(!term){
-  box.innerHTML="";
-  return;
- }
-
+ if(!term){box.innerHTML="";return}
  const results=homeProducts.filter(p=>{
-
   const shop=shopForProduct(p);
-
-  return (p.product_name||"").toLowerCase().includes(term)||
-   (p.description||"").toLowerCase().includes(term)||
-   (shop.shop_name||"").toLowerCase().includes(term);
-
+  return (p.product_name||"").toLowerCase().includes(term)||(p.description||"").toLowerCase().includes(term)||(shop.shop_name||"").toLowerCase().includes(term);
  });
-
- box.innerHTML=`
-
-  <h3>Search Results (${results.length})</h3>
-
-  <div class="featured-grid">
-   ${results.length
-    ?results.map(featuredProductCard).join("")
-    :'<p class="empty">No matching products found.</p>'
-   }
-  </div>
-
- `;
-
+ box.innerHTML=`<h3>Search Results (${results.length})</h3><div class="featured-grid">${results.length?results.map(featuredProductCard).join(""):'<p class="empty">No matching products found.</p>'}</div>`;
 }
-
 
 /* VISIT SHOP */
 
 async function openShop(id){
-
  show("shopView");
-
  document.getElementById("shopDetails").innerHTML='<p class="empty">Loading shop...</p>';
  document.getElementById("shopProducts").innerHTML='<p class="empty">Loading products...</p>';
 
- const {data:shop,error}=await sb.from("shops")
-  .select("*")
-  .eq("id",id)
-  .eq("status","approved")
-  .maybeSingle();
-
- if(error){
-  document.getElementById("shopDetails").innerHTML=esc(error.message);
-  return;
- }
-
- if(!shop){
-  document.getElementById("shopDetails").innerHTML='<p class="empty">Shop not found or not approved.</p>';
-  return;
- }
+ const {data:shop,error}=await sb.from("shops").select("*").eq("id",id).eq("status","approved").maybeSingle();
+ if(error){document.getElementById("shopDetails").innerHTML=esc(error.message);return}
+ if(!shop){document.getElementById("shopDetails").innerHTML='<p class="empty">Shop not found or not approved.</p>';return}
 
  document.getElementById("shopDetails").innerHTML=`
-
   <div class="shop-card">
-
-   <img class="shop-logo"
-    src="${esc(imageFallback(shop.logo_url))}"
-    onerror="this.src='https://placehold.co/100x100?text=Shop'">
-
+   <img class="shop-logo" src="${esc(imageFallback(shop.logo_url))}" onerror="this.src='https://placehold.co/100x100?text=Shop'">
    <h2>${esc(shop.shop_name)}</h2>
    <p>${esc(shop.location||"")}</p>
    <p>${esc(shop.description||"")}</p>
    <p class="muted">WhatsApp: ${esc(shop.public_phone||"Not provided")}</p>
+  </div>`;
 
-  </div>
-
- `;
-
- const {data,error:productError}=await sb.from("products")
-  .select("*")
-  .eq("shop_id",id)
-  .eq("status","active")
-  .order("created_at",{ascending:false});
-
- if(productError){
-  document.getElementById("shopProducts").innerHTML=esc(productError.message);
-  return;
- }
-
+ const {data,error:productError}=await sb.from("products").select("*").eq("shop_id",id).eq("status","active").order("created_at",{ascending:false});
+ if(productError){document.getElementById("shopProducts").innerHTML=esc(productError.message);return}
  const products=data||[];
-
  products.forEach(p=>{
-
   const existing=homeProducts.findIndex(x=>String(x.id)===String(p.id));
-
-  if(existing>=0)homeProducts[existing]=p;
-  else homeProducts.push(p);
-
+  if(existing>=0)homeProducts[existing]=p;else homeProducts.push(p);
  });
-
- document.getElementById("shopProducts").innerHTML=products.length
-  ?products.map(p=>featuredProductCard(p)).join("")
-  :'<p class="empty">This shop has no products yet.</p>';
-
+ document.getElementById("shopProducts").innerHTML=products.length?products.map(p=>featuredProductCard(p)).join(""):'<p class="empty">This shop has no products yet.</p>';
 }
-
 
 /* CUSTOMER ORDERS */
 
 async function loadCustomerOrders(){
-
  if(!currentUser)return;
-
- const {data,error}=await sb.from("orders")
-  .select("*")
-  .eq("customer_id",currentUser.id)
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await sb.from("orders").select("*").eq("customer_id",currentUser.id).order("created_at",{ascending:false});
  const box=document.getElementById("customerOrders");
-
- if(error){
-  box.innerHTML=esc(error.message);
-  return;
- }
-
- box.innerHTML=data?.length
-  ?data.map(o=>`
-
-   <div class="order-box">
-
-    <b>Order ID: ${esc(o.id)}</b>
-    <p>Total: ${naira(o.total_amount||o.total||0)}</p>
-    <p>Status: ${esc(o.status||"Pending")}</p>
-    <p>Payment: ${esc(o.payment_status||"Pending")}</p>
-
-   </div>
-
-  `).join("")
-  :'<p class="empty">You have no orders yet. New product orders are placed directly with vendors on WhatsApp.</p>';
-
+ if(error){box.innerHTML=esc(error.message);return}
+ box.innerHTML=data?.length?data.map(o=>`
+  <div class="order-box">
+   <b>Order ID: ${esc(o.id)}</b>
+   <p>Total: ${naira(o.total_amount||o.total||0)}</p>
+   <p>Status: ${esc(o.status||"Pending")}</p>
+   <p>Payment: ${esc(o.payment_status||"Pending")}</p>
+  </div>`).join(""):'<p class="empty">You have no orders yet. New product orders are placed directly with vendors on WhatsApp.</p>';
 }
-
 
 async function loadVendorOrders(){
-
- document.getElementById("vendorOrders").innerHTML=
-  '<p class="empty">New product orders are handled directly through WhatsApp messages to your shop.</p>';
-
+ document.getElementById("vendorOrders").innerHTML='<p class="empty">New product orders are handled directly through WhatsApp messages to your shop.</p>';
 }
-
 
 /* COMMISSION */
 
 async function loadCommission(){
-
  if(!myShop)return;
-
- const {data,error}=await sb.from("commission_payments")
-  .select("amount,status,created_at")
-  .eq("vendor_id",currentUser.id)
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await sb.from("commission_payments").select("amount,status,created_at").eq("vendor_id",currentUser.id).order("created_at",{ascending:false});
  const box=document.getElementById("vendorCommission");
-
- if(error){
-  box.innerHTML=esc(error.message);
-  return;
- }
-
- box.innerHTML=data?.length
-  ?data.map(p=>`
-
-   <div class="order-box">
-    <b>${naira(p.amount)}</b>
-    <p>Status: ${esc(p.status)}</p>
-   </div>
-
-  `).join("")
-  :'<p class="empty">No commission records found.</p>';
-
- box.innerHTML+=`
-
-  <hr>
-  <h4>Submit Commission Payment</h4>
-  <input id="commissionAmount" type="number" placeholder="Amount paid">
-  <input id="commissionReference" placeholder="Payment reference">
-  <input id="commissionReceipt" type="file" accept="image/*,.pdf">
-  <button onclick="submitCommission()">Submit Payment</button>
-
- `;
-
+ if(error){box.innerHTML=esc(error.message);return}
+ box.innerHTML=data?.length?data.map(p=>`
+  <div class="order-box"><b>${naira(p.amount)}</b><p>Status: ${esc(p.status)}</p></div>`).join(""):'<p class="empty">No commission records found.</p>';
+ box.innerHTML+=`<hr><h4>Submit Commission Payment</h4><input id="commissionAmount" type="number" placeholder="Amount paid"><input id="commissionReference" placeholder="Payment reference"><input id="commissionReceipt" type="file" accept="image/*,.pdf"><button onclick="submitCommission()">Submit Payment</button>`;
 }
 
-
 async function submitCommission(){
-
  if(!currentUser)return toast("Login first.");
-
  const amount=Number(document.getElementById("commissionAmount").value);
  const reference=document.getElementById("commissionReference").value.trim();
  const file=document.getElementById("commissionReceipt").files[0];
-
  if(amount<=0||!file)return toast("Enter amount and upload receipt.");
-
  const receipt_url=await uploadPublic("payment-proofs",file);
-
  if(!receipt_url)return;
-
- const {error}=await sb.from("commission_payments").insert({
-  vendor_id:currentUser.id,
-  amount,
-  receipt_url,
-  payment_reference:reference,
-  status:"pending"
- });
-
+ const {error}=await sb.from("commission_payments").insert({vendor_id:currentUser.id,amount,receipt_url,payment_reference:reference,status:"pending"});
  if(error)return toast(error.message);
-
  toast("Commission payment submitted.");
-
  await loadCommission();
-
 }
-
 
 /* DELIVERY */
 
 async function loadDelivery(){
-
  const status=document.getElementById("deliveryStatus");
  const content=document.getElementById("deliveryContent");
+ if(!currentUser){status.textContent="Please login first.";content.classList.add("hidden");return}
+ if(accountType()!=="delivery"){status.textContent="This dashboard is for delivery agent accounts only.";content.classList.add("hidden");return}
 
- if(!currentUser){
-  status.textContent="Please login first.";
-  content.classList.add("hidden");
-  return;
- }
-
- if(accountType()!=="delivery"){
-  status.textContent="This dashboard is for delivery agent accounts only.";
-  content.classList.add("hidden");
-  return;
- }
-
- const {data,error}=await sb.from("delivery_men")
-  .select("*")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
-
- if(error){
-  status.innerHTML="Unable to load delivery details: "+esc(error.message);
-  content.classList.add("hidden");
-  return;
- }
+ const {data,error}=await sb.from("delivery_men").select("*").eq("user_id",currentUser.id).maybeSingle();
+ if(error){status.innerHTML="Unable to load delivery details: "+esc(error.message);content.classList.add("hidden");return}
 
  if(data){
-
   document.getElementById("deliveryName").value=data.full_name||"";
   document.getElementById("deliveryPhone").value=data.phone||"";
   document.getElementById("deliveryLocation").value=data.location||"";
-
-  status.innerHTML=`
-
-   <p>Application status:
-    <span class="badge ${
-     data.status==="approved"?"green":
-     data.status==="rejected"?"red":"yellow"
-    }">${esc(data.status||"pending")}</span>
-   </p>
-
-   <p>${data.status==="approved"
-    ?"Your delivery account has been approved."
-    :data.status==="rejected"
-     ?"Your application was rejected. Contact the administrator."
-     :"Your application is waiting for administrator approval."
-   }</p>
-
-  `;
-
+  status.innerHTML=`<p>Application status: <span class="badge ${data.status==="approved"?"green":data.status==="rejected"?"red":"yellow"}">${esc(data.status||"pending")}</span></p><p>${data.status==="approved"?"Your delivery account has been approved.":data.status==="rejected"?"Your application was rejected. Contact the administrator.":"Your application is waiting for administrator approval."}</p>`;
  }else{
-
   status.textContent="Complete your delivery registration below.";
-
  }
-
  content.classList.remove("hidden");
-
 }
 
-
 async function saveDelivery(){
-
  if(!currentUser)return toast("Please login first.");
-
  if(accountType()!=="delivery")return toast("Please register as a delivery agent.");
-
  const payload={
   user_id:currentUser.id,
   full_name:document.getElementById("deliveryName").value.trim(),
@@ -2698,491 +1154,207 @@ async function saveDelivery(){
   location:document.getElementById("deliveryLocation").value.trim(),
   status:"pending"
  };
-
  if(!payload.full_name||!payload.phone||!payload.location)return toast("Fill in all delivery details.");
-
- const {error}=await sb.from("delivery_men")
-  .upsert(payload,{onConflict:"user_id"});
-
+ const {error}=await sb.from("delivery_men").upsert(payload,{onConflict:"user_id"});
  if(error)return toast("Delivery registration error: "+error.message);
-
  toast("Delivery application submitted. Await admin approval.");
-
  await loadDelivery();
-
 }
-
 
 /* ADMIN */
 
 async function isAdmin(){
-
  if(!currentUser)return false;
-
- const {data,error}=await sb.from("admin_users")
-  .select("user_id")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
-
- if(error){
-  console.error("Admin check:",error.message);
-  return false;
- }
-
+ const {data,error}=await sb.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+ if(error){console.error("Admin check:",error.message);return false}
  return !!data;
-
 }
 
-
 async function loadAdmin(){
-
  const status=document.getElementById("adminStatus");
  const content=document.getElementById("adminContent");
-
- if(!currentUser){
-  status.textContent="Please login first.";
-  content.classList.add("hidden");
-  return;
- }
-
- if(!await isAdmin()){
-  status.textContent="Access denied. Administrator only.";
-  content.classList.add("hidden");
-  return;
- }
-
+ if(!currentUser){status.textContent="Please login first.";content.classList.add("hidden");return}
+ if(!await isAdmin()){status.textContent="Access denied. Administrator only.";content.classList.add("hidden");return}
  status.innerHTML='<span class="badge green">Administrator Access Granted</span>';
-
  content.classList.remove("hidden");
-
  await loadAdminShops();
  await loadAdminDeliveries();
  await loadAdminProducts();
  await loadAdminCommissions();
-
 }
 
-
-/* ADMIN SHOPS: SEARCH, APPROVE, REJECT AND DELETE */
+/* ADMIN SHOPS */
 
 async function loadAdminShops(){
-
  const box=document.getElementById("adminShops");
-
  box.innerHTML='<p class="empty">Loading shops...</p>';
-
- const {data,error}=await sb.from("shops")
-  .select("*")
-  .in("status",["pending","approved","rejected"])
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await sb.from("shops").select("*").in("status",["pending","approved","rejected"]).order("created_at",{ascending:false});
  if(error){
-
   adminShopsCache=[];
-
-  box.innerHTML=`
-
-   <div class="notice">
-    Unable to load shops: ${esc(error.message)}
-    <p>Check shops SELECT permission in Supabase.</p>
-   </div>
-
-  `;
-
+  box.innerHTML=`<div class="notice">Unable to load shops: ${esc(error.message)}<p>Check shops SELECT permission in Supabase.</p></div>`;
   return;
-
  }
-
  adminShopsCache=data||[];
-
  renderAdminShops();
-
 }
 
-
 function renderAdminShops(){
-
  const box=document.getElementById("adminShops");
-
  if(!box)return;
-
- const term=(document.getElementById("adminShopSearch")?.value||"")
-  .trim()
-  .toLowerCase();
-
- const filtered=adminShopsCache.filter(s=>{
-
-  return !term||
-   (s.shop_name||"").toLowerCase().includes(term)||
-   (s.location||"").toLowerCase().includes(term)||
-   (s.public_phone||"").toLowerCase().includes(term)||
-   (s.status||"").toLowerCase().includes(term);
-
- });
-
+ const term=(document.getElementById("adminShopSearch")?.value||"").trim().toLowerCase();
+ const filtered=adminShopsCache.filter(s=>!term||(s.shop_name||"").toLowerCase().includes(term)||(s.location||"").toLowerCase().includes(term)||(s.public_phone||"").toLowerCase().includes(term)||(s.status||"").toLowerCase().includes(term));
  const pending=adminShopsCache.filter(s=>s.status==="pending");
  const approved=adminShopsCache.filter(s=>s.status==="approved");
  const rejected=adminShopsCache.filter(s=>s.status==="rejected");
 
  box.innerHTML=`
-
-  <div class="notice">
-   Total shops: <b>${adminShopsCache.length}</b><br>
-   Pending applications: <b>${pending.length}</b><br>
-   Approved shops: <b>${approved.length}</b><br>
-   Rejected shops: <b>${rejected.length}</b><br>
-   Search results: <b>${filtered.length}</b>
-  </div>
-
+  <div class="notice">Total shops: <b>${adminShopsCache.length}</b><br>Pending applications: <b>${pending.length}</b><br>Approved shops: <b>${approved.length}</b><br>Rejected shops: <b>${rejected.length}</b><br>Search results: <b>${filtered.length}</b></div>
   ${filtered.length?filtered.map(s=>`
-
    <div class="order-box">
-
     <div class="shop-card">
-
-     <img class="shop-logo"
-      src="${esc(imageFallback(s.logo_url))}"
-      onerror="this.src='https://placehold.co/100x100?text=Shop'">
-
-     <b>${esc(s.shop_name)}</b>
-     <p>${esc(s.location||"")}</p>
-     <p>${esc(s.public_phone||"")}</p>
-
-     <span class="badge ${
-      s.status==="approved"?"green":
-      s.status==="rejected"?"red":"yellow"
-     }">${esc(s.status)}</span>
-
+     <img class="shop-logo" src="${esc(imageFallback(s.logo_url))}" onerror="this.src='https://placehold.co/100x100?text=Shop'">
+     <b>${esc(s.shop_name)}</b><p>${esc(s.location||"")}</p><p>${esc(s.public_phone||"")}</p>
+     <span class="badge ${s.status==="approved"?"green":s.status==="rejected"?"red":"yellow"}">${esc(s.status)}</span>
     </div>
-
     <p>${esc(s.description||"")}</p>
-
     <div class="actions">
-
-     ${s.status!=="approved"
-      ?`<button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>`
-      :""
-     }
-
-     ${s.status!=="rejected"
-      ?`<button class="gray" onclick="reviewShop('${s.id}','rejected')">Reject</button>`
-      :""
-     }
-
+     ${s.status!=="approved"?`<button class="green" onclick="reviewShop('${s.id}','approved')">Approve</button>`:""}
+     ${s.status!=="rejected"?`<button class="gray" onclick="reviewShop('${s.id}','rejected')">Reject</button>`:""}
     </div>
-
-    <div class="actions">
-
-     <button class="danger" onclick="deleteShop('${s.id}','${esc(s.shop_name)}')">
-      Delete Shop
-     </button>
-
-    </div>
-
-   </div>
-
-  `).join(""):'<p class="empty">No matching shops found.</p>'}
-
- `;
-
+    <div class="actions"><button class="danger" onclick="deleteShop('${s.id}','${esc(s.shop_name)}')">Delete Shop</button></div>
+   </div>`).join(""):'<p class="empty">No matching shops found.</p>'}`;
 }
-
 
 /* PERMANENT SHOP DELETION */
 
 async function deleteShop(id,name){
-
  if(!currentUser)return toast("Please login first.");
-
  if(!await isAdmin())return toast("Access denied. Administrator only.");
-
- const confirmed=confirm(
-  "PERMANENTLY DELETE THIS SHOP?\n\n"+
-  "Shop: "+name+"\n\n"+
-  "This will delete the shop and its products from the database.\n"+
-  "The vendor's login account will NOT be deleted.\n\n"+
-  "This action cannot be undone."
- );
-
+ const confirmed=confirm("PERMANENTLY DELETE THIS SHOP?\n\nShop: "+name+"\n\nThis will delete the shop and its products from the database.\nThe vendor's login account will NOT be deleted.\n\nThis action cannot be undone.");
  if(!confirmed)return;
-
- const {error}=await sb.rpc("admin_delete_shop",{
-  p_shop_id:id
- });
-
- if(error){
-
-  console.error("Delete shop error:",error);
-
-  return toast("Unable to delete shop: "+error.message);
-
- }
-
+ const {error}=await sb.rpc("admin_delete_shop",{p_shop_id:id});
+ if(error){console.error("Delete shop error:",error);return toast("Unable to delete shop: "+error.message)}
  adminShopsCache=adminShopsCache.filter(s=>String(s.id)!==String(id));
-
  toast("Shop and its products deleted successfully.");
-
  renderAdminShops();
-
  await loadAdminProducts();
  await loadPublicData();
-
- if(myShop&&String(myShop.id)===String(id)){
-  myShop=null;
- }
-
+ if(myShop&&String(myShop.id)===String(id))myShop=null;
 }
-
 
 /* REVIEW SHOP */
 
 async function reviewShop(id,status){
-
  if(!await isAdmin())return toast("Access denied.");
-
- if(!confirm(status==="rejected"
-  ?"Reject this vendor? Their products will be hidden from the shops list."
-  :"Approve this vendor and make their shop available?"))return;
+ if(!confirm(status==="rejected"?"Reject this vendor? Their products will be hidden from the shops list.":"Approve this vendor and make their shop available?"))return;
 
  if(status==="rejected"){
-
-  const {error:e}=await sb.from("products")
-   .update({status:"inactive"})
-   .eq("shop_id",id);
-
+  const {error:e}=await sb.from("products").update({status:"inactive"}).eq("shop_id",id);
   if(e)return toast("Unable to disable products: "+e.message);
-
  }
 
- const {error}=await sb.from("shops")
-  .update({status})
-  .eq("id",id);
-
+ const {error}=await sb.from("shops").update({status}).eq("id",id);
  if(error)return toast("Unable to update shop: "+error.message);
 
  if(status==="approved"){
-
-  const {error:e}=await sb.from("products")
-   .update({status:"active"})
-   .eq("shop_id",id);
-
+  const {error:e}=await sb.from("products").update({status:"active"}).eq("shop_id",id);
   if(e)toast("Shop approved, but products could not be restored: "+e.message);
-
  }
 
- toast(status==="approved"
-  ?"Vendor approved successfully."
-  :"Vendor rejected and hidden from shops.");
-
+ toast(status==="approved"?"Vendor approved successfully.":"Vendor rejected and hidden from shops.");
  await loadAdminShops();
  await loadAdminProducts();
  await loadPublicData();
-
 }
-
 
 /* ADMIN DELIVERY */
 
 async function loadAdminDeliveries(){
-
  const box=document.getElementById("adminDeliveries");
-
- const {data,error}=await sb.from("delivery_men")
-  .select("*")
-  .order("user_id",{ascending:false});
-
- if(error){
-  box.innerHTML="Unable to load delivery applications: "+esc(error.message);
-  return;
- }
-
- box.innerHTML=data?.length
-  ?data.map(d=>`
-
-   <div class="order-box">
-
-    <b>${esc(d.full_name)}</b>
-    <p>Phone: ${esc(d.phone)}</p>
-    <p>Location: ${esc(d.location)}</p>
-
-    <span class="badge ${
-     d.status==="approved"?"green":
-     d.status==="rejected"?"red":"yellow"
-    }">${esc(d.status||"pending")}</span>
-
-    <div class="actions">
-
-     <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">Approve</button>
-     <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">Reject</button>
-
-    </div>
-
+ const {data,error}=await sb.from("delivery_men").select("*").order("user_id",{ascending:false});
+ if(error){box.innerHTML="Unable to load delivery applications: "+esc(error.message);return}
+ box.innerHTML=data?.length?data.map(d=>`
+  <div class="order-box">
+   <b>${esc(d.full_name)}</b><p>Phone: ${esc(d.phone)}</p><p>Location: ${esc(d.location)}</p>
+   <span class="badge ${d.status==="approved"?"green":d.status==="rejected"?"red":"yellow"}">${esc(d.status||"pending")}</span>
+   <div class="actions">
+    <button class="green" onclick="reviewDelivery('${d.user_id}','approved')">Approve</button>
+    <button class="danger" onclick="reviewDelivery('${d.user_id}','rejected')">Reject</button>
    </div>
-
-  `).join("")
-  :'<p class="empty">No delivery applications found.</p>';
-
+  </div>`).join(""):'<p class="empty">No delivery applications found.</p>';
 }
-
 
 async function reviewDelivery(id,status){
-
+ if(!await isAdmin())return toast("Access denied.");
  if(!confirm("Change delivery application status to "+status+"?"))return;
-
- const {error}=await sb.from("delivery_men")
-  .update({status})
-  .eq("user_id",id);
-
+ const {error}=await sb.from("delivery_men").update({status}).eq("user_id",id);
  if(error)return toast(error.message);
-
  toast("Delivery application updated.");
-
  await loadAdminDeliveries();
-
 }
-
 
 /* ADMIN PRODUCTS */
 
 async function loadAdminProducts(){
-
  const box=document.getElementById("adminProducts");
-
- const {data,error}=await sb.from("products")
-  .select("*")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.innerHTML=esc(error.message);
-  return;
- }
-
+ const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+ if(error){box.innerHTML=esc(error.message);return}
  const products=data||[];
-
  const shopIds=[...new Set(products.map(p=>p.shop_id).filter(Boolean))];
-
  let shopMap={};
-
  if(shopIds.length){
-
-  const {data:shops}=await sb.from("shops")
-   .select("id,shop_name")
-   .in("id",shopIds);
-
-  (shops||[]).forEach(s=>{
-   shopMap[s.id]=s.shop_name;
-  });
-
+  const {data:shops}=await sb.from("shops").select("id,shop_name").in("id",shopIds);
+  (shops||[]).forEach(s=>{shopMap[s.id]=s.shop_name});
  }
-
- box.innerHTML=products.length
-  ?products.map(p=>`
-
-   <div class="order-box">
-
-    <b>${esc(p.product_name||"Product")}</b>
-    <p>Shop: ${esc(shopMap[p.shop_id]||"")}</p>
-    <p>Price: ${naira(p.price)}</p>
-    <p>Stock: ${Number(p.stock||0)}</p>
-
-    <p>Status:
-     <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span>
-    </p>
-
-    <button class="danger" onclick="adminDeleteProduct('${p.id}')">Remove Product</button>
-
-   </div>
-
-  `).join("")
-  :'<p class="empty">No products found.</p>';
-
+ box.innerHTML=products.length?products.map(p=>`
+  <div class="order-box">
+   <b>${esc(p.product_name||"Product")}</b><p>Shop: ${esc(shopMap[p.shop_id]||"")}</p>
+   <p>Price: ${naira(p.price)}</p><p>Stock: ${Number(p.stock||0)}</p>
+   <p>Status: <span class="badge ${p.status==="active"?"green":"red"}">${esc(p.status)}</span></p>
+   <button class="danger" onclick="adminDeleteProduct('${p.id}')">Remove Product</button>
+  </div>`).join(""):'<p class="empty">No products found.</p>';
 }
-
 
 async function adminDeleteProduct(id){
-
+ if(!await isAdmin())return toast("Access denied.");
  if(!confirm("Remove this product from the shops?"))return;
-
- const {error}=await sb.from("products")
-  .update({status:"inactive"})
-  .eq("id",id);
-
+ const {error}=await sb.from("products").update({status:"inactive"}).eq("id",id);
  if(error)return toast(error.message);
-
  toast("Product removed.");
-
  await loadAdminProducts();
  await loadPublicData();
-
 }
-
 
 /* ADMIN COMMISSIONS */
 
 async function loadAdminCommissions(){
-
- const {data,error}=await sb.from("commission_payments")
-  .select("*")
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await sb.from("commission_payments").select("*").order("created_at",{ascending:false});
  const box=document.getElementById("adminCommissions");
-
- if(error){
-  box.innerHTML=esc(error.message);
-  return;
- }
-
- box.innerHTML=data?.length
-  ?data.map(p=>`
-
-   <div class="order-box">
-
-    <b>Vendor: ${esc(p.vendor_id)}</b>
-    <p>Amount: ${naira(p.amount)}</p>
-    <p>Reference: ${esc(p.payment_reference||"")}</p>
-    <p>Status: ${esc(p.status)}</p>
-
-    ${p.receipt_url
-     ?`<p><a href="${esc(p.receipt_url)}" target="_blank" rel="noopener">View Receipt</a></p>`
-     :""
-    }
-
-    <button class="green" onclick="reviewCommission('${p.id}','approved')">Approve</button>
-    <button class="danger" onclick="reviewCommission('${p.id}','rejected')">Reject</button>
-
-   </div>
-
-  `).join("")
-  :'<p class="empty">No commission payments found.</p>';
-
+ if(error){box.innerHTML=esc(error.message);return}
+ box.innerHTML=data?.length?data.map(p=>`
+  <div class="order-box">
+   <b>Vendor: ${esc(p.vendor_id)}</b><p>Amount: ${naira(p.amount)}</p>
+   <p>Reference: ${esc(p.payment_reference||"")}</p><p>Status: ${esc(p.status)}</p>
+   ${p.receipt_url?`<p><a href="${esc(p.receipt_url)}" target="_blank" rel="noopener">View Receipt</a></p>`:""}
+   <button class="green" onclick="reviewCommission('${p.id}','approved')">Approve</button>
+   <button class="danger" onclick="reviewCommission('${p.id}','rejected')">Reject</button>
+  </div>`).join(""):'<p class="empty">No commission payments found.</p>';
 }
-
 
 async function reviewCommission(id,status){
-
+ if(!await isAdmin())return toast("Access denied.");
  if(!confirm("Change commission status to "+status+"?"))return;
-
- const {error}=await sb.from("commission_payments")
-  .update({
-   status,
-   reviewed_at:new Date().toISOString(),
-   reviewed_by:currentUser.id
-  })
-  .eq("id",id);
-
+ const {error}=await sb.from("commission_payments").update({
+  status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id
+ }).eq("id",id);
  if(error)return toast(error.message);
-
  toast("Commission status updated.");
-
  await loadAdminCommissions();
-
 }
-
 
 /* BUTTON LOADING AND DOUBLE CLICK PROTECTION */
 
 (function(){
-
  const actions=[
   "registerUser","verifyOTP","resendOTP","loginUser","logout",
   "forgotPassword","updatePassword","saveShop","addProduct",
@@ -3192,138 +1364,89 @@ async function reviewCommission(id,status){
   "adminDeleteProduct","reviewCommission","loadAccount",
   "deleteShop","saveProfileChanges"
  ];
-
  let clickedButton=null;
  let clickedAt=0;
  let executingButton=null;
 
  document.addEventListener("click",function(event){
-
   const button=event.target.closest("button");
-
   if(!button)return;
-
   clickedButton=button;
   clickedAt=Date.now();
-
  },true);
 
  actions.forEach(function(name){
-
   const original=window[name];
-
   if(typeof original!=="function")return;
-
   window[name]=async function(...args){
-
-   const button=executingButton||
-    (clickedButton&&Date.now()-clickedAt<1500?clickedButton:null);
-
+   const button=executingButton||(clickedButton&&Date.now()-clickedAt<1500?clickedButton:null);
    if(!button)return await original.apply(this,args);
-
    if(button.dataset.dvBusy==="true"){
-
     if(executingButton===button)return await original.apply(this,args);
-
     return;
-
    }
-
    const oldHTML=button.innerHTML;
    const previousExecutingButton=executingButton;
-
    executingButton=button;
    button.dataset.dvBusy="true";
    button.disabled=true;
    button.innerHTML='<span class="button-spinner"></span> Loading...';
-
    try{
-
     return await original.apply(this,args);
-
    }catch(error){
-
     console.error(name,error);
     toast("Something went wrong. Please try again.");
-
    }finally{
-
     button.disabled=false;
     delete button.dataset.dvBusy;
     button.innerHTML=oldHTML;
-
     executingButton=previousExecutingButton;
-
     if(clickedButton===button)clickedButton=null;
-
    }
-
   };
-
  });
-
 })();
-
 
 /* INITIALIZE */
 
 async function initialize(){
-
  const {data,error}=await sb.auth.getSession();
-
  if(error)console.log("Session error:",error.message);
-
  if(data?.session){
-
   currentUser=data.session.user;
-
   await ensureProfile();
   await getMyShop();
-
  }
-
+ await refreshMenu();
  await loadPublicData();
-
 }
-
 
 sb.auth.onAuthStateChange((event,session)=>{
-
  currentUser=session?.user||null;
-
+ if(!currentUser){
+  myShop=null;
+  myProfile=null;
+ }
+ setTimeout(async()=>{
+  if(currentUser)await ensureProfile();
+  await refreshMenu();
+ },0);
 });
 
-
 initialize();
-
 </script>
-
 
 <script>
-
 if("serviceWorker" in navigator){
-
  window.addEventListener("load",async()=>{
-
   try{
-
-   await navigator.serviceWorker.register(
-    "/Daura-Vendors-Online-Mall/service-worker.js"
-   );
-
+   await navigator.serviceWorker.register("/Daura-Vendors-Online-Mall/service-worker.js");
    console.log("DV Mall PWA installed successfully.");
-
   }catch(error){
-
    console.error("DV Mall PWA error:",error);
-
   }
-
  });
-
 }
-
 </script>
-
 </body>
 </html>
